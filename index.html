@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#041422">
 <title>Deck Dex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
 <style>
 /* Deck Dex — Legendary Layers palette: deep navy, neon green, white.
    Green is reserved for primary actions, the box value and focus. */
 :root{--bg:#041422;--s1:#08202f;--s2:#0e2a3d;--s3:#14344a;--line:#173750;--line2:#245069;--ink:#f3f8fa;--ink2:#cbdbe2;--mute:#8aa5b3;--faint:#5c7a8a;
 --acc:#26f568;--acc-hi:#62f991;--acc-ink:#03140f;--acc-soft:rgba(38,245,104,.12);--glow:rgba(38,245,104,.35);--bad:#ff8f87;
 --r-lg:22px;--r-md:14px;--r-sm:10px;--r-xs:6px;
---font:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -33,7 +33,7 @@ a{color:var(--acc);text-underline-offset:3px}
 .hd svg text{font-family:var(--font)}
 
 /* type */
-h1{font-size:clamp(2rem,7vw,2.6rem);line-height:1.04;letter-spacing:-.025em;font-weight:750;margin:2px 0 10px;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,7vw,2.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:2px 0 10px;overflow-wrap:anywhere}
 .sub{color:var(--mute);margin:0 0 24px;font-size:.98rem;max-width:62ch}
 .note{font-size:.86rem;line-height:1.5;color:var(--mute);margin-top:8px;max-width:70ch}
 .err{color:var(--bad)}
@@ -83,7 +83,7 @@ button.opt[aria-checked="true"]{background:var(--acc-soft);border-color:var(--ac
 .stats{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin:4px 0 18px}
 .stat b{display:block;font-size:1.55rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:3px;color:var(--mute);font-size:.82rem}
-.stat:last-child b{color:var(--acc);text-shadow:0 0 22px rgba(38,245,104,.28);font-size:clamp(2rem,7vw,2.5rem);letter-spacing:-.03em}
+.stat:last-child b{color:var(--acc);text-shadow:0 0 22px rgba(38,245,104,.28);font-size:clamp(2rem,7vw,2.5rem);letter-spacing:-.04em}
 .chip{display:inline-flex;align-items:center;vertical-align:middle;background:var(--s2);border-radius:var(--r-xs);padding:2px 8px;font-size:.76rem;font-weight:500;line-height:1.5;color:var(--ink2)}
 .sub .chip:first-child{background:var(--acc-soft);color:var(--acc)}
 
@@ -92,7 +92,7 @@ button.opt[aria-checked="true"]{background:var(--acc-soft);border-color:var(--ac
 .item:first-child{border-top:none}
 #list.card{padding-top:8px;padding-bottom:8px}
 .item .t{flex:1;min-width:0}
-.item .t b{display:block;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.item .t b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .item .t small{color:var(--mute);font-size:.84rem;font-variant-numeric:tabular-nums}
 .item .t .chip{margin:5px 3px 0 0}
 .th{width:46px;height:64px;object-fit:cover;border-radius:var(--r-xs);background:var(--s2);flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
