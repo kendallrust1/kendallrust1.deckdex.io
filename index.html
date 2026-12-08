@@ -1292,7 +1292,19 @@ async function tagView(app,id){
   try{var r=await sb.rpc('tag_status',{c:id});if(!r.error)s=r.data}catch(e){}
   if(location.hash.slice(1)!==id||S.boxes[id])return;
   if(s!='unclaimed'&&pending()==id)pend('');
-  var back='<a class="back" href="#">← All boxes</a>',h='';
+  var back='<a class="back" href="#">← All boxes</a>',h='',adm=false;
+  if(s=='unclaimed'){
+    /* unsold boxes stay locked until the seller activates them */
+    var lk=false;try{var lr=await sb.rpc('tag_locked',{c:id});lk=!lr.error&&lr.data===true}catch(e){}
+    adm=await isAdmin();
+    if(location.hash.slice(1)!==id||S.boxes[id])return;
+    if(lk){
+      if(pending()==id)pend('');
+      app.innerHTML=adm?back+'<h1>Activate this box</h1><p class="sub">This box is locked, so nobody can register it. Activate it once it\u2019s sold. The buyer can then tap it to register it to their own account.</p><div class="card"><div class="chip" style="display:inline-block;margin-bottom:10px">'+esc(id)+'</div><div class="row"><button class="pri" onclick="setLock(\''+esc(id)+'\',false)">Activate box</button></div><p class="note" id="lkm"></p></div>'
+        :back+'<h1>This box isn\u2019t activated yet</h1><p class="sub">Deck Dex Boxes are activated when they\u2019re sold. If you just bought this box, ask the seller to activate it, then tap it again.</p>'+shopCard('Want a Deck Dex Box?','Get yours from Legendary Layers.');
+      bar();return;
+    }
+  }
   if(s=='unclaimed'){
     pend(id);
     if(!U){want=id;h=back+'<h1>Register your box</h1><p class="sub">Create a free account or sign in (above) to add this box to your collection and keep it synced across your devices.</p>'}
@@ -1305,7 +1317,17 @@ async function tagView(app,id){
     else h=back+'<h1>Box already registered</h1><p class="sub">This box is registered to a different account.'+(CONTACT?' '+esc(CONTACT):' If you think this is a mistake, please contact the shop.')+'</p>';
   }else if(s=='unknown'){h=back+'<h1>Box not found</h1><p class="sub">We couldn’t find a box with this code. Check the code, or scan your box again.</p>'+shopCard('Looking for a Deck Dex Box?','Deck Dex works with deck boxes from Legendary Layers.')}else{h=back+'<h1>Couldn’t check this box</h1><p class="sub">Please check your connection and try again.</p>'}
   if(location.hash.slice(1)!==id||S.boxes[id])return;
+  if(s=='unclaimed'&&adm)h+='<div class="card"><b>Seller</b><p class="note" style="margin:6px 0 10px">This box is activated, so anyone who taps it can register it. Don\u2019t register it yourself if it\u2019s for a buyer. Lock it again if it hasn\u2019t been sold.</p><button onclick="setLock(\''+esc(id)+'\',true)">Lock box</button><p class="note" id="lkm"></p></div>';
   app.innerHTML=h;bar();
+}
+var ADMIN=null,ADMINU='';
+async function isAdmin(){if(!sb||!U)return false;if(ADMINU!==U.id){ADMINU=U.id;ADMIN=null}
+  if(ADMIN===null){try{var r=await sb.rpc('is_admin');ADMIN=!r.error&&r.data===true}catch(e){ADMIN=false}}return ADMIN}
+async function setLock(id,lock){var m=$('#lkm'),r;if(m)m.textContent=lock?'Locking\u2026':'Activating\u2026';
+  try{r=await sb.rpc(lock?'lock_tag':'activate_tag',{c:id})}catch(e){r={error:e}}
+  var d=r&&r.data;if(r.error||(d!='activated'&&d!='locked')){if(m)m.textContent=d=='not_admin'?'Only the seller account can do this.':d=='not_unclaimed'?'This box is already registered to someone.':'That didn\u2019t work. Please try again.';return}
+  var app=$('#app'),back='<a class="back" href="#">← All boxes</a>';
+  app.innerHTML=back+(lock?'<h1>Box locked</h1><p class="sub">Nobody can register this box until you activate it again.</p>':'<h1>Box activated</h1><p class="sub">The buyer can now tap this box with their phone to register it to their account. Don\u2019t register it yourself.</p>');
 }
 async function claim(id){
   var n=($('#bn').value||'').trim()||'My Deck Box',cm=$('#cm'),r;
