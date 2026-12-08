@@ -346,7 +346,7 @@ function home(app){
   if(!ids.length)h+='<div class="empty">No boxes yet. Scan your box to register it.</div>';
   ids.forEach(function(i){var b=S.boxes[i],t=totals(b);
     h+='<a class="card boxlink" href="#'+i+'"><span><b>'+esc(b.name)+'</b><br><small>'+GSHORT[gameOf(b)]+' · '+t.t+' cards · '+t.u+' unique'+(t.pc?' · ~'+fmt(t.v):'')+'</small></span><span class="chip">'+i+'</span></a>'});
-  h+=ids.length?shopCard('Need another box?','Get a Deck Dex Box from Legendary Layers.','big'):shopCard('Don\u2019t have a Deck Dex Box yet?','Get a Deck Dex Box from Legendary Layers. Tap it with your phone to register it and see what\u2019s inside without opening it.');
+  h+=ids.length?shopCard('Need Another Deck Dex Box?','Get one from Legendary Layers.','big'):shopCard('Don\u2019t have a Deck Dex Box yet?','Get yours from Legendary Layers.','big');
   app.innerHTML=h;
 }
 function makeBox(id){var n=$('#bn').value.trim()||id;S.boxes[id]={name:n,game:NEWG,cards:[],t:Date.now()};save();render()}
