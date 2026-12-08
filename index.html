@@ -140,6 +140,9 @@ a.btn:active{transform:scale(.97)}
 .card.shop{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-color:rgba(38,245,104,.4);background:linear-gradient(135deg,rgba(38,245,104,.09),rgba(8,32,47,.78) 60%)}
 .card.shop .t{flex:1 1 260px}
 .card.shop b{display:block;font-size:1.05rem;color:var(--ink);margin-bottom:4px}
+.card.shop.big b{font-size:1.45rem;letter-spacing:-.02em;margin-bottom:6px}
+.card.shop.big p{font-size:1rem}
+.card.shop.big a.btn{font-size:1.1rem;padding:15px 26px}
 .card.shop p{margin:0;color:var(--mute);font-size:.92rem;max-width:52ch}
 .ft a{white-space:nowrap}
 a.btn.sec{background:var(--s2);border-color:var(--line2);color:var(--ink)}
@@ -337,7 +340,7 @@ function demoHome(app){
   app.innerHTML=h;
 }
 var SHOP='https://www.legendarylayers3d.com/';
-function shopCard(title,msg){return'<div class="card shop"><div class="t"><b>'+title+'</b><p>'+msg+'</p></div><a class="btn" href="'+SHOP+'" target="_blank" rel="noopener">Shop Legendary Layers</a></div>'}
+function shopCard(title,msg,cls){return'<div class="card shop'+(cls?' '+cls:'')+'"><div class="t"><b>'+title+'</b><p>'+msg+'</p></div><a class="btn" href="'+SHOP+'" target="_blank" rel="noopener">Shop Legendary Layers</a></div>'}
 function home(app){
   var ids=Object.keys(S.boxes),h='<h1>Register a Box</h1><p class="sub">Scan your box to register it and start tracking its cards.</p>';
   h+='<div class="card"><label class="l">Have a box code?</label><div class="row"><input id="bc" class="grow" placeholder="e.g. box-3f9a1c0d2e4b"><button onclick="goCode()">Open</button></div></div>';
@@ -346,7 +349,7 @@ function home(app){
   if(!ids.length)h+='<div class="empty">No boxes yet. Scan your box to register it.</div>';
   ids.forEach(function(i){var b=S.boxes[i],t=totals(b);
     h+='<a class="card boxlink" href="#'+i+'"><span><b>'+esc(b.name)+'</b><br><small>'+GSHORT[gameOf(b)]+' · '+t.t+' cards · '+t.u+' unique'+(t.pc?' · ~'+fmt(t.v):'')+'</small></span><span class="chip">'+i+'</span></a>'});
-  h+=ids.length?shopCard('Need another box?','Get a Deck Dex Box from Legendary Layers. Tap it with your phone to see what\u2019s inside without opening it.'):shopCard('Don\u2019t have a Deck Dex Box yet?','Get a Deck Dex Box from Legendary Layers. Tap it with your phone to register it and see what\u2019s inside without opening it.');
+  h+=ids.length?shopCard('Need another box?','Get a Deck Dex Box from Legendary Layers.','big'):shopCard('Don\u2019t have a Deck Dex Box yet?','Get a Deck Dex Box from Legendary Layers. Tap it with your phone to register it and see what\u2019s inside without opening it.');
   app.innerHTML=h;
 }
 function makeBox(id){var n=$('#bn').value.trim()||id;S.boxes[id]={name:n,game:NEWG,cards:[],t:Date.now()};save();render()}
