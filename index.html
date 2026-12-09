@@ -190,6 +190,8 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 @media (max-width:680px){.isec{grid-template-columns:1fr;gap:16px}.ivid{margin:0 auto}}
 .itips b{color:var(--ink)}.itips ul{margin:10px 0 0;padding-left:20px;color:var(--ink2);line-height:1.6}.itips li{margin:4px 0}
 
+.xfer b{color:var(--ink)}
+.xcode{font-size:2rem;font-weight:700;letter-spacing:.14em;color:var(--acc);margin:8px 0 6px;font-variant-numeric:tabular-nums}
 /* home-screen app: keep the header and footer clear of the iPhone status bar and home bar */
 .hd{padding-top:calc(18px + env(safe-area-inset-top))}
 .ft{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
@@ -432,7 +434,7 @@ function infoView(app){
      '<li><b>iPhone:</b> hold the top edge of the phone to the box. Your phone needs to be unlocked.</li>'+
      '<li><b>Android:</b> hold the middle of the back of the phone to the box, and make sure NFC is on in Settings.</li>'+
      '<li><b>Use it like an app:</b> in your browser’s share menu, choose Add to Home Screen.</li>'+
-     '<li>Your boxes are saved to your account, so they’re there on any device you sign in on.</li></ul></div>';
+     '<li>Your boxes are saved to your account, so they’re there on any device you sign in on.</li><li><b>Giving a box away?</b> Open the box, create a transfer code and give it to the new owner. They tap the box, sign in and enter the code.</li></ul></div>';
   h+=shopCard('Don’t have a Deck Dex Box yet?','Get yours from Legendary Layers.','big');
   app.innerHTML=h;
   infoRun();
@@ -488,9 +490,10 @@ function boxView(app,id,b){
   h+='<div class="row" style="align-items:center;margin:-2px 0 12px"><button onclick="copyList()">Copy list</button><button onclick="dlCsv()">Download CSV</button><button class="ghost" onclick="clearBox()">Delete all cards</button><span class="note" id="exs" style="margin:0"></span></div>';
   var tagBox=CODE.test(id)&&!!sb;
   var canDe=false;
-  /* box link, backup and deactivate options removed */
+  if(!INDEMO&&CODE.test(id)&&U&&sb)h+='<div class="card xfer" id="xfer"><p class="note" style="margin:0">Loading\u2026</p></div>';
   app.innerHTML=h;filtBar();list();impDraw();scanDraw();
   if(INDEMO)demoArrange();
+  if($('#xfer'))xferLoad(id);
   var hh=location.hash;fillTypes().then(function(ch){if(ch&&location.hash==hh){filtBar();list()}});
 }
 function list(){
@@ -1316,7 +1319,11 @@ async function tagView(app,id){
     else h=back+'<h1>Register your box</h1><p class="sub">This box is ready to be added to your account.</p><div class="card">'+newGameBlock()+'<label class="l">Name this box</label><div class="row"><input id="bn" class="grow" value="My Deck Box"><button class="pri" onclick="claim(\''+esc(id)+'\')">Register</button></div><p class="note err" id="cm"></p></div>';
   }else if(s=='yours'){
     if(U){await sync();if(S.boxes[id]){render();return}}
-    h=back+'<h1>Welcome back</h1><p class="sub">This box is registered to your account. Name it to start tracking its cards.</p><div class="card">'+newGameBlock()+'<label class="l">Name this box</label><div class="row"><input id="bn" class="grow" value="My Deck Box"><button class="pri" onclick="makeBox(\''+esc(id)+'\')">Continue</button></div></div>';
+    h=back+(XGOT==id?'<h1>Box received</h1><p class="sub">This box is now in your account. Name it to start tracking its cards.</p>':'<h1>Welcome back</h1><p class="sub">This box is registered to your account. Name it to start tracking its cards.</p>')+'<div class="card">'+newGameBlock()+'<label class="l">Name this box</label><div class="row"><input id="bn" class="grow" value="My Deck Box"><button class="pri" onclick="makeBox(\''+esc(id)+'\')">Continue</button></div></div>';
+  }else if(s=='taken'&&await xferWaiting(id)){
+    if(location.hash.slice(1)!==id||S.boxes[id])return;
+    h=back+'<h1>Receive this box</h1>'+(U?'<p class="sub">Someone is giving you this box. Enter the transfer code they gave you to move it to your account.</p><div class="card"><label class="l" for="xc">Transfer code</label><div class="row"><input id="xc" class="grow" placeholder="e.g. K7P-4QX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.12em"><button class="pri" onclick="xAccept(\''+esc(id)+'\')">Receive box</button></div><p class="note" id="xm" role="status"></p></div>'
+      :'<p class="sub">Someone is giving you this box. Sign in or create an account, then enter the transfer code they gave you.</p><a class="btn" href="#account" onclick="pend(\''+esc(id)+'\')">Sign in or create an account</a>');
   }else if(s=='taken'){
     if(!U){want=id;h=back+'<h1>Box already registered</h1><p class="sub">This box has already been registered. If it’s yours, sign in to view it.</p><a class="btn" href="#account" onclick="pend(\''+esc(id)+'\')">Sign in</a>'}
     else{h=back+'<h1>Box already registered</h1><p class="sub">This box is registered to a different account.'+(CONTACT?' '+esc(CONTACT):' If you think this is a mistake, please contact the shop.')+'</p>';}
@@ -1324,6 +1331,35 @@ async function tagView(app,id){
   if(location.hash.slice(1)!==id||S.boxes[id])return;
   if(s=='unclaimed'&&adm)h+='<div class="card"><b>Seller</b><p class="note" style="margin:6px 0 10px">This box is activated, so anyone who taps it can register it. Don\u2019t register it yourself if it\u2019s for a buyer. Lock it again if it hasn\u2019t been sold.</p><button onclick="setLock(\''+esc(id)+'\',true)">Lock box</button><p class="note" id="lkm"></p></div>';
   app.innerHTML=h;bar();
+}
+
+/* ---- box transfers: the owner makes a one-time code, the new owner enters it ---- */
+async function xferWaiting(id){try{var r=await sb.rpc('transfer_waiting',{c:id});return !r.error&&r.data===true}catch(e){return false}}
+var XCODE={},XGOT='';
+function xferIntro(){return '<b>Give this box to someone</b><p class="note" style="margin:6px 0 10px">Create a transfer code and give it to the new owner with the box. They tap the box, sign in and enter the code to move it to their account.</p>'}
+async function xferLoad(id){
+  var el=$('#xfer');if(!el)return;var t=null;
+  try{var r=await sb.rpc('my_transfer',{c:id});if(r.error){el.remove();return}t=r.data}catch(e){el.remove();return}
+  el=$('#xfer');if(!el||location.hash.slice(1)!==id)return;
+  if(XCODE[id]&&t){el.innerHTML='<b>Transfer code</b><div class="xcode">'+XCODE[id]+'</div><p class="note" style="margin:0 0 10px">Give this code to the new owner with the box. It works once and expires in 7 days. '+(t.keep_cards?'The cards in this box go with it.':'The new owner starts with an empty box.')+'</p><div class="row"><button class="ghost" onclick="xCancel(\''+esc(id)+'\')">Cancel transfer</button></div><p class="note" id="xm" role="status"></p>';return}
+  if(t){el.innerHTML='<b>Transfer waiting</b><p class="note" style="margin:6px 0 10px">A transfer code for this box works until '+new Date(t.expires_at).toLocaleDateString()+'. Lost the code? Make a new one and the old code stops working.</p><div class="row"><button onclick="xStart(\''+esc(id)+'\','+(t.keep_cards?1:0)+')">Make a new code</button><button class="ghost" onclick="xCancel(\''+esc(id)+'\')">Cancel transfer</button></div><p class="note" id="xm" role="status"></p>';return}
+  el.innerHTML=xferIntro()+'<label class="note" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="xkeep" checked> Include the cards in this box</label><button onclick="xStart(\''+esc(id)+'\')">Create transfer code</button><p class="note" id="xm" role="status"></p>';
+}
+async function xStart(id,keep){
+  var m=$('#xm'),k=keep===undefined?!!($('#xkeep')&&$('#xkeep').checked):!!keep,r;if(m)m.textContent='Creating a code…';
+  await doPush();
+  try{r=await sb.rpc('start_transfer',{c:id,keep:k})}catch(e){r={error:e}}
+  if(r.error||!r.data||!/^[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(r.data)){if(m)m.textContent=r.data=='not_yours'?'This box isn’t registered to your account.':'Couldn’t create a code. Please try again.';return}
+  XCODE[id]=r.data;xferLoad(id);
+}
+async function xCancel(id){var m=$('#xm');try{await sb.rpc('cancel_transfer',{c:id})}catch(e){}delete XCODE[id];if(m)m.textContent='';xferLoad(id)}
+async function xAccept(id){
+  var m=$('#xm'),v=($('#xc').value||'').trim(),r;if(!v){m.textContent='Enter the transfer code first.';return}
+  m.className='note';m.textContent='Checking the code…';
+  try{r=await sb.rpc('accept_transfer',{c:id,code:v})}catch(e){r={error:e}}
+  var d=r&&r.data;
+  if(r.error||d!='transferred'){m.className='note err';m.textContent=d=='wrong_code'?'That code isn’t right. Check it and try again.':d=='too_many'?'Too many wrong tries. Ask the owner to make a new code.':d=='no_transfer'?'This transfer has expired or was cancelled. Ask the owner for a new code.':d=='same_owner'?'This box is already yours.':'Couldn’t receive this box. Please try again.';return}
+  pend('');XGOT=id;await sync();render();
 }
 var ADMIN=null,ADMINU='';
 async function isAdmin(){if(!sb||!U)return false;if(ADMINU!==U.id){ADMINU=U.id;ADMIN=null}
