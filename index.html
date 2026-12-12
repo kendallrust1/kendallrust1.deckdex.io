@@ -192,6 +192,28 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 
 .xfer b{color:var(--ink)}
 .xcode{font-size:2rem;font-weight:700;letter-spacing:.14em;color:var(--acc);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+/* quick scan camera */
+#rcam{position:fixed;inset:0;z-index:900;background:#000;color:#fff;overflow:hidden}
+#rcam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#rcam .rc-guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;padding-bottom:120px}
+#rcam .rc-guide span{width:min(72vw,calc((100vh - 300px)*.716));aspect-ratio:63/88;border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.42)}
+#rcam .rc-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#rcam .rc-flash.on{animation:rcf .28s ease-out}
+@keyframes rcf{0%{opacity:.7}100%{opacity:0}}
+#rcam .rc-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+#rcam .rc-n{font-weight:600;font-size:.98rem}
+#rcam .rc-done{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.95rem}
+#rcam .rc-bot{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75) 30%)}
+#rcam .rc-strip{display:flex;gap:8px;overflow-x:auto;min-height:64px;margin-bottom:10px}
+#rcam .rc-it{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:3px}
+#rcam .rc-it img{width:40px;height:54px;object-fit:cover;border-radius:5px;border:2px solid rgba(255,255,255,.35)}
+#rcam .rc-it.ok img{border-color:var(--acc)}#rcam .rc-it.bad img{border-color:#ff7a7a}
+#rcam .rc-it small{font-size:.68rem;line-height:1.2;text-align:center;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8f0f3}
+#rcam .rc-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+#rcam .rc-auto{font-size:.82rem;display:flex;gap:6px;align-items:center;color:#e8f0f3}
+#rcam .rc-shut{width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:transparent;padding:5px;cursor:pointer}
+#rcam .rc-shut span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .1s}
+#rcam .rc-shut:active span{transform:scale(.88)}
 /* home-screen app: keep the header and footer clear of the iPhone status bar and home bar */
 .hd{padding-top:calc(18px + env(safe-area-inset-top))}
 .ft{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
@@ -480,7 +502,7 @@ function boxView(app,id,b){
    +'<input id="cq" class="sm" type="number" min="1" value="1" aria-label="Quantity">'
    +'<select id="cc"><option>NM</option><option>LP</option><option>MP</option><option>HP</option><option>DMG</option><option>Graded</option></select>'
    +'<button class="pri" type="submit">Add manually</button></div></form><div id="res"></div>'
-   +'<div class="row" style="margin-top:10px;align-items:center"><span class="note" style="margin:0">Scan a card with your camera:</span><button onclick="scanPick(1)">Take photo</button><button onclick="scanPick(0)">Upload photos</button>'
+   +'<div class="row" style="margin-top:10px;align-items:center"><span class="note" style="margin:0">Scan a card with your camera:</span><button onclick="rcamOpen()">Scan cards</button><button onclick="scanPick(0)">Upload photos</button>'
    +'<input type="file" id="scc" accept="image/*" capture="environment" hidden onchange="scanFiles(this)"><input type="file" id="scu" accept="image/*" multiple hidden onchange="scanFiles(this)"></div>'
    +'<div class="row" style="margin-top:10px;align-items:center"><span class="note" style="margin:0">Have your collection in another app?</span><button onclick="impPick()">Import CSV</button><input type="file" id="impf" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden onchange="impFile(this)"></div></div>';
   h+='<div id="scan"></div><div id="imp"></div>';
@@ -1041,16 +1063,17 @@ function tessWorker(){
   return TW;
 }
 function scanPick(cam){var f=$(cam?'#scc':'#scu');if(f){f.value='';f.click()}}
-function scanFiles(inp){
+function scanFiles(inp,quiet){
   var fs=[].slice.call(inp.files||[]).filter(function(f){return/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name)});
   if(!fs.length)return;
   var bid=location.hash.slice(1),g=gameOf(cur());
   fs.slice(0,30).forEach(function(f){
     var s={k:++SCN,box:bid,g:g,url:URL.createObjectURL(f),st:'wait',cands:[],sel:0};
     SCANS.push(s);
-    SCQ=SCQ.then(function(){return scanOne(s,f)}).catch(function(){});
+    scanQueue(s,f);
   });
   scanDraw();
+  if(quiet)return;
   var e=$('#scan');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function loadImg(u){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){no(new Error('That image could not be opened.'))};im.src=u})}
@@ -1170,6 +1193,12 @@ async function scanFind(s,c){
   list.sort(function(a,b){return b.s-a.s});
   return list.filter(function(o){return o.s>=.55}).slice(0,8);
 }
+var SCRUN=0,SCWAIT=[],DEVQ=Promise.resolve(),AUTOADD=false;
+try{AUTOADD=localStorage.getItem('pkbox:autoadd')=='1'}catch(e){}
+function scanQueue(s,f){SCWAIT.push([s,f]);scanPump()}
+function scanPump(){while(SCRUN<3&&SCWAIT.length){var x=SCWAIT.shift();SCRUN++;scanOne(x[0],x[1]).catch(function(){}).then(function(){SCRUN--;scanPump()})}}
+// a match is confident when the best card clearly beats the next one
+function scanSure(s){var a=s.cands[0],b=s.cands[1];return !!a&&a.s>=1.5&&(!b||a.s-b.s>=.3)}
 async function scanOne(s,f){
   if(SCANS.indexOf(s)<0)return;
   try{
@@ -1178,11 +1207,12 @@ async function scanOne(s,f){
     var xr=await ximilarId(im);
     if(SCANS.indexOf(s)<0)return;
     if(xr&&xr.length){c=xClues(xr[0]);s.via='ximilar'}
-    if(!c){s.via='device';s.ai=false;scanDraw();c=await deviceClues(s,im);if(!c)return}
+    if(!c){s.via='device';s.ai=false;scanDraw();var dp=DEVQ.then(function(){return deviceClues(s,im)});DEVQ=dp.catch(function(){});c=await dp;if(!c)return}
     s.clue=c;
     s.st='look';scanDraw();
     s.cands=await scanFind(s,c);s.sel=0;
     s.st=s.cands.length?'done':'none';
+    if(s.st=='done'&&AUTOADD&&scanSure(s)&&location.hash.slice(1)==s.box){scanDraw();scanAdd(s.k);s.auto=1}
   }catch(e){s.st='err';s.err=String(e&&e.message||'')}
   scanDraw();
 }
@@ -1214,6 +1244,7 @@ function scanSel(k,v){SCANS.forEach(function(s){if(s.k==k)s.sel=+v});scanDraw()}
 function scanRm(k){SCANS=SCANS.filter(function(s){if(s.k==k){URL.revokeObjectURL(s.url);return false}return true});scanDraw()}
 function scanClear(quiet){SCANS.forEach(function(s){URL.revokeObjectURL(s.url)});SCANS=[];if(!quiet)scanDraw()}
 function scanDraw(){
+  rcamStrip();
   var el=$('#scan');if(!el)return;
   var bid=location.hash.slice(1),list=SCANS.filter(function(s){return s.box==bid});
   if(!list.length){el.innerHTML='';return}
@@ -1236,11 +1267,60 @@ function scanDraw(){
       h+=s.added?'<span class="chip">Added ✓</span>':'<button class="pri" onclick="scanAdd('+s.k+')">Add</button>'}
     h+='<button class="ghost" onclick="scanRm('+s.k+')" aria-label="Remove this scan">✕</button></div>';
   });
-  h+='<div class="row" style="margin-top:10px;align-items:center">'+(ready>1?'<button class="pri" onclick="scanAdd(0,1)">Add all '+ready+' matches</button>':'')+'<button onclick="scanPick(1)">Scan another</button><button class="ghost" onclick="scanClear()">Clear scans</button></div>';
+  h+='<div class="row" style="margin-top:10px;align-items:center">'+(ready>1?'<button class="pri" onclick="scanAdd(0,1)">Add all '+ready+' matches</button>':'')+'<button onclick="rcamOpen()">Scan more</button><button class="ghost" onclick="scanClear()">Clear scans</button></div>';
   if(sb&&!U)h+='<p class="note" style="margin:8px 0 0">Sign in for more accurate card recognition.</p>';
   h+='<p class="note" style="margin:8px 0 0">Tips: lay the card flat, fill the photo with it, and avoid glare from lights on shiny or foil cards.</p></div>';
   el.innerHTML=h;
 }
+
+// ---- quick scan: an in-page camera that stays open, so you can photograph card after card ----
+var RC=null;
+function rcamOpen(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){scanPick(1);return}
+  if(RC)return;
+  var o=document.createElement('div');o.id='rcam';o.setAttribute('role','dialog');o.setAttribute('aria-label','Scan cards');
+  o.innerHTML='<video playsinline muted autoplay></video><div class="rc-guide"><span></span></div><div class="rc-flash"></div>'
+    +'<div class="rc-top"><span class="rc-n" aria-live="polite">Line a card up in the frame</span><button class="rc-done" onclick="rcamClose()">Done</button></div>'
+    +'<div class="rc-bot"><div class="rc-strip"></div><div class="rc-row"><label class="rc-auto"><input type="checkbox" id="rcauto"'+(AUTOADD?' checked':'')+' onchange="rcamAuto(this.checked)"> Add matches automatically</label>'
+    +'<button class="rc-shut" onclick="rcamSnap()" aria-label="Take photo"><span></span></button><span class="rc-sp"></span></div></div>';
+  document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+  RC={el:o,v:o.querySelector('video'),stream:null,n:0,box:location.hash.slice(1),k0:SCN};
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false}).then(function(st){
+    if(!RC){st.getTracks().forEach(function(t){t.stop()});return}
+    RC.stream=st;RC.v.srcObject=st;var p=RC.v.play();if(p&&p.catch)p.catch(function(){});
+  }).catch(function(){rcamClose();scanPick(1)});
+  rcamStrip();
+}
+function rcamAuto(on){AUTOADD=!!on;try{localStorage.setItem('pkbox:autoadd',on?'1':'0')}catch(e){}}
+function rcamSnap(){
+  if(!RC||!RC.v.videoWidth)return;
+  var v=RC.v,vw=v.videoWidth,vh=v.videoHeight,r=v.getBoundingClientRect(),g=RC.el.querySelector('.rc-guide span').getBoundingClientRect();
+  var k=Math.max(r.width/vw,r.height/vh),ox=r.left+(r.width-vw*k)/2,oy=r.top+(r.height-vh*k)/2,m=.08;
+  var x=(g.left-ox)/k,y=(g.top-oy)/k,w=g.width/k,h=g.height/k;
+  x-=w*m;y-=h*m;w*=1+2*m;h*=1+2*m;x=Math.max(0,x);y=Math.max(0,y);w=Math.min(vw-x,w);h=Math.min(vh-y,h);
+  var sc=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+  c.getContext('2d').drawImage(v,x,y,w,h,0,0,c.width,c.height);
+  var fl=RC.el.querySelector('.rc-flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
+  try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  c.toBlob(function(b){if(!b||!RC)return;RC.n++;
+    var f=new File([b],'card-'+Date.now()+'.jpg',{type:'image/jpeg'});
+    scanFiles({files:[f]},true);
+  },'image/jpeg',.9);
+}
+function rcamStrip(){
+  if(!RC)return;var st=RC.el.querySelector('.rc-strip'),n=RC.el.querySelector('.rc-n');if(!st)return;
+  var list=SCANS.filter(function(s){return s.box==RC.box}).slice(-6).reverse();
+  st.innerHTML=list.map(function(s){var lab=s.st=='done'?(s.added?'✓ '+esc(scanDet(s.cands[s.sel]).name):esc(scanDet(s.cands[s.sel]).name)):s.st=='none'||s.st=='err'?'Not recognized':'Reading…';
+    return '<div class="rc-it'+(s.added?' ok':s.st=='none'||s.st=='err'?' bad':'')+'"><img src="'+esc(s.url)+'" alt=""><small>'+lab+'</small></div>'}).join('');
+  var all=SCANS.filter(function(s){return s.box==RC.box&&s.k>(RC.k0||0)}),added=all.filter(function(s){return s.added}).length;
+  if(n)n.textContent=all.length?all.length+' scanned'+(added?' · '+added+' added':''):'Line a card up in the frame';
+}
+function rcamClose(){
+  if(!RC)return;if(RC.stream)RC.stream.getTracks().forEach(function(t){t.stop()});
+  RC.el.remove();RC=null;document.documentElement.style.overflow='';
+  var e=$('#scan');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.addEventListener('hashchange',function(){if(RC)rcamClose()});
 // ---- bigger card images: hover preview (mouse) and tap to view full size ----
 function hiImg(u){return String(u||'').replace(/\/low\.(webp|png|jpg)$/,'/high.webp')}
 var TCGI='https://tcgplayer-cdn.tcgplayer.com/product/';
@@ -1349,7 +1429,7 @@ async function xStart(id,keep){
   var m=$('#xm'),k=keep===undefined?!!($('#xkeep')&&$('#xkeep').checked):!!keep,r;if(m)m.textContent='Creating a code…';
   await doPush();
   try{r=await sb.rpc('start_transfer',{c:id,keep:k})}catch(e){r={error:e}}
-  if(r.error||!r.data||!/^[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(r.data)){if(m)m.textContent=r.data=='not_yours'?'This box isn’t registered to your account.':'Couldn’t create a code. Please try again.';return}
+  if(r.error||!r.data||!/^[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(r.data)){if(m)m.textContent=r.data=='not_yours'?'This box isn’t registered to your account.':'Couldn’t create a code. Please try again.'+(r.error&&r.error.message?' ('+r.error.message+')':'');return}
   XCODE[id]=r.data;xferLoad(id);
 }
 async function xCancel(id){var m=$('#xm');try{await sb.rpc('cancel_transfer',{c:id})}catch(e){}delete XCODE[id];if(m)m.textContent='';xferLoad(id)}
@@ -1358,7 +1438,7 @@ async function xAccept(id){
   m.className='note';m.textContent='Checking the code…';
   try{r=await sb.rpc('accept_transfer',{c:id,code:v})}catch(e){r={error:e}}
   var d=r&&r.data;
-  if(r.error||d!='transferred'){m.className='note err';m.textContent=d=='wrong_code'?'That code isn’t right. Check it and try again.':d=='too_many'?'Too many wrong tries. Ask the owner to make a new code.':d=='no_transfer'?'This transfer has expired or was cancelled. Ask the owner for a new code.':d=='same_owner'?'This box is already yours.':'Couldn’t receive this box. Please try again.';return}
+  if(r.error||d!='transferred'){m.className='note err';m.textContent=d=='wrong_code'?'That code isn’t right. Check it and try again.':d=='too_many'?'Too many wrong tries. Ask the owner to make a new code.':d=='no_transfer'?'This transfer has expired or was cancelled. Ask the owner for a new code.':d=='same_owner'?'This box is already yours.':'Couldn’t receive this box. Please try again.'+(r.error&&r.error.message?' ('+r.error.message+')':'');return}
   pend('');XGOT=id;await sync();render();
 }
 var ADMIN=null,ADMINU='';
