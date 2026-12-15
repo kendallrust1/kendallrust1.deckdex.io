@@ -282,6 +282,23 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 .posdone{display:flex;flex-direction:column;gap:4px;border-color:var(--acc)}.posdone b{color:var(--ink);font-size:1.1rem}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.srow .t{min-width:0}.srow small{display:block;color:var(--mute)}.srow b{color:var(--ink)}.srow.refunded{opacity:.55}
 .nav a[hidden]{display:none!important}
+.vbsum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin:12px 0 4px}.vbsum .t{flex:1;min-width:180px}.vbsum b{color:var(--ink)}.vbsum small{display:block;color:var(--mute)}
+.vbsw{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line2);flex:none}.vbsw img{max-width:80%;max-height:80%}.vbsw span{width:18px;height:18px;border-radius:50%}
+.vds{margin-top:26px}.vds h2{font-size:1.25rem;margin:0 0 10px;color:var(--ink)}
+.vtool{margin-bottom:12px}.vthead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.vthead>div{flex:1;min-width:200px}.vthead b{color:var(--ink);font-size:1.05rem}.vthead .note{margin:4px 0 0}
+.how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.how summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.9rem}.how ol{margin:8px 0 2px;padding-left:20px;color:var(--ink2);line-height:1.5}.how li{margin:4px 0}.how b{color:var(--ink)}
+.vstart{margin-bottom:12px;border-color:var(--acc)}.vstep{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.vstep .t{flex:1;min-width:0}.vstep b{color:var(--ink)}.vstep small{display:block;color:var(--mute)}
+.vnum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line2);color:var(--ink2);font-weight:700;flex:none}.vstep.done .vnum{background:var(--acc);color:var(--bg);border-color:var(--acc)}.vstep.done b{color:var(--mute);text-decoration:line-through}
+.vdstats{margin-bottom:14px}
+.vdtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:18px}
+.vdtile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);color:var(--ink);text-decoration:none}
+.vdtile:hover{border-color:var(--acc)}.vdtile b{display:block;color:var(--ink)}.vdtile small{display:block;color:var(--mute);margin-top:2px;line-height:1.35}
+.nav a#navvend{white-space:nowrap}
+.vdel{margin:26px 0 6px;text-align:center}.vdel .vdelc{text-align:left}.danger-l{color:var(--err,#ff6b6b)!important}
+.vendor #bmc{display:none!important}
+.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:none}
+/* signed-in vendors don't see prompts to buy boxes */
+.vendor .card.shop,.vendor .getbox,.vendor:not(.vb) .nav a.ext{display:none!important}
 /* Customer Search Mode booth */
 .kiosk .hd,.kiosk .nav,.kiosk footer.ft{display:none}
 .booth .bhead{margin-bottom:14px}.booth h1{margin-bottom:6px}
@@ -333,7 +350,7 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
   sp.hidden=false;var done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},400)}
   sp.addEventListener('click',end);setTimeout(end,matchMedia('(prefers-reduced-motion: reduce)').matches?900:1500)})()</script>
 <header class="hd"><a href="#" id="hd" aria-label="Home"><svg viewBox="124 10 470 130" role="img" aria-label="Deck Dex" xmlns="http://www.w3.org/2000/svg"><g transform="translate(130 15) scale(.1655) translate(-205.9 -135.1)"><path fill="#26f568" d="M371.9,840.4l-2.2-315.5-.6-117.4-.4-86.4c0-2.5-2.3-7.6-4.5-9l-34.8-21.8-108-66.9c-4.4-2.7-10-6.1-9.7-11.8.4-7.6,8.1-14.8,16-16.2l77.8-13.8,94.3-15.8,188.3-30c12.5-2,24.1.4,35.1,6l143,71.8,42.3,21.8c10.5,5.4,15.8,13.9,15.8,26.2l.3,287.3.3,208.9c0,20.5-13.4,26.5-32.3,29.8l-192.2,33.6-207.6,39.1c-5.5,1-11.8-1.6-15.3-4.1s-5.4-8.3-5.5-15.6ZM752.1,242l-43-22-60.3-30.2-33.9-16.9c-4.8-2.8-9.2-5-14.8-6.8l-329.2,52.7,129,80.3,118.4-19.3,233.9-37.7ZM401.6,684.9l.8,141.7,233.4-43.8,71.9-11.8,85.8-14.2-.2-140.1v-90.7s0-79.7,0-79.7l-.2-50.7-.2-30.8v-71.8c-.1-8.3.8-15.9-.7-24.6l-110.3,17.8c-7.7,1.2-12.6,5-16.2,12l-9.1,17.2c-5.5,8.1-13.2,14-22.9,15.8l-68.2,12.7c-7.5,1.4-15.6,1.7-22.1-2.7-17.2-11.5-13.7-30.6-34.3-27.2l-104.9,17.2c-1.6.3-3.9,2.5-4.5,4.1v133.9c.1,0,1.1,66.6,1.1,66.6l.9,149.2Z"/><path fill="#26f568" d="M352.3,837.3l-52.9-37.4-88.7-63.3c-4.7-3.4-4.4-10.7-4.8-16.5V239s143.1,87.6,143.1,87.6l.6,69.2,1.1,194.7,1.7,246.8Z"/><path fill="#fcfcfc" d="M513.7,642.2l28.9-5.9c30.7-8.3,48.5-40.1,39.5-70.7-6.1-18.2-23.6-30.5-42.9-26.7l-47.5,9.3.6,156.8,43.9-8.3c18.4-3.5,35.5-7.7,51.6-17.5,36.5-22.2,59.9-60.6,61.8-103.6,2.1-45.6-23.7-87.3-67.9-99.9-16.7-4.7-33.2-4.2-50-1.2l-76.9,15.6v-38.7c0,0,77.6-16.1,77.6-16.1,39.4-8.1,81.1-1.1,111.9,24.5l17.6,17.6c16,19.8,24.9,43.7,27.8,68.9,7.2,61.4-19,117.1-67.3,154.1-20.1,14.5-41.9,23.5-66.3,28.2l-99.6,19.5-.9-153.3-.3-75.6,82.2-16c23.9-4.7,47.9,4,64,21.1,6.5,7.4,11.3,14.1,14.4,23.4,17,51.2-13.4,106.6-65.7,120.3l-36.2,7.7-.3-33.7Z"/><path fill="#fcfcfc" d="M733,550.9c21-36.1,18.2-78.3-5.2-111.8-7.5-10.8-18.2-18.8-28.6-26.7-4.3-3.3-2-9.4.7-12.5,4.2-4.9,8.6-5.4,13.9-2,35.9,23.9,55.5,65.3,52.2,108.6-1.5,19.4-6.3,37-17.5,53.1-1.5,2.2-7.1,1.5-9.7.3s-5.6-5.2-5.7-9.1Z"/><path fill="#fcfcfc" d="M727.7,511.9c-1.7,16-7.8,35.7-19.6,30.3-2.5-1.1-6.9-5.5-5.4-8.9,14.1-31.8,4.5-67.3-24.5-86.9-2.6-1.8-2.6-8-1.5-10.9,1-2.6,4.3-6.2,8.2-6.2,4.6,0,9,3.5,12.6,6.5,22.1,18.8,33.3,47.1,30.2,76Z"/></g><text x="274" y="84" fill="#26f568" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="44" font-weight="700">Deck Dex</text><text x="277" y="114" fill="#fcfcfc" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600" letter-spacing="3">SCAN · TRACK · COLLECT</text></svg></a><span class="ll" role="img" aria-label="Legendary Layers"><svg viewBox="0 0 522.92 720.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#26f568" d="M307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08Z"/><path fill="#26f568" d="M516.13,190.81c-4.06-1.32-8.48.1-10.99,3.55h0s-7.09,9.72-7.09,9.72v-2.03c0-1.6-.42-3.17-1.23-4.55l-.05-.08c-.79-1.36-1.93-2.5-3.3-3.28l-115.38-66.61,3.59-100.17c.14-4.06-2.44-7.72-6.33-8.94l-51.58-16.17c-3.88-1.22-8.1.31-10.3,3.73l-51.83,80.54L207.11,4.05c-2.23-3.38-6.44-4.85-10.29-3.62l-49.4,15.83c-3.85,1.23-6.42,4.88-6.27,8.92l3.66,102.34L29.43,194.14c-1.37.79-2.5,1.92-3.3,3.28l-.08.14c-.78,1.37-1.19,2.91-1.19,4.48v2.03l-7.09-9.72c-2.52-3.45-6.93-4.87-10.99-3.55-4.06,1.32-6.78,5.08-6.78,9.35v250.24c0,1.35.32,2.71.9,3.93,0,0,.03.05.03.06.57,1.2,1.41,2.25,2.44,3.09l103.36,84.2c.79.64,1.68,1.14,2.63,1.49.96.36,1.97.55,2.99.56l29.29.49v103.09c0,1.6.44,3.2,1.25,4.58l.04.07c.79,1.35,1.92,2.47,3.28,3.26l111.49,64.37c1.37.79,2.93,1.21,4.52,1.21h.1c1.59,0,3.14-.42,4.52-1.21l111.49-64.37c1.36-.79,2.49-1.91,3.28-3.26l.05-.09c.81-1.39,1.24-2.96,1.24-4.56v-105.17l27.11-1.21c.92-.05,1.86-.23,2.72-.55.01,0,.05-.02.06-.02.86-.32,1.67-.77,2.4-1.33l104.17-80.67c1.1-.85,1.98-1.93,2.59-3.18.63-1.26.95-2.64.95-4.04v-250.96c0-4.27-2.73-8.02-6.78-9.35ZM504.85,446.74l-98.47,76.26-32.81,1.47c-2.34.11-4.55,1.12-6.16,2.82l-.09.09c-1.59,1.68-2.48,3.91-2.48,6.23v108.55l-102.57,59.21-102.57-59.21v-106.71c0-2.37-.95-4.66-2.61-6.35l-.12-.12c-1.66-1.67-3.9-2.62-6.25-2.66l-34.98-.58-97.68-79.57v-220.74l7.09,9.72c2.52,3.45,6.93,4.88,10.99,3.55,4.06-1.32,6.78-5.08,6.78-9.35v-22.13l115.57-66.72c1.41-.81,2.57-2,3.37-3.42l.05-.09c.81-1.44,1.2-3.08,1.14-4.73l-3.61-100.87,36.37-11.65,58.31,88.17c1.68,2.55,4.53,4.07,7.59,4.05h.18c3.05-.02,5.89-1.58,7.54-4.15l55.51-86.26,38.44,12.05-3.53,98.65c-.06,1.62.32,3.23,1.1,4.65l.05.09c.79,1.45,1.97,2.66,3.41,3.5l115.57,66.72v22.13c0,4.27,2.73,8.02,6.79,9.35,4.06,1.32,8.47-.11,10.99-3.55l7.09-9.72v221.33Z"/><path fill="#fcfcfc" d="M469.25,334.64c-3.77-1.23-7.87.09-10.22,3.3l-17.19,23.57-4.43.14.72-34.92,8.02-4.63c2.8-1.63,4.54-4.66,4.54-7.89v-84.82c0-3.26-1.75-6.3-4.57-7.91l-31.39-18.12c-2.8-1.61-6.28-1.62-9.09-.02-2.8,1.6-4.57,4.6-4.61,7.79l-.78,48.59-7.72,10.96-21.25-46.12c-.53-1.16-1.33-2.23-2.29-3.07l-21.76-19.04-17.26-54.41,1.86-52.02c.14-4.06-2.44-7.73-6.32-8.94-3.88-1.22-8.1.31-10.3,3.73l-23.21,36.07c-.96,1.48-1.46,3.19-1.46,4.92l-.44,96.37c-.03,3.1,1.49,5.97,4.11,7.71l17.98,11.85c-7.87,10.93-15.68,23.51-23.29,35.75-8.36,13.45-16.98,27.31-25.39,38.51h-4.09c-8.42-11.15-17.05-24.77-25.42-37.98-7.65-12.07-15.51-24.47-23.41-35.34l18.34-12.92c2.41-1.68,3.87-4.43,3.9-7.37,0-.02,0-.04,0-.06l.59-95.82v-.06c0-1.81-.53-3.56-1.54-5.07l-24.04-36.35c-2.25-3.4-6.54-4.9-10.41-3.64-3.88,1.25-6.48,4.97-6.33,9.02l1.85,51.65-17.26,54.41-21.79,19.06c-.94.84-1.73,1.89-2.26,3.03l-21.26,46.13-7.72-10.96-.78-48.59c-.05-3.22-1.82-6.2-4.62-7.79-2.8-1.59-6.26-1.59-9.08.03l-31.39,18.12c-2.82,1.63-4.57,4.65-4.57,7.91v84.82c0,3.26,1.76,6.3,4.57,7.91l7.99,4.61.71,34.92-4.43-.14-17.2-23.58c-2.34-3.2-6.44-4.52-10.21-3.29-3.77,1.23-6.3,4.72-6.3,8.69v84.57c0,2.76,1.23,5.35,3.36,7.08l73.22,59.64c1.58,1.27,3.56,2,5.6,2.03l79.59,1.33v31.03l-15.56,8.98c-2.82,1.63-4.57,4.65-4.57,7.91v74.05c0,3.24,1.74,6.27,4.57,7.91l64.13,37.03s.04.02.06.03c1.39.79,2.95,1.18,4.51,1.18s3.12-.39,4.51-1.18c.02,0,.04-.02.05-.03l64.15-37.04c2.8-1.63,4.55-4.66,4.55-7.9v-74.05c0-3.27-1.76-6.3-4.6-7.93l-15.24-8.8v-31.45l77.15-3.45c1.9-.08,3.69-.73,5.22-1.91l73.94-57.26s.03-.02.05-.04c2.22-1.74,3.5-4.36,3.5-7.19v-84.56c0-3.97-2.53-7.46-6.3-8.69ZM307.18,136.67s-.04.05-.05.08c.02-.03.04-.06.06-.09h0ZM457.49,423.51l-68.24,52.84-82.87,3.72c-4.9.21-8.74,4.22-8.74,9.13v45.14c0,3.22,1.73,6.24,4.5,7.87.02.01.05.03.07.04l15.26,8.81v63.75l-55.2,31.87-55.2-31.87v-63.75l15.54-8.97c2.83-1.62,4.58-4.66,4.58-7.92v-44.97c0-4.96-4.04-9.06-8.98-9.14l-85.28-1.43-67.51-54.99v-52.94l3.62,4.96c1.66,2.27,4.33,3.68,7.09,3.75l18.19.58c2.49.09,4.95-.88,6.72-2.63,1.78-1.76,2.77-4.2,2.71-6.68l-1.01-49.39c-.08-3.17-1.83-6.11-4.57-7.7l-7.88-4.55v-74.5l13.77-7.95.58,36.16v.05c.04,1.8.6,3.53,1.62,5.01.01.02.03.04.05.06l18.21,25.85c1.87,2.67,5.05,4.15,8.3,3.86,3.26-.29,6.13-2.33,7.48-5.28l26.94-58.47,22.21-19.43s.04-.04.06-.05c1.24-1.1,2.15-2.52,2.63-4.06l18.49-58.29c.31-.98.45-2.04.42-3.06l-.77-21.49,5.05,7.64-.55,88.51-22.17,15.62c-2.04,1.44-3.41,3.68-3.77,6.15-.36,2.47.33,5.01,1.87,6.96,9.23,11.71,18.78,26.78,28.01,41.34,9.49,14.97,19.31,30.45,29.12,42.9.01.02.03.03.04.05,1.74,2.18,4.34,3.43,7.14,3.43h12.87c2.83,0,5.46-1.28,7.18-3.48,9.84-12.48,19.66-28.28,29.16-43.56,9.23-14.84,18.76-30.19,27.96-41.86,1.58-2,2.25-4.59,1.85-7.11-.41-2.52-1.86-4.77-4-6.17l-21.87-14.41.41-88.98,4.01-6.24-.74,20.7c0,.11,0,.22,0,.33,0,.93.15,1.88.43,2.76l18.47,58.23c.5,1.61,1.44,3.04,2.7,4.15l22.21,19.43,26.95,58.49c1.37,2.95,4.24,4.97,7.48,5.27,3.25.29,6.42-1.18,8.29-3.84l18.21-25.85c1.08-1.52,1.66-3.31,1.68-5.17l.58-36.13,13.77,7.95v74.51l-7.88,4.55c-2.75,1.59-4.5,4.53-4.57,7.73l-1.01,49.35c-.06,2.5.93,4.94,2.71,6.7,1.77,1.76,4.23,2.71,6.72,2.63l18.19-.58c2.8-.09,5.44-1.49,7.09-3.75l3.62-4.97v52.8Z"/><path fill="#26f568" d="M219.35,450.67c-2.06,0-4.1-.7-5.75-2.06l-77.7-64.07c-2.81-2.32-3.95-6.09-2.9-9.58l13.77-45.67c.92-3.04,3.36-5.38,6.45-6.15,3.08-.77,6.34.13,8.59,2.37l64.07,64.07c1.7,1.7,2.65,4.01,2.65,6.41l-.14,45.67c-.01,3.49-2.03,6.66-5.19,8.15-1.22.58-2.54.86-3.84.86ZM152.03,374.42l58.34,48.11.07-22.84-50.74-50.74-7.68,25.46Z"/><path fill="#26f568" d="M304.01,450.67c-1.3,0-2.61-.28-3.84-.86-3.16-1.48-5.18-4.66-5.19-8.15l-.14-45.67c0-2.41.94-4.71,2.65-6.41l64.07-64.07c2.25-2.25,5.51-3.15,8.59-2.37,3.08.77,5.53,3.11,6.45,6.15l13.77,45.67c1.05,3.49-.09,7.26-2.9,9.58l-77.7,64.07c-1.65,1.36-3.69,2.06-5.75,2.06ZM312.91,399.69l.07,22.84,58.34-48.11-7.68-25.46-50.74,50.74Z"/></svg></span></header>
-<nav class="nav" aria-label="Main"><a href="#" data-k="home">My Boxes</a><a href="#info" data-k="info">Info</a><a href="#pos" data-k="pos" id="navpos" hidden>Sell</a><a href="#account" data-k="account" id="navacct">Sign in</a><a class="ext" href="https://www.legendarylayers3d.com/" target="_blank" rel="noopener">Shop</a></nav>
+<nav class="nav" aria-label="Main"><a href="#" data-k="home">My Boxes</a><a href="#info" data-k="info">Info</a><a href="#vendor" data-k="vendor" id="navvend" hidden>Vendor Dashboard</a><a href="#account" data-k="account" id="navacct">Sign in</a><a class="ext" href="https://www.legendarylayers3d.com/" target="_blank" rel="noopener">Shop</a></nav>
 <main id="app"></main>
 <footer class="ft"><p style="margin:0 0 12px">Deck Dex Boxes are made by Legendary Layers.</p><a class="btn sec coffee" id="bmc" href="https://buymeacoffee.com/legendarylayers3d" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c0 1 .8 1.2.8 2.2M11.5 3.5c0 1 .8 1.2.8 2.2"/></svg>Buy me a coffee</a></footer>
 <script>
@@ -465,7 +482,7 @@ function render(){view();bar()}
 function view(){
   var id=location.hash.slice(1),app=$('#app');if(id.indexOf('=')>-1||id=='home')id='';want='';
   demoMode();navSet();
-  if(!CODE.test(id))applyBrand(null);else brandFor(id);
+  brandNow();
   if(id.indexOf('booth/')!==0)document.documentElement.classList.remove('kiosk');
   if(id.indexOf('booth/')==0){var bp=id.slice(6).split('/');return boothView(app,bp[0],bp[1]=='kiosk')}
   if(id.indexOf('shop/')==0){scrollTo(0,0);return shopView(app,id.slice(5))}
@@ -474,6 +491,7 @@ function view(){
   if(id=='account'){scrollTo(0,0);return acctView(app)}
   if(id=='inventory'){scrollTo(0,0);return invView(app)}
   if(id=='pos'){return posView(app)}
+  if(id=='vendor'){scrollTo(0,0);return vendorDash(app)}
   if(id=='demo')return demoHome(app);
   var b=S.boxes[id];
   if(!b&&INDEMO){location.hash='demo';return}
@@ -568,8 +586,8 @@ function infoRun(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){go(e.target,e.isIntersecting)})},{threshold:.35});
   vs.forEach(function(v){io.observe(v)});
 }
-function navSet(){var id=location.hash.slice(1),k=(id=='info'||id=='account'||id=='pos')?id:(id.indexOf('shop/')==0||id.indexOf('booth/')==0)?'':'home';var na=document.getElementById('navacct');if(na)na.textContent=U?'Account':'Sign in';var nh=document.querySelector('.nav a[data-k=home]');if(nh)nh.textContent=U?'My Boxes':'Tap a Box';
-  var np=document.getElementById('navpos');if(np){if(!U)np.hidden=true;else myVendor().then(function(v){np.hidden=!(v&&v.pro&&U);if(v&&v.paid)liveOn()})}
+function navSet(){var id=location.hash.slice(1),k=(id=='info'||id=='account')?id:(id=='vendor'||id=='pos'||id=='inventory'||isInv(id))?'vendor':(id.indexOf('shop/')==0||id.indexOf('booth/')==0)?'':'home';var na=document.getElementById('navacct');if(na)na.textContent=U?'Account':'Sign in';var nh=document.querySelector('.nav a[data-k=home]');if(nh)nh.textContent=U?'My Boxes':'Tap a Box';
+  var np=document.getElementById('navvend');if(!U)document.documentElement.classList.remove('vendor');if(np){if(!U)np.hidden=true;else myVendor().then(function(v){np.hidden=!(v&&v.paid&&U);document.documentElement.classList.toggle('vendor',!!(v&&v.paid&&U));if(v&&v.paid)liveOn();brandNow()})}
   document.querySelectorAll('.nav a[data-k]').forEach(function(a){var on=a.getAttribute('data-k')==k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 
 var SHOP='https://www.legendarylayers3d.com/';
@@ -590,7 +608,7 @@ function boxView(app,id,b){
   var inv=isInv(id),t=totals(b),h=(INDEMO?'<a class="back" href="#demo">← Demo boxes</a>':inv?'<a class="back" href="#inventory">← Inventory</a>':'<a class="back" href="#">← All boxes</a>')+'<h1>'+esc(b.name)+'</h1><p class="sub"><span class="chip">'+GAMES[gameOf(b)]+'</span> <span class="chip">'+(inv?'Not in a box yet':id)+'</span></p>';
   if(inv)h+='<div class="card invimp"><b class="vh">Import your inventory</b><p class="note" style="margin:6px 0 10px">Upload a CSV of your '+GSHORT[gameOf(b)]+' inventory. You can import more than one file; matching cards are combined.</p><button class="pri" onclick="impPick()">Import CSV</button></div>';
   if(!b.cards.length&&!inv)h+='<div class="card"><label class="l">Card game for this box (you can change it while the box is empty)</label>'+gamePick(gameOf(b),'setBoxGame')+'</div>';
-  if(INDEMO)h+='<div class="card acct demobar" role="status"><span><b>Demo box.</b> Try the search box, sort menu and filters below. Changes are not saved.</span><a class="btn" href="'+SHOP+'" target="_blank" rel="noopener">Get a Deck Dex Box</a></div>';
+  if(INDEMO)h+='<div class="card acct demobar" role="status"><span><b>Demo box.</b> Try the search box, sort menu and filters below. Changes are not saved.</span><a class="btn getbox" href="'+SHOP+'" target="_blank" rel="noopener">Get a Deck Dex Box</a></div>';
   var gm=gameOf(b),mg=gm!='pokemon',gc=GCFG[gm]||{};
   h+='<div class="stats"><div class="stat"><b>'+t.t+'</b><span>total cards</span></div><div class="stat"><b>'+t.u+'</b><span>unique</span></div><div class="stat"><b>'+(t.pc?fmt(t.v):'—')+'</b><span>est. value'+(t.pc&&t.pc<t.u?' ('+t.pc+' of '+t.u+' priced)':'')+'</span></div></div>';
   var lp=lastPriced(b);
@@ -613,7 +631,7 @@ function boxView(app,id,b){
   var tagBox=CODE.test(id)&&!!sb;
   var canDe=false;
   if(!INDEMO&&CODE.test(id)&&U&&sb)h+='<div class="card xfer" id="xfer"><p class="note" style="margin:0">Loading\u2026</p></div>';
-  app.innerHTML=h;filtBar();list();impDraw();scanDraw();if(inv)sortBar();
+  app.innerHTML=h;filtBar();list();impDraw();scanDraw();if(inv)sortBar();if(CODE.test(id)&&U&&!INDEMO)vdelSlot(id);
   if(INDEMO)demoArrange();
   if($('#xfer'))xferLoad(id);
   if($('#lstb')&&!INDEMO)myVendor().then(function(v){var bt=$('#lstb');if(v&&v.paid&&bt){bt.hidden=false;lstDraw()}});
@@ -1549,8 +1567,11 @@ async function xAccept(id){
 /* ---- vendor accounts: card shops brand the Deck Dex Boxes they sell ---- */
 var VFONTS=['Geist','Poppins','Montserrat','Oswald','Nunito','Space Grotesk','Playfair Display','Bebas Neue','Bangers','Press Start 2P'];
 var VEND=null,VENDU='',BRANDS={},CURB=null,VDRAFT=null;
-async function myVendor(force){if(!sb||!U)return null;if(VENDU!==U.id||force){VENDU=U.id;VEND=undefined}
-  if(VEND===undefined){try{var r=await sb.rpc('my_vendor');VEND=r.error?null:(r.data||null)}catch(e){VEND=null}}return VEND}
+var VENDP=null;
+async function myVendor(force){if(!sb||!U)return null;if(VENDU!==U.id){VENDU=U.id;VEND=undefined;VENDP=null}
+  if(VEND!==undefined&&!force)return VEND;
+  if(!VENDP)VENDP=(async function(){var nv;try{var r=await sb.rpc('my_vendor');nv=r.error?null:(r.data||null)}catch(e){nv=null}VEND=nv;VENDP=null;return nv})();
+  return VENDP}
 function hexOk(h){return/^#[0-9a-f]{6}$/i.test(h||'')}
 function hx(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function toHex(c){return'#'+c.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return(v<16?'0':'')+v.toString(16)}).join('')}
@@ -1583,7 +1604,10 @@ function applyBrand(v){
 }
 async function boxBrand(id){if(!sb||!CODE.test(id))return null;if(id in BRANDS)return BRANDS[id];
   try{var r=await sb.rpc('box_brand',{c:id});BRANDS[id]=r.error?null:(r.data||null)}catch(e){BRANDS[id]=null}return BRANDS[id]}
-async function brandFor(id){var v=await boxBrand(id);if(location.hash.slice(1)===id)applyBrand(v)}
+// a signed-in vendor sees their own shop branding on every page; a box from another shop shows that shop's branding
+function myBrand(){return U&&VEND&&VEND.paid&&VEND.name?{name:VEND.name,slug:VEND.slug,brand:VEND.brand||{}}:null}
+async function brandFor(id){var v=await boxBrand(id);if(location.hash.slice(1)===id)applyBrand(v||myBrand())}
+function brandNow(){var id=location.hash.slice(1);if(id.indexOf('shop/')==0||id.indexOf('booth/')==0)return;if(CODE.test(id))brandFor(id);else applyBrand(myBrand())}
 async function canAct(id){try{var r=await sb.rpc('can_activate',{c:id});return !r.error&&r.data===true}catch(e){return false}}
 async function vendorAdd(id){var m=$('#vam'),r;if(m)m.textContent='Adding…';
   try{r=await sb.rpc('vendor_add_box',{c:id})}catch(e){r={error:e}}var d=r&&r.data;
@@ -1606,9 +1630,10 @@ async function vendorLoad(){
     el.innerHTML=planPitch(v);
     if(location.hash.slice(1)=='account'&&VWAIT){el.querySelector('#vbm').textContent='Payment received? Your vendor account turns on within a minute. This page checks automatically.';setTimeout(function(){if(VWAIT-->0&&$('#vend'))vendorLoad()},4000)}
     return}
-  VWAIT=0;VDRAFT=VDRAFT||{name:v.name||'',slug:v.slug||'',bg:(v.brand||{}).bg||'#041422',acc:(v.brand||{}).acc||'#26f568',font:(v.brand||{}).font||'Geist',logo:(v.brand||{}).logo||'',link:(v.brand||{}).link||''};
+  VWAIT=0;if(location.hash.slice(1)!='vendor'){el.innerHTML=vendorLink();return}
+  VDRAFT=VDRAFT||{name:v.name||'',slug:v.slug||'',bg:(v.brand||{}).bg||'#041422',acc:(v.brand||{}).acc||'#26f568',font:(v.brand||{}).font||'Geist',logo:(v.brand||{}).logo||'',link:(v.brand||{}).link||''};
   var d=VDRAFT,opts=VFONTS.map(function(f){return'<option'+(f==d.font?' selected':'')+'>'+f+'</option>'}).join('');
-  el.innerHTML=planBox(v)+'<b class="vh">Your shop branding</b><p class="note" style="margin:6px 0 12px">Customers see this when they tap a Deck Dex Box from your shop.</p>'
+  var bb=v.brand||{},brandHtml=VBOPEN?('<b class="vh" id="vbrand">Your shop branding</b><p class="note" style="margin:6px 0 12px">Customers see this when they tap a Deck Dex Box from your shop.</p>'
    +'<div class="vgrid"><div>'
    +'<label class="l" for="vn">Shop name</label><input id="vn" maxlength="60" value="'+esc(d.name)+'" oninput="vSet(\'name\',this.value)">'
    +'<label class="l" for="vs">Shop page link</label><div class="vslug"><span>deckdex.io/#shop/</span><input id="vs" maxlength="40" value="'+esc(d.slug)+'" oninput="vSet(\'slug\',this.value.toLowerCase().replace(/[^a-z0-9-]/g,\'\'))" placeholder="your-shop"></div>'
@@ -1617,12 +1642,58 @@ async function vendorLoad(){
    +'<label class="l" for="vf">Heading font</label><select id="vf" onchange="vSet(\'font\',this.value)">'+opts+'</select>'
    +'<label class="l" for="vk">Your store website (optional)</label><input id="vk" type="url" placeholder="https://yourshop.com" value="'+esc(d.link)+'" oninput="vSet(\'link\',this.value.trim())">'
    +'</div><div><label class="l">Preview</label><div id="vprev"></div></div></div>'
-   +'<div class="row" style="margin-top:14px;align-items:center"><button class="pri" onclick="vSave()">Save branding</button>'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'</div><p class="note" id="vsm" role="status"></p>'
-   +posCardAcct(v)+invCard()+'<div class="vhow" id="vbooth"></div>'
-   +'<div class="vhow"><b>Adding boxes to your shop</b><p class="note" style="margin:6px 0 0">When you get Deck Dex Boxes from Legendary Layers, tap each one with your phone while signed in and choose <b>Add to my shop</b>. The box is then locked. When you sell it, tap it again and choose <b>Activate box</b> so your customer can register it.</p></div>';
-  vPrev();boothCtl(v);
+   +'<div class="row" style="margin-top:14px;align-items:center"><button class="pri" onclick="vSave()">Save branding</button><button class="ghost" onclick="VBOPEN=false;VDRAFT=null;vendorLoad()">Cancel</button>'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'</div><p class="note" id="vsm" role="status"></p>'):'<div class="vbsum" id="vbrand"><div class="vbsw" style="background:'+esc(bb.bg||'#041422')+'">'+(bb.logo?'<img src="'+esc(bb.logo)+'" alt="">':'<span style="background:'+esc(bb.acc||'#26f568')+'"></span>')+'</div><div class="t"><b>'+(v.name?esc(v.name):'Shop branding')+'</b><small>'+(v.name?'Your logo, colors and font on every box you sell'+(v.slug?' \u00b7 deckdex.io/#shop/'+esc(v.slug):''):'Add your shop name, logo and colors so customers see your brand.')+'</small></div><div class="row" style="margin:0">'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'<button class="pri" onclick="vbOpen()">'+(v.name?'Change shop branding':'Set up shop branding')+'</button></div></div><p class="note" id="vsm" role="status"></p>';
+  el.innerHTML=(VBOPEN?'':'<b class="vh">Shop branding</b>')+brandHtml+'<b class="vh" style="display:block;margin-top:20px">Plan &amp; billing</b>'+planBox(v);
+  if(VBOPEN)vPrev();boothCtl(v);
 }
-var VWAIT=0;
+var VWAIT=0,VBOPEN=false;
+function vbOpen(){VBOPEN=true;vendorLoad().then(function(){vdGo('#vbrand')})}
+/* ---- Vendor Dashboard: every vendor tool, grouped by what you're trying to do ---- */
+function howTo(steps){return'<details class="how"><summary>How it works</summary><ol>'+steps.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol></details>'}
+function vtool(o){return'<div class="card vtool"'+(o.id?' id="'+o.id+'"':'')+'><div class="vthead"><div><b>'+o.t+'</b><p class="note">'+o.d+'</p></div>'+(o.btn||'')+'</div>'+(o.body||'')+(o.how?howTo(o.how):'')+'</div>'}
+function vendorDash(app){
+  if(!U){app.innerHTML='<h1>Vendor Dashboard</h1><p class="sub">Sign in to your vendor account to use your vendor tools.</p><a class="btn pri" href="#account">Sign in</a>';return}
+  app.innerHTML='<h1>Vendor Dashboard</h1><p class="note">Loading…</p>';
+  try{if(sessionStorage.getItem('pkbox:vpay')){sessionStorage.removeItem('pkbox:vpay');VWAIT=8}}catch(e){}
+  myVendor(true).then(function(v){if(location.hash.slice(1)!='vendor')return;brandNow();
+    if(!v||!v.paid){app.innerHTML='<h1>Vendor Dashboard</h1>'+vendorCard();setTimeout(vendorLoad,0);return}
+    var h='<h1>Vendor Dashboard</h1><p class="sub">Everything for running '+esc(v.name||'your card business')+', in one place. Tap <b>How it works</b> on any tool for step-by-step help.</p><div id="vdtop"></div>';
+    h+='<section class="vds"><h2>Sell</h2>'
+     +vtool({t:'Point of sale',d:'Ring up sales at your counter or booth. Sold cards come out of their boxes right away, on every device signed in to your shop.',btn:'<a class="btn pri" href="#pos">Open point of sale</a>',
+        how:['Tap <b>Open point of sale</b> (or <b>Sell</b> after opening it once).','Search for a card. Results come from every box and your unsorted inventory, with how many are left.','Tap <b>Add</b>. Change the price in the cart if you like, and add a discount in $ or %.','Choose <b>Cash</b>, <b>Card</b> or <b>Other</b> and tap <b>Complete sale</b>. Take payment the way you normally do.','Open the <b>Sales</b> tab for daily totals, refunds (cards go back in their box) and a CSV download.']})
+     +vtool({t:'List cards for sale online',d:'Turn a whole box of tracked cards into a file you can upload to TCGplayer or eBay, priced from market value.',btn:'<a class="btn sec" href="#">Choose a box</a>',
+        how:['Open any of your boxes from <b>My Boxes</b> (or your unsorted inventory).','Tap <b>List for sale</b>.','Pick <b>TCGplayer</b> or <b>eBay</b>, set your price (% of market) and shipping, then download the file.','Upload it: on TCGplayer use the Seller Portal’s inventory import; on eBay use Seller Hub → Reports → Upload.']})
+     +'<div class="card vtool"><div id="vbooth"></div>'+howTo(['Tick <b>Customer Search Mode is on</b> and pick the boxes customers may search. Only boxes with cards in them show anything.','Choose whether to show prices, and at what % of market, then tap <b>Save Customer Search Mode</b>. It tells you how many cards customers can search.','Put <b>Open booth screen</b> on a tablet, print the <b>booth sign</b> QR code, or share the booth link.','When a customer finds a card, the screen tells your staff which box it’s in.','Untick it and save when you’re done.'])+'</div>'
+     +'</section>';
+    h+='<section class="vds"><h2>Stock</h2>'
+     +vtool({t:'Inventory',d:'Import your whole inventory from a CSV, then sort it into your boxes by set, by value or card by card.',btn:'<a class="btn pri" href="#inventory">Open inventory</a>',
+        how:['Tap <b>Open inventory</b> and pick a card game.','Tap <b>Import CSV</b> and choose your file (from TCGplayer, a store system or another app). Deck Dex matches each card and adds pictures.','Tap <b>Update prices</b> if you want to sort by value.','Under <b>Sort into boxes</b>, tick cards and choose a box, select everything worth more than an amount, or use <b>Sort by set</b> to send whole sets to boxes at once.','Made a mistake? Tap <b>Undo</b> right after a move.']})
+     +vtool({t:'Add boxes to your shop',d:'Deck Dex Boxes you sell show your branding to the customer who registers them.',
+        how:['Signed in to this account, tap a new Deck Dex Box with your phone.','Choose <b>Add to my shop</b>. The box is now yours to sell and stays locked.','When you sell it, tap it again and choose <b>Activate box</b>.','Your customer taps it, registers it, and sees your shop’s branding.']})
+     +qrCard()
+     +vtool({t:'Delete a box',d:'Remove a box and its cards from your account.',
+        how:['Open the box from <b>My Boxes</b>.','Scroll to the bottom and tap <b>Delete this box</b>, then confirm.','A Deck Dex Box goes back into your shop, locked, ready to sell again. A printed QR code tag stops working.']})
+     +'</section>';
+    h+='<section class="vds"><h2>Your shop</h2><div class="card" id="vend"></div></section>'
+     +'<p class="note" style="text-align:center;margin:22px 0 0">Need more help? See the <a href="#info">Info</a> page.</p>';
+    app.innerHTML=h;vendorLoad();qrLoad();vdTop(v)})}
+function vdGo(sel){var e=$(sel);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+function vdTop(v){var el=$('#vdtop');if(!el)return;if(!v||!v.paid){el.innerHTML='';return}
+  var inBox=0,uns=0,nb=0;Object.keys(S.boxes).forEach(function(i){var t=totals(S.boxes[i]).t;if(CODE.test(i)){inBox+=t;nb++}else if(isInv(i))uns+=t});
+  function paint(sold){
+    var steps=[[!!v.name,'Brand your shop','Add your shop name, logo and colors.','<button onclick="vbOpen()">Set up</button>'],
+      [nb>0,'Add your boxes','Register a box, or add Deck Dex Boxes to your shop.','<button onclick="vdGo(\'.vds:nth-of-type(2)\')">Show me</button>'],
+      [inBox+uns>0,'Bring in your cards','Import a CSV of your inventory, or scan cards into a box.','<a class="btn" href="#inventory">Import</a>'],
+      [sold,'Make your first sale','Try the point of sale with any card.','<a class="btn" href="#pos">Sell</a>']];
+    var left=steps.filter(function(s){return!s[0]}).length;
+    el.innerHTML='<div class="stats vdstats"><div class="stat"><b id="vdsales">—</b><span>sales today</span></div><div class="stat"><b>'+inBox+'</b><span>cards in boxes</span></div><div class="stat"><b>'+uns+'</b><span>unsorted</span></div></div>'
+     +(left?'<div class="card vstart"><b class="vh">Getting started</b><p class="note" style="margin:4px 0 8px">'+(4-left)+' of 4 done</p>'+steps.map(function(s,i){return'<div class="vstep'+(s[0]?' done':'')+'"><span class="vnum">'+(s[0]?'✓':i+1)+'</span><div class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small></div>'+(s[0]?'':s[3])+'</div>'}).join('')+'</div>':'')}
+  paint(false);
+  var d=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  sb.from('sales').select('total,refunded_at,created_at').order('created_at',{ascending:false}).then(function(r){if(r.error||!$('#vdtop'))return;var rows=r.data||[];paint(rows.length>0);
+    var t=0,n=0;rows.forEach(function(s){if(!s.refunded_at&&new Date(s.created_at)>=a){t+=+s.total;n++}});var e=$('#vdsales');if(e){e.textContent=fmt(t);e.title=n+' sale'+(n==1?'':'s')}}).catch(function(){})}
+function vendorLink(){return'<b class="vh">Vendor Pro</b><p class="note" style="margin:6px 0 12px">Your point of sale, inventory, Customer Search Mode, QR code tags, branding and billing are all in the Vendor Dashboard.</p><a class="btn pri" href="#vendor">Open Vendor Dashboard</a>'}
+
 /* ---- vendor plans (Stripe subscriptions) ---- */
 var PLANP={pro:{month:8,year:70}},PLIFE=299,PTRIAL=7,VINT='year',VCHG=null;
 function pname(t){return'Vendor Pro'}
@@ -1700,7 +1771,7 @@ async function vSave(){
   try{r=await sb.rpc('save_brand',{p_name:d.name,p_slug:d.slug,p_brand:{bg:d.bg,acc:d.acc,font:d.font,logo:d.logo,link:d.link}})}catch(e){r={error:e}}
   var x=r&&r.data;
   if(r.error||x!='saved'){if(m)m.textContent=x=='bad_name'?'Enter a shop name (2 to 60 characters).':x=='bad_slug'?'Enter a shop page link of 3 to 40 letters, numbers or dashes.':x=='slug_taken'?'That shop page link is taken. Try another.':x=='not_vendor'?'Your vendor account isn’t active yet.':'Couldn’t save'+(r.error&&r.error.message?' ('+String(r.error.message).slice(0,120)+')':'')+'. Please try again.';return}
-  BRANDS={};VDRAFT=null;await vendorLoad();var sm=$('#vsm');if(sm)sm.textContent='Saved. Boxes from your shop now show this branding.';
+  BRANDS={};VDRAFT=null;VBOPEN=false;await myVendor(true);await vendorLoad();brandNow();var sm=$('#vsm');if(sm)sm.textContent='Saved. Boxes from your shop now show this branding.';
 }
 async function vendorBuy(t){
   var m=$('#vbm'),r;if(m)m.textContent='Opening secure checkout\u2026';
@@ -1804,8 +1875,10 @@ function boothUrl(slug,kiosk){return'https://deckdex.io/#booth/'+slug+(kiosk?'/k
 function boothPrice(c,d){if(!d.prices)return null;var p=parseFloat(c.p),f=COND[c.cond];if(isNaN(p)||f==null)return null;return Math.round(p*f*(+d.pct||100))/100}
 async function boothView(app,slug,kiosk){
   document.documentElement.classList.toggle('kiosk',!!kiosk);
-  if(!BOOTH||BOOTH.slug!==slug){BOOTH={slug:slug,d:null,q:'',sort:'pd',sel:-1};app.innerHTML='<p class="note">Loading the booth…</p>';
+  var fresh=!BOOTH||BOOTH.slug!==slug||!BOOTH.at||Date.now()-BOOTH.at>5000;
+  if(fresh){var keep=BOOTH&&BOOTH.slug===slug?BOOTH:null;BOOTH={slug:slug,d:null,q:keep?keep.q:'',sort:keep?keep.sort:'pd',sel:-1,at:Date.now()};if(!keep)app.innerHTML='<p class="note">Loading the booth\u2026</p>';
     try{var r=await sb.rpc('booth_catalog',{s:slug});BOOTH.d=r.error?null:r.data}catch(e){BOOTH.d=null}}
+  boothTick(slug);
   if(location.hash.slice(1).indexOf('booth/'+slug)!==0)return;
   var d=BOOTH.d;applyBrand(d&&d.name?{name:d.name,slug:d.slug,brand:d.brand}:null);
   if(!d){app.innerHTML='<h1>Booth not found</h1><p class="sub">Check the link and try again.</p>';return}
@@ -1818,7 +1891,14 @@ async function boothView(app,slug,kiosk){
   boothList();
   if(kiosk)boothIdle();
 }
-function boothExit(){return'<a class="bexit" href="#account">Exit booth screen</a>'}
+// keep the booth screen current (new cards, point-of-sale sales) without interrupting someone mid-search
+var BTICK=null;
+function boothTick(slug){clearInterval(BTICK);BTICK=setInterval(async function(){
+  if(location.hash.slice(1).indexOf('booth/'+slug)!==0){clearInterval(BTICK);BTICK=null;return}
+  if($('#bmod')&&$('#bmod').innerHTML)return;
+  try{var r=await sb.rpc('booth_catalog',{s:slug});if(!r.error&&r.data&&BOOTH&&BOOTH.slug===slug){var before=JSON.stringify(BOOTH.d);BOOTH.d=r.data;BOOTH.at=Date.now();if(JSON.stringify(r.data)!==before){if(!r.data.on||!(before&&JSON.parse(before).on))render();else boothList()}}}catch(e){}
+},60000)}
+function boothExit(){return'<a class="bexit" href="'+(U&&VEND&&VEND.paid?'#vendor':'#')+'">Exit booth screen</a>'}
 function bnorm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function boothCards(){var d=BOOTH.d,q=bnorm(BOOTH.q),ws=q?q.split(' '):[];
   var l=(d.cards||[]).map(function(c,i){c.i=i;c.bp=boothPrice(c,d);return c}).filter(function(c){var t=' '+bnorm([c.name,c.set,c.num,c.box].join(' '))+' ';return ws.every(function(w){return t.indexOf(w)>-1})});
@@ -1826,7 +1906,8 @@ function boothCards(){var d=BOOTH.d,q=bnorm(BOOTH.q),ws=q?q.split(' '):[];
   return l}
 function boothImg(c){var lo=c.img||'';if(+c.tp>0)return TCGI+c.tp+'_200w.jpg';return lo}
 function boothList(){var g=$('#bgrid');if(!g)return;var l=boothCards(),n=$('#bn'),tot=(BOOTH.d.cards||[]).length;
-  if(n)n.textContent=BOOTH.q?(l.length?l.length+' match'+(l.length==1?'':'es'):'No matches. Try fewer words, or ask a staff member.'):tot+' cards to browse';
+  if(n)n.textContent=BOOTH.q?(l.length?l.length+' match'+(l.length==1?'':'es'):'No matches. Try fewer words, or ask a staff member.'):tot?tot+' card'+(tot==1?'':'s')+' to browse':'No cards to browse yet.';
+  if(!tot&&!BOOTH.q){g.innerHTML='<div class="empty">'+(U&&VEND&&VEND.slug===BOOTH.slug?'Customers can\u2019t see any cards yet. On the Account tab, under Customer Search Mode, tick boxes that have cards in them and tap Save. Cards you add to those boxes later show up here within a minute.':'This shop hasn\u2019t added any cards yet. Ask a staff member for help finding a card.')+'</div>';return}
   g.innerHTML=l.slice(0,240).map(function(c){return'<button class="btile" onclick="boothOpen('+c.i+')">'+(boothImg(c)?'<img src="'+esc(boothImg(c))+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="bnoimg"></span>')
     +'<b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small><span class="bmeta"><span class="chip">'+esc(c.cond||'')+'</span>'+(+c.qty>1?'<span>×'+esc(c.qty)+'</span>':'')+(c.bp!=null?'<span class="bpr">'+fmt(c.bp)+'</span>':'')+'</span></button>'}).join('')
     +(l.length>240?'<p class="note">Showing the first 240. Search to narrow it down.</p>':'');
@@ -1858,7 +1939,7 @@ function boothBox(i,on){var a=BDRAFT.boxes,k=a.indexOf(i);if(on&&k<0)a.push(i);i
 async function boothSave(){var m=$('#bsm'),d=BDRAFT,r;if(!d)return;if(m)m.textContent='Saving…';await doPush();
   try{r=await sb.rpc('save_booth',{p_on:d.on,p_boxes:d.boxes,p_prices:d.prices,p_pct:d.pct})}catch(e){r={error:e}}var x=r&&r.data;
   if(r.error||x!='saved'){if(m)m.textContent=x=='not_pro'?'Customer Search Mode is part of Vendor Pro.':x=='no_slug'?'Save your shop branding with a shop page link first.':'Couldn’t save. Please try again.';return}
-  BOOTH=null;if(m)m.textContent=d.on?'Saved. Customer Search Mode is on: customers can search '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved. Customer Search Mode is off.'}
+  BOOTH=null;if(d.on&&VEND&&VEND.slug){try{var bc=await sb.rpc('booth_catalog',{s:VEND.slug});var nc=bc.data&&bc.data.cards?bc.data.cards.length:0;if(m){m.textContent=nc?'Saved. Customers can now search '+nc+' card'+(nc==1?'':'s')+' from '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved, but the boxes you picked have no cards in them yet, so customers won\u2019t see anything. Tick boxes that have cards, or add cards and save again.'}return}catch(e){}}if(m)m.textContent=d.on?'Saved. Customer Search Mode is on: customers can search '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved. Customer Search Mode is off.'}
 function boothSign(slug,name){
   var w=window.open('','_blank');if(!w)return;var url=boothUrl(slug);
   function write(svg){w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(name)+' booth sign</title><style>body{font-family:system-ui,sans-serif;text-align:center;margin:40px;color:#111}h1{font-size:44px;margin:0 0 10px}p{font-size:22px;margin:6px 0}.qr svg{width:340px;height:340px;margin:26px auto 14px;display:block}.u{font-size:18px;color:#444}.pw{margin-top:30px;font-size:14px;color:#666}@media print{button{display:none}}</style></head><body>'
@@ -1874,10 +1955,10 @@ function qrUrl(code){return'https://deckdex.io/#'+code}
 function qrCard(){return'<div class="card" id="qrc"><p class="note" style="margin:0">Loading…</p></div>'}
 async function qrLoad(msg){var el=$('#qrc');if(!el)return;var r;
   try{r=await sb.rpc('my_qr')}catch(e){r={error:e}}el=$('#qrc');if(!el)return;
-  if(r.error||!r.data||!r.data.vendor){el.remove();return}  // vendor accounts only
+  if(r.error||!r.data||!r.data.vendor||location.hash.slice(1)!='vendor'){el.remove();return}  // vendor accounts only, on the dashboard
   QRD=r.data;var tags=QRD.tags||[],lim=QRD.limit,left=lim==null?50:Math.max(0,Math.min(50,lim-(+QRD.used||0)));
   tags.forEach(function(t){if(S.boxes[t.code])t.name=S.boxes[t.code].name});
-  var h='<b>QR code tags</b><p class="note" style="margin:6px 0 10px">Have a deck box without a Deck Dex tag? Make a QR code for it, print it and stick it on. Scanning the code with a phone camera opens that box, just like tapping a Deck Dex Box.</p>'
+  var h='<b>QR code tags</b><p class="note" style="margin:6px 0 10px">Have a deck box without a Deck Dex tag? Make a QR code for it, print it and stick it on. Scanning the code with a phone camera opens that box, just like tapping a Deck Dex Box.</p>'+howTo(['Type a box name, pick the card game and how many tags you need, then tap <b>Make QR tags</b>. Each tag is a new box in your account.','Tick the tags to print, choose a label size and tap <b>Print selected</b>. Print at 100% (actual size).','Stick a label on each deck box. Scanning it with a phone camera opens that box.','Lost a label? Tick it and print it again. It opens the same box.'])
     +(lim==null?'<p class="note" style="margin:0 0 8px">Unlimited with Vendor Pro.</p>':'<p class="note" style="margin:0 0 8px">'+(+QRD.used||0)+' of '+lim+' QR code tags used.</p>')
     +(left<1?proUp('Unlimited QR code tags',1):'<div class="qrmake"><label class="l">Box name</label><input id="qrn" placeholder="e.g. Trade binder" maxlength="60">'
     +'<div class="row" style="align-items:center;margin-top:8px"><label class="note" for="qrk" style="margin:0">How many</label><input id="qrk" type="number" min="1" max="'+left+'" value="1" style="width:84px"><span class="note" style="margin:0">'+(lim==null?'Up to 50 at a time.':left+' left.')+'</span></div>'
@@ -1915,10 +1996,10 @@ function invId(g){return U?'inv-'+U.id.replace(/-/g,'').slice(0,12)+'-'+g:''}
 function invList(){return Object.keys(S.boxes).filter(isInv)}
 function invView(app){
   if(!U){app.innerHTML='<h1>Inventory</h1><p class="sub">Sign in to your vendor account to import and sort your inventory.</p><a class="btn pri" href="#account">Sign in</a>';return}
-  app.innerHTML='<a class="back" href="#account">← Account</a><h1>Inventory</h1><p class="note">Loading…</p>';
+  app.innerHTML='<a class="back" href="#vendor">← Vendor Dashboard</a><h1>Inventory</h1><p class="note">Loading…</p>';
   myVendor().then(function(v){if(location.hash.slice(1)!='inventory')return;
-    if(!v||!v.paid){app.innerHTML='<a class="back" href="#account">← Account</a><h1>Inventory</h1><p class="sub">Importing and sorting your whole inventory is part of a vendor account.</p><a class="btn pri" href="#account">See vendor plans</a>';return}
-    var h='<a class="back" href="#account">← Account</a><h1>Inventory</h1><p class="sub">Import your whole inventory from a CSV, then sort it into your Deck Dex Boxes. Pick a card game to start. Each game has its own unsorted inventory.</p>';
+    if(!v||!v.paid){app.innerHTML='<a class="back" href="#vendor">← Vendor Dashboard</a><h1>Inventory</h1><p class="sub">Importing and sorting your whole inventory is part of a vendor account.</p><a class="btn pri" href="#account">See vendor plans</a>';return}
+    var h='<a class="back" href="#vendor">← Vendor Dashboard</a><h1>Inventory</h1><p class="sub">Import your whole inventory from a CSV, then sort it into your Deck Dex Boxes. Pick a card game to start. Each game has its own unsorted inventory.</p>';
     Object.keys(GAMES).forEach(function(g){var id=invId(g),b=S.boxes[id],t=b?totals(b):null;
       h+='<a class="card boxlink" href="#" onclick="invOpen(\''+g+'\');return false"><span><b>'+GAMES[g]+'</b><br><small>'+(t&&t.t?t.t+' cards to sort · '+t.u+' unique'+(t.pc?' · ~'+fmt(t.v):''):'Nothing imported yet')+'</small></span><span class="chip">'+(t&&t.t?'Sort':'Import')+'</span></a>'});
     h+='<p class="note">Your CSV can come from TCGplayer, a store system or another collection app. Deck Dex matches each card, adds pictures and can price everything.</p>';
@@ -1988,7 +2069,7 @@ function posView(app){
     liveOn();posDraw()})}
 function posDraw(){var app=$('#app');if(!app||location.hash.slice(1)!='pos')return;
   var keepQ=document.activeElement&&document.activeElement.id=='posq';
-  var h='<div class="pos"><div class="postop"><h1>Point of sale</h1><div class="vint" role="tablist"><button class="'+(POS.tab=='sell'?'on':'')+'" onclick="POS.tab=\'sell\';posDraw()">Sell</button><button class="'+(POS.tab=='sales'?'on':'')+'" onclick="POS.tab=\'sales\';posDraw();salesLoad()">Sales</button></div></div>';
+  var h='<a class="back" href="#vendor">← Vendor Dashboard</a><div class="pos"><div class="postop"><h1>Point of sale</h1><div class="vint" role="tablist"><button class="'+(POS.tab=='sell'?'on':'')+'" onclick="POS.tab=\'sell\';posDraw()">Sell</button><button class="'+(POS.tab=='sales'?'on':'')+'" onclick="POS.tab=\'sales\';posDraw();salesLoad()">Sales</button></div></div>';
   if(POS.tab=='sales'){h+='<div id="sales"><p class="note">Loading sales…</p></div></div>';app.innerHTML=h;if(POS.sales)salesDraw();return}
   if(POS.done){var d=POS.done;h+='<div class="card posdone" role="status"><b>Sale complete · '+fmt(d.total)+'</b><span class="note">'+d.n+' card'+(d.n==1?'':'s')+' · '+({cash:'Cash',card:'Card',other:'Other'}[d.method])+'. The cards are out of their boxes on every device.</span><div class="row" style="margin:6px 0 0"><button class="ghost" onclick="posRefund(\''+d.id+'\',1)">Refund this sale</button><button onclick="POS.done=null;posDraw()">Close</button></div></div>'}
   h+='<div class="posgrid"><div class="posl"><input id="posq" class="posq" type="search" placeholder="Search your boxes for a card…" autocomplete="off" value="'+esc(POS.q)+'" oninput="POS.q=this.value;posRes()"><div id="posr"></div></div>'
@@ -2155,6 +2236,22 @@ async function deactivate(){
   delete S.boxes[id];S.gone=(S.gone||[]).filter(function(x){return x!=id});persist();pend('');
   DEACT=false;FLASH='\u201c'+b.name+'\u201d was deactivated and its cards were removed.';location.hash='';
 }
+// ---- vendors can delete their own boxes (regular accounts can't) ----
+var VDEL=null;
+function vdelSlot(id){myVendor().then(function(v){if(!v||!v.paid||location.hash.slice(1)!==id||!S.boxes[id])return;var app=$('#app');if(!app||$('#vdel'))return;
+  var d=document.createElement('div');d.id='vdel';d.className='vdel';app.appendChild(d);vdelDraw(id)})}
+function vdelDraw(id){var el=$('#vdel'),b=S.boxes[id];if(!el||!b)return;
+  if(VDEL!==id){el.innerHTML='<button class="linkish danger-l" onclick="VDEL=\''+id+'\';vdelDraw(\''+id+'\');var x=$(\'#vdack\');if(x)x.scrollIntoView({block:\'center\'})">Delete this box</button>';return}
+  var n=0;b.cards.forEach(function(c){n+=c.qty});
+  el.innerHTML='<div class="card vdelc"><b>Delete “'+esc(b.name)+'”?</b><p class="note err" style="font-weight:600;margin:6px 0">This can’t be undone.</p>'
+   +'<p class="note">The box and '+(n?'all '+n+' card'+(n==1?'':'s')+' in it':'its card list')+' are removed from your account on every device. A Deck Dex Box goes back into your shop, locked, so you can activate it and sell it again. A printed QR code tag stops working.</p>'
+   +'<label class="note" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="vdack" style="margin-top:3px" onchange="$(\'#vdgo\').disabled=!this.checked"> <span>I understand the box and its cards will be deleted.</span></label>'
+   +'<div class="row"><button class="danger solid" id="vdgo" disabled onclick="vdelGo(\''+id+'\')">Delete box</button><button class="ghost" onclick="VDEL=null;vdelDraw(\''+id+'\')">Cancel</button></div><p class="note err" id="vdm" role="status"></p></div>'}
+async function vdelGo(id){var b=S.boxes[id]||{name:id},m=$('#vdm'),btn=$('#vdgo');if(!$('#vdack').checked)return;btn.disabled=true;if(m){m.className='note';m.textContent='Deleting…'}
+  var r;try{r=await sb.rpc('vendor_delete_box',{c:id})}catch(e){r={error:e}}
+  if(r.error||r.data!=='deleted'){if(m){m.className='note err';m.textContent=r.data=='not_vendor'?'Deleting boxes is part of a vendor account.':r.data=='not_yours'?'This box isn’t registered to your account.':/vendor_delete_box|PGRST202/i.test(String(r.error&&r.error.message||''))?'Deleting isn’t set up on the server yet (run vendor-delete-box.sql), so nothing was changed.':'Couldn’t delete this box, so nothing was changed. Please try again.'}btn.disabled=false;return}
+  delete S.boxes[id];S.gone=(S.gone||[]).filter(function(x){return x!=id});persist();VDEL=null;BRANDS={};
+  FLASH='“'+b.name+'” was deleted.';location.hash=''}
 function delBox(){if(confirm('Delete this box and its card list from this device?')){var gid=location.hash.slice(1);delete S.boxes[gid];(S.gone=S.gone||[]).push(gid);save();location.hash=''}}
 /* links to "#" (My Boxes, the logo, Back) go home reliably on every browser, including iPhone Safari */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();
