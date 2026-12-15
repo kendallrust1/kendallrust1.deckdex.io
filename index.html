@@ -299,6 +299,9 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 .protrial{margin-top:10px}
 .protbl th:nth-child(2),.protbl td:nth-child(2){width:22%}.protbl th:nth-child(3),.protbl td:nth-child(3){width:26%}
 @media (max-width:560px){.protbl th,.protbl td{padding:10px 6px;font-size:.9rem}.protbl th:first-child,.protbl td:first-child{width:52%}.protbl .pn{font-size:1rem}.protbl .pp{font-size:.78rem}.protbl .ctarow button{white-space:normal;padding:10px 12px;font-size:.88rem;line-height:1.2;border-radius:14px}}
+.bxname{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bxname h1{margin-right:auto}
+.bxren{padding:8px 16px;font-size:.9rem}
+.bxrenf{margin:6px 0 14px}.bxrenf input{font-size:1.2rem;font-weight:700}
 .vds{margin-top:26px}.vds h2{font-size:1.25rem;margin:0 0 10px;color:var(--ink)}
 .vtool{margin-bottom:12px}.vthead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.vthead>div{flex:1;min-width:200px}.vthead b{color:var(--ink);font-size:1.05rem}.vthead .note{margin:4px 0 0}
 .how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.how summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.9rem}.how ol{margin:8px 0 2px;padding-left:20px;color:var(--ink2);line-height:1.5}.how li{margin:4px 0}.how b{color:var(--ink)}
@@ -682,8 +685,16 @@ function home(app){
 }
 function makeBox(id){var n=$('#bn').value.trim()||id;S.boxes[id]={name:n,game:NEWG,cards:[],t:Date.now()};save();render()}
 
+/* rename a box (any account, its own boxes) */
+var RENAME=null;
+function renameForm(b){return'<div class="bxrenf"><label class="l" for="rnm">Box name</label><div class="row"><input id="rnm" class="grow" maxlength="60" value="'+esc(b.name)+'" onkeydown="if(event.key==\'Enter\')renameSave();if(event.key==\'Escape\')renameCancel()"><button class="pri" onclick="renameSave()">Save</button><button class="ghost" onclick="renameCancel()">Cancel</button></div></div>'}
+function renameOpen(id){RENAME=id;render();var i=$('#rnm');if(i){i.focus();i.select()}}
+function renameCancel(){RENAME=null;render()}
+function renameSave(){var id=RENAME,b=S.boxes[id],i=$('#rnm');if(!b||!i)return renameCancel();var n=i.value.replace(/\s+/g,' ').trim();if(!n){i.focus();return}
+  RENAME=null;if(n!==b.name){b.name=n;b.t=Date.now();save()}render()}
 function boxView(app,id,b){
-  var inv=isInv(id),t=totals(b),h=(INDEMO?'<a class="back" href="#demo">← Demo boxes</a>':inv?'<a class="back" href="#inventory">← Inventory</a>':'<a class="back" href="#">← All boxes</a>')+'<h1>'+esc(b.name)+'</h1><p class="sub"><span class="chip">'+GAMES[gameOf(b)]+'</span> <span class="chip">'+(inv?'Not in a box yet':id)+'</span></p>';
+  if(RENAME&&RENAME!==id)RENAME=null;
+  var inv=isInv(id),t=totals(b),h=(INDEMO?'<a class="back" href="#demo">← Demo boxes</a>':inv?'<a class="back" href="#inventory">← Inventory</a>':'<a class="back" href="#">← All boxes</a>')+(RENAME===id?renameForm(b):'<div class="bxname"><h1>'+esc(b.name)+'</h1>'+(!inv&&!INDEMO&&CODE.test(id)?'<button class="ghost bxren" onclick="renameOpen(\''+id+'\')" aria-label="Rename this box">Rename</button>':'')+'</div>')+'<p class="sub"><span class="chip">'+GAMES[gameOf(b)]+'</span> <span class="chip">'+(inv?'Not in a box yet':id)+'</span></p>';
   if(inv)h+='<div class="card invimp"><b class="vh">Import your inventory</b><p class="note" style="margin:6px 0 10px">Upload a CSV of your '+GSHORT[gameOf(b)]+' inventory. You can import more than one file; matching cards are combined.</p><button class="pri" onclick="impPick()">Import CSV</button></div>';
   if(!b.cards.length&&!inv)h+='<div class="card"><label class="l">Card game for this box (you can change it while the box is empty)</label>'+gamePick(gameOf(b),'setBoxGame')+'</div>';
   if(INDEMO)h+='<div class="card acct demobar" role="status"><span><b>Demo box.</b> Try the search box, sort menu and filters below. Changes are not saved.</span><a class="btn getbox" href="'+SHOP+'" target="_blank" rel="noopener">Get a Deck Dex Box</a></div>';
@@ -1783,7 +1794,7 @@ function vendorDash(app){
         how:['Tap <b>Open inventory</b> and pick a card game.','Tap <b>Import CSV</b> and choose your file (from TCGplayer, a store system or another app). Deck Dex matches each card and adds pictures.','Tap <b>Update prices</b> if you want to sort by value.','Under <b>Sort into boxes</b>, tick cards and choose a box, select everything worth more than an amount, or use <b>Sort by set</b> to send whole sets to boxes at once.','Made a mistake? Tap <b>Undo</b> right after a move.']})
      +qrCard()
      +vtool({t:'Delete a box',d:'Remove a box and its cards from your account.',
-        how:['Open the box from <b>My Boxes</b>.','Scroll to the bottom and tap <b>Delete this box</b>, then confirm.','A Deck Dex Box goes back into your shop, locked, ready to sell again. A printed QR code tag stops working.']})
+        how:['Open the box from <b>My Boxes</b>.','Scroll to the bottom and tap <b>Delete this box</b>, then confirm.','A printed QR code tag stops working.']})
      +'</section>';
     h+='<section class="vds"><h2>Your shop</h2><div class="card" id="vend"></div></section>';
     app.innerHTML=h;vendorLoad();qrLoad();vdTop(v)})}
@@ -2295,7 +2306,7 @@ function vdelDraw(id){var el=$('#vdel'),b=S.boxes[id];if(!el||!b)return;
   if(VDEL!==id){el.innerHTML='<button class="linkish danger-l" onclick="VDEL=\''+id+'\';vdelDraw(\''+id+'\');var x=$(\'#vdack\');if(x)x.scrollIntoView({block:\'center\'})">Delete this box</button>';return}
   var n=0;b.cards.forEach(function(c){n+=c.qty});
   el.innerHTML='<div class="card vdelc"><b>Delete “'+esc(b.name)+'”?</b><p class="note err" style="font-weight:600;margin:6px 0">This can’t be undone.</p>'
-   +'<p class="note">The box and '+(n?'all '+n+' card'+(n==1?'':'s')+' in it':'its card list')+' are removed from your account on every device. A Deck Dex Box goes back into your shop, locked, so you can activate it and sell it again. A printed QR code tag stops working.</p>'
+   +'<p class="note">The box and '+(n?'all '+n+' card'+(n==1?'':'s')+' in it':'its card list')+' are removed from your account on every device. A printed QR code tag stops working.</p>'
    +'<label class="note" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="vdack" style="margin-top:3px" onchange="$(\'#vdgo\').disabled=!this.checked"> <span>I understand the box and its cards will be deleted.</span></label>'
    +'<div class="row"><button class="danger solid" id="vdgo" disabled onclick="vdelGo(\''+id+'\')">Delete box</button><button class="ghost" onclick="VDEL=null;vdelDraw(\''+id+'\')">Cancel</button></div><p class="note err" id="vdm" role="status"></p></div>'}
 async function vdelGo(id){var b=S.boxes[id]||{name:id},m=$('#vdm'),btn=$('#vdgo');if(!$('#vdack').checked)return;btn.disabled=true;if(m){m.className='note';m.textContent='Deleting…'}
