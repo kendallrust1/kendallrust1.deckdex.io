@@ -291,7 +291,7 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 .protog{margin:4px 0 14px}
 .protbl{overflow-x:auto}.protbl table{width:100%;border-collapse:separate;border-spacing:0}
 .protbl th,.protbl td{padding:12px 10px;text-align:center;vertical-align:middle;border-top:1px solid var(--line)}.protbl thead th{border-top:0;vertical-align:bottom}
-.protbl th:first-child,.protbl td:first-child{text-align:left;padding-left:0;color:var(--ink2);width:52%}.protbl tr.hl td:first-child{color:var(--ink);font-weight:700}
+.protbl th:first-child,.protbl td:first-child{text-align:left;padding-left:0;color:var(--ink2);width:52%}.protbl 
 .protbl .pn{display:block;font-weight:800;font-size:1.15rem;color:var(--ink)}.protbl .pp{display:block;color:var(--mute);font-size:.88rem;line-height:1.4;font-weight:500}.protbl .pp b{color:var(--ink)}
 .protbl .pc{background:var(--acc-soft);border-left:2px solid var(--acc);border-right:2px solid var(--acc)}.protbl thead .pc{border-top:2px solid var(--acc);border-radius:16px 16px 0 0}.protbl .ctarow .pc{border-bottom:2px solid var(--acc);border-radius:0 0 16px 16px}
 .protbl .y{color:var(--acc);font-weight:800;font-size:1.2rem}.protbl .n{color:var(--faint)}.protbl .ctarow td{border-top:1px solid var(--line)}.protbl .ctarow button{white-space:nowrap}
@@ -356,6 +356,11 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 @keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp .sp-box,#sp .sp-t,#sp .sp-s,#sp .sp-by{animation:spFade .3s ease both}#sp .sp-ring{display:none}}
 @keyframes spFade{from{opacity:0}to{opacity:1}}
+
+/* no single word left alone on a line */
+body{text-wrap:pretty}
+h1,h2,h3,.prohero,.pn,th{text-wrap:balance}
+input,textarea,select,pre,code{text-wrap:wrap}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1676,7 +1681,7 @@ async function vendorLoad(){
    +'<label class="l" for="vf">Heading font</label><select id="vf" onchange="vSet(\'font\',this.value)">'+opts+'</select>'
    +'<label class="l" for="vk">Your store website (optional)</label><input id="vk" type="url" placeholder="https://yourshop.com" value="'+esc(d.link)+'" oninput="vSet(\'link\',this.value.trim())">'
    +'</div><div><label class="l">Preview</label><div id="vprev"></div></div></div>'
-   +'<div class="row" style="margin-top:14px;align-items:center"><button class="pri" onclick="vSave()">Save branding</button><button class="ghost" onclick="VBOPEN=false;VDRAFT=null;vendorLoad()">Cancel</button>'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'</div><p class="note" id="vsm" role="status"></p>'):'<div class="vbsum" id="vbrand"><div class="vbsw" style="background:'+esc(bb.bg||'#041422')+'">'+(bb.logo?'<img src="'+esc(bb.logo)+'" alt="">':'<span style="background:'+esc(bb.acc||'#26f568')+'"></span>')+'</div><div class="t"><b>'+(v.name?esc(v.name):'Shop branding')+'</b><small>'+(v.name?'Your logo, colors and font on every box you sell'+(v.slug?' \u00b7 deckdex.io/#shop/'+esc(v.slug):''):'Add your shop name, logo and colors so customers see your brand.')+'</small></div><div class="row" style="margin:0">'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'<button class="pri" onclick="vbOpen()">'+(v.name?'Change shop branding':'Set up shop branding')+'</button></div></div><p class="note" id="vsm" role="status"></p>';
+   +'<div class="row" style="margin-top:14px;align-items:center"><button class="pri" onclick="vSave()">Save branding</button><button class="ghost" onclick="VBOPEN=false;VDRAFT=null;vendorLoad()">Cancel</button>'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'</div><p class="note" id="vsm" role="status"></p>'):'<div class="vbsum" id="vbrand"><div class="vbsw" style="background:'+esc(bb.bg||'#041422')+'">'+(bb.logo?'<img src="'+esc(bb.logo)+'" alt="">':'<span style="background:'+esc(bb.acc||'#26f568')+'"></span>')+'</div><div class="t"><b>'+(v.name?esc(v.name):'Shop branding')+'</b><small>'+(v.name?'Your logo, colors and font on every box you sell'+(v.slug?'<br>deckdex.io/#shop/'+esc(v.slug):''):'Add your shop name, logo and colors so customers see your brand.')+'</small></div><div class="row" style="margin:0">'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'<button class="pri" onclick="vbOpen()">'+(v.name?'Change shop branding':'Set up shop branding')+'</button></div></div><p class="note" id="vsm" role="status"></p>';
   el.innerHTML=(VBOPEN?'':'<b class="vh">Shop branding</b>')+brandHtml+'<b class="vh" style="display:block;margin-top:20px">Plan &amp; billing</b>'+planBox(v);
   if(VBOPEN)vPrev();boothCtl(v);
 }
@@ -1692,7 +1697,7 @@ function proView(app){
     var Y='<td class="y">✓</td>',N='<td class="n">—</td>',PY='<td class="pc y">✓</td>';
     var rows=[['Track cards in your Deck Dex Boxes',Y],['See which box every card is in',Y],['Card prices and box values',Y],['Scan cards with your camera',Y],
       ['Import your inventory and sort it into boxes',N,1],['Mass-list cards on TCGplayer and eBay',N,1],['Point of sale that updates your boxes live',N,1],['Optional Customer Search Mode: let customers search your stock',N,1],
-      ['QR code tags for boxes you already own',N],['Your shop’s branding on every box you sell',N]];
+      ['Generate QR code tags to place on boxes or binders you already own',N]];
     var h='<div class="propage">'+(ended?'<div class="card acct" role="status">Your Deck Dex Pro plan has ended. Choose a plan below to turn your vendor tools back on. Your branding and settings are still saved.</div>':'')
      +'<h1 class="prohero">List EVERY Card,<br>Find ANY Card FAST!</h1>'
      +'<p class="sub"><b class="pg">Deck Dex Pro</b> is the ultimate card inventory tracking solution for people who sell cards. Bring in your whole inventory, know exactly which box every card is in, and sell it at your counter, your booth and online, without losing track of a single card.</p>'
@@ -1768,7 +1773,7 @@ function planPitch(v){var ended=v&&v.plan&&v.plan.status&&!v.paid,trial=!(v&&v.p
   return'<b class="vh">'+(ended?'Your Deck Dex Pro plan has ended':'Run your card shop with Deck Dex Pro')+'</b><p class="note" style="margin:6px 0 12px">'+(ended?'Choose a plan to turn your shop branding and vendor tools back on. Your branding and settings are still saved.':'Import your whole inventory, sort it into boxes, sell it at the counter, list it on TCGplayer and eBay, and let customers find any card. Your free account keeps tracking the cards in your Deck Dex Boxes either way.')+'</p>'
    +'<div class="vint" role="group" aria-label="Billing"><button class="'+(i=='month'?'on':'')+'" onclick="vInt(\'month\')">Monthly</button><button class="'+(i=='year'?'on':'')+'" onclick="vInt(\'year\')">Yearly <small>save over 25%</small></button></div>'
    +'<div class="vplans"><div class="vplan"><b>Free</b><p class="vpp">$0</p><ul class="note vlist"><li>Track cards in your Deck Dex Boxes</li><li>See which box every card is in</li><li>Card prices and box values</li><li>Scan cards with your camera</li><li>Needs a Deck Dex Box</li></ul><span class="note">Your account today</span></div>'
-   +'<div class="vplan pro"><b>Deck Dex Pro</b><p class="vpp">'+planPrice('pro',i)+'</p><ul class="note vlist"><li>Everything in Free</li><li>Import your inventory and sort it into boxes</li><li>List for sale on TCGplayer and eBay</li><li>Point of sale that updates your boxes live</li><li>Optional Customer Search Mode: let customers search your stock</li><li>QR code tags for boxes you already own</li><li>Your shop\u2019s branding on every box you sell</li></ul><button class="pri" onclick="vendorBuy(\'pro\')">'+(trial?'Start '+PTRIAL+'-day free trial':'Choose Deck Dex Pro')+'</button>'
+   +'<div class="vplan pro"><b>Deck Dex Pro</b><p class="vpp">'+planPrice('pro',i)+'</p><ul class="note vlist"><li>Everything in Free</li><li>Import your inventory and sort it into boxes</li><li>List for sale on TCGplayer and eBay</li><li>Point of sale that updates your boxes live</li><li>Optional Customer Search Mode: let customers search your stock</li><li>Generate QR code tags to place on boxes or binders you already own</li></ul><button class="pri" onclick="vendorBuy(\'pro\')">'+(trial?'Start '+PTRIAL+'-day free trial':'Choose Deck Dex Pro')+'</button>'
    +'<p class="note vonce">Or pay once: <b>$'+PLIFE+'</b> for lifetime Deck Dex Pro, no subscription. <button class="linkish" onclick="vendorLife()">Buy lifetime Pro</button></p></div></div>'
    +'<p class="note" id="vbm" role="status" style="margin:10px 0 0">'+(trial?'Your card is charged when the '+PTRIAL+'-day trial ends, unless you cancel first. ':'')+'Secure payment through Stripe. Cancel anytime.</p>'}
 function fdate(s){try{return new Date(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return''}}
@@ -2104,7 +2109,7 @@ function sortBar(){var el=$('#sortp'),b=cur(),id=location.hash.slice(1);if(!el||
   if(!b.cards.length){el.innerHTML=LASTMV&&LASTMV.src==id?'<div class="card sortp"><p class="note" style="margin:0">'+LASTMV.msg+' <button class="linkish" onclick="undoMove()">Undo</button></p><p class="note" style="margin:8px 0 0">Everything is sorted. Import more cards above when you need to.</p></div>':'';return}
   var h='<div class="card sortp"><b class="vh">Sort into boxes</b>';
   if(LASTMV&&LASTMV.src==id)h+='<p class="note sdone">'+LASTMV.msg+' <button class="linkish" onclick="undoMove()">Undo</button></p>';
-  if(!opts){h+='<p class="note" style="margin:8px 0 0">You don’t have a '+GSHORT[g]+' box to sort into yet. Register a Deck Dex Box, or make QR code tags for boxes you already own on the Account tab.</p></div>';el.innerHTML=h;return}
+  if(!opts){h+='<p class="note" style="margin:8px 0 0">You don’t have a '+GSHORT[g]+' box to sort into yet. Register a Deck Dex Box, or make Generate QR code tags to place on boxes or binders you already own on the Account tab.</p></div>';el.innerHTML=h;return}
   h+='<p class="note" style="margin:6px 0 10px">Tick cards in the list, or use search, filters and the quick picks, then move them into a box.</p>'
    +'<div class="row" style="align-items:center;margin:0 0 8px"><button onclick="selShown(1)">Select all shown</button><button class="ghost" onclick="SEL={};list();sortBar()">Clear</button>'
    +'<span class="note" style="margin:0">or worth at least $</span><input id="selv" type="number" min="0" step="0.5" value="5" style="width:80px"><button onclick="selWorth()">Select</button></div>'
@@ -2342,6 +2347,17 @@ window.addEventListener('hashchange',function(){q='';NOTE='';IMP=null;scanClear(
 if(HEADER_IMG)$('#hd').innerHTML='<img src="'+esc(HEADER_IMG)+'" alt="Home">';
 render();
 initAuth();
+</script>
+<script>
+/* Keep the last two words of every piece of text together, so no word sits alone on a line */
+(function(){
+var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|PRE|CODE)$/;
+function fix(root){if(!root||root.nodeType!=1)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+ while(n=w.nextNode())list.push(n);
+ list.forEach(function(t){var p=t.parentNode;if(!p||SKIP.test(p.nodeName)||p.isContentEditable||(p.closest&&p.closest('[role=status],[aria-live],#exs')))return;
+  var v=t.nodeValue;if(!/\S\s+\S+\s*$/.test(v)||v.split(/\s+/).filter(Boolean).length<3)return;
+  var nv=v.replace(/\s+(\S+\s*)$/,'\u00a0$1');if(nv!=v)t.nodeValue=nv})}
+fix(document.body);new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(x){fix(x.nodeType==3?x.parentNode:x)})})}).observe(document.body,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
