@@ -1689,9 +1689,9 @@ async function vLogo(inp){
     var u=URL.createObjectURL(f),im=await loadImg(u),k=Math.min(1,512/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
     c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
     var blob=await new Promise(function(ok){c.toBlob(ok,'image/png')}),path=U.id+'/logo-'+Date.now()+'.png';
-    var up=await sb.storage.from('vendor-logos').upload(path,blob,{contentType:'image/png',upsert:true});if(up.error)throw up.error;
+    if(!blob)throw new Error('This picture type can\u2019t be read here');var up=await sb.storage.from('vendor-logos').upload(path,blob,{contentType:'image/png'});if(up.error)throw up.error;
     VDRAFT.logo=sb.storage.from('vendor-logos').getPublicUrl(path).data.publicUrl;if(m)m.textContent='Logo uploaded. Save branding to use it.';vendorLoad();
-  }catch(e){if(m)m.textContent='Couldn’t upload the logo. Try a PNG or JPG under 1 MB.'}
+  }catch(e){var why=String((e&&(e.message||e.error))||'');if(m)m.textContent='Couldn’t upload the logo'+(why?' ('+why.slice(0,120)+')':'')+'. Try a PNG or JPG, and check that logo-upload-fix.sql has been run in Supabase.'}
 }
 async function vSave(){
   var d=VDRAFT,m=$('#vsm'),r;if(!d)return;
