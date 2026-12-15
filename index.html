@@ -408,6 +408,8 @@ function push(){if(INDEMO||!sb||!U)return;clearTimeout(pt);pt=setTimeout(doPush,
 // changed on another device since then; then this device downloads the newer box. Times in s come from the server.
 function dirty(b){return b.t!==b.st}
 var BASECOL=true,SYNCERR='';
+function syncBadMsg(bad){var n=bad.map(function(x){var nm=S.boxes[x.id]&&S.boxes[x.id].name;return nm?nm+' ('+x.id+')':x.id});
+  return 'Synced, except '+n.slice(0,3).join(', ')+(n.length>3?' and '+(n.length-3)+' more':'')+': the server refused '+(n.length==1?'it':'them')+' ('+bad[0].msg+'). Those cards are kept on this device; the rest are saved. Sync failed for '+(n.length==1?'that box':'those boxes')+'.'}
 async function doPush(){
   if(!sb||!U)return;
   var rows=[],sent={};
@@ -419,18 +421,28 @@ async function doPush(){
       var r=await up();
       if(r.error&&GCOL!==false&&/game/i.test(r.error.message||'')){GCOL=false;rows.forEach(function(x){delete x.game});r=await up()}
       if(r.error&&BASECOL&&/base_at/i.test(r.error.message||'')){BASECOL=false;rows.forEach(function(x){delete x.base_at});r=await up()}
-      if(r.error)throw r.error;
+      var bad=[];
+      if(r.error&&rows.length>1){
+        // one box was refused: save the boxes one at a time so the rest still sync
+        var data=[];for(var k=0;k<rows.length;k++){var one=await sb.from('boxes').upsert([rows[k]],{onConflict:'user_id,id'}).select('id,updated_at');
+          if(one.error)bad.push({id:rows[k].id,msg:one.error.message||'refused'});else data=data.concat(one.data||[])}
+        if(bad.length<rows.length)r={data:data}}
+      else if(r.error)bad=[{id:rows[0].id,msg:r.error.message||'refused'}];
+      if(bad.length==rows.length&&rows.length>1)throw r.error;
+      bad.forEach(function(x){var b=S.boxes[x.id];if(b){b.ns=1;b.nserr=x.msg}});
+      var badIds=bad.map(function(x){return x.id});rows=rows.filter(function(x){return badIds.indexOf(x.id)<0});
+      if(!rows.length){persist();SYNCERR=bad[0].msg;setSt(syncBadMsg(bad));return}
       var got={};(r.data||[]).forEach(function(w){got[w.id]=w.updated_at});
       var stale=[];
       rows.forEach(function(x){var b=S.boxes[x.id];if(!b)return;
-        if(got[x.id]){b.s=Date.parse(got[x.id]);delete b.ns;if(b.t===sent[x.id])b.st=b.t}
+        if(got[x.id]){b.s=Date.parse(got[x.id]);delete b.ns;delete b.nserr;if(b.t===sent[x.id])b.st=b.t}
         else stale.push(x.id)});
       // saves the server skipped: the box changed on another device, so take the newer version
       if(stale.length){stale.forEach(function(i){if(S.boxes[i])S.boxes[i].st=S.boxes[i].t});var had=await liveFetch(stale,true);
         // the server turned the save away and has no copy of the box: keep the cards here and remember why
         if(had)stale.forEach(function(i){if(had.indexOf(i)<0&&S.boxes[i])S.boxes[i].ns=1})}
     }
-    persist();SYNCERR='';setSt('Synced');
+    persist();if(typeof bad!='undefined'&&bad.length){SYNCERR=bad[0].msg;setSt(syncBadMsg(bad))}else{SYNCERR='';setSt('Synced')}
   }catch(e){SYNCERR=(e&&e.message)||'unknown error';setSt('Sync failed. Changes are kept on this device.')}
 }
 async function sync(){
