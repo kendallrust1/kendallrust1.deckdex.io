@@ -407,7 +407,7 @@ function push(){if(INDEMO||!sb||!U)return;clearTimeout(pt);pt=setTimeout(doPush,
 // Each save says which server version it was based on (base_at = s). The server skips it only if the box
 // changed on another device since then; then this device downloads the newer box. Times in s come from the server.
 function dirty(b){return b.t!==b.st}
-var BASECOL=true;
+var BASECOL=true,SYNCERR='';
 async function doPush(){
   if(!sb||!U)return;
   var rows=[],sent={};
@@ -423,13 +423,15 @@ async function doPush(){
       var got={};(r.data||[]).forEach(function(w){got[w.id]=w.updated_at});
       var stale=[];
       rows.forEach(function(x){var b=S.boxes[x.id];if(!b)return;
-        if(got[x.id]){b.s=Date.parse(got[x.id]);if(b.t===sent[x.id])b.st=b.t}
+        if(got[x.id]){b.s=Date.parse(got[x.id]);delete b.ns;if(b.t===sent[x.id])b.st=b.t}
         else stale.push(x.id)});
       // saves the server skipped: the box changed on another device, so take the newer version
-      if(stale.length){stale.forEach(function(i){if(S.boxes[i])S.boxes[i].st=S.boxes[i].t});await liveFetch(stale,true)}
+      if(stale.length){stale.forEach(function(i){if(S.boxes[i])S.boxes[i].st=S.boxes[i].t});var had=await liveFetch(stale,true);
+        // the server turned the save away and has no copy of the box: keep the cards here and remember why
+        if(had)stale.forEach(function(i){if(had.indexOf(i)<0&&S.boxes[i])S.boxes[i].ns=1})}
     }
-    persist();setSt('Synced');
-  }catch(e){setSt('Sync failed. Changes are kept on this device.')}
+    persist();SYNCERR='';setSt('Synced');
+  }catch(e){SYNCERR=(e&&e.message)||'unknown error';setSt('Sync failed. Changes are kept on this device.')}
 }
 async function sync(){
   if(INDEMO||!sb||!U)return;setSt('Syncing…');
@@ -2035,7 +2037,18 @@ function boothBox(i,on){var a=BDRAFT.boxes,k=a.indexOf(i);if(on&&k<0)a.push(i);i
 async function boothSave(){var m=$('#bsm'),d=BDRAFT,r;if(!d)return;if(m)m.textContent='Saving…';await doPush();
   try{r=await sb.rpc('save_booth',{p_on:d.on,p_boxes:d.boxes,p_prices:d.prices,p_pct:d.pct})}catch(e){r={error:e}}var x=r&&r.data;
   if(r.error||x!='saved'){if(m)m.textContent=x=='not_pro'?'Customer Search Mode is part of Deck Dex Pro.':x=='no_slug'?'Save your shop branding with a shop page link first.':'Couldn’t save. Please try again.';return}
-  BOOTH=null;if(d.on&&VEND&&VEND.slug){try{var bc=await sb.rpc('booth_catalog',{s:VEND.slug});var nc=bc.data&&bc.data.cards?bc.data.cards.length:0;if(!nc){var loc=d.boxes.filter(function(i){return S.boxes[i]&&S.boxes[i].cards.length}).map(function(i){return S.boxes[i].name});if(loc.length&&m){m.textContent='Saved, but '+loc.join(', ')+(loc.length==1?' has':' have')+' cards on this device that haven\u2019t reached the server yet, so customers can\u2019t see them. Check that sync-fix.sql has been run in Supabase, then tap Save again.';return}}if(m){m.textContent=nc?'Saved. Customers can now search '+nc+' card'+(nc==1?'':'s')+' from '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved, but the boxes you picked have no cards in them yet, so customers won\u2019t see anything. Tick boxes that have cards, or add cards and save again.'}return}catch(e){}}if(m)m.textContent=d.on?'Saved. Customer Search Mode is on: customers can search '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved. Customer Search Mode is off.'}
+  BOOTH=null;if(d.on&&VEND&&VEND.slug){try{
+    var cat=async function(){var bc=await sb.rpc('booth_catalog',{s:VEND.slug});return bc.data&&bc.data.cards?bc.data.cards:[]};
+    var miss=function(cs){var on={};cs.forEach(function(c){on[c.box]=1});return d.boxes.filter(function(i){var b=S.boxes[i];return b&&b.cards.length&&!on[b.name]})};
+    var cs=await cat(),ms=miss(cs);
+    if(ms.length){if(m)m.textContent='Sending '+ms.length+' box'+(ms.length==1?'':'es')+' to the server\u2026';ms.forEach(function(i){S.boxes[i].st=null;S.boxes[i].t=Date.now()});persist();await doPush();cs=await cat();ms=miss(cs)}
+    var nc=cs.length,nm=function(a){return a.map(function(i){return S.boxes[i].name}).join(', ')};
+    if(ms.length&&m){var ref=ms.filter(function(i){return S.boxes[i].ns});
+      m.textContent=(nc?'Saved. Customers can search '+nc+' card'+(nc==1?'':'s')+', but ':'Saved, but ')
+        +(SYNCERR?nm(ms)+' couldn\u2019t sync ('+SYNCERR+'). Check your connection and tap Save again.'
+        :ref.length?'the server turned away the cards in '+nm(ref)+', so customers can\u2019t see '+(ref.length==1?'them':'those boxes')+'. Run the latest sync-fix.sql in Supabase (it lets your shop\u2019s own boxes hold cards), then tap Save again. If the box belongs to another account, it can\u2019t be used here.'
+        :nm(ms)+(ms.length==1?' has':' have')+' cards on this device that haven\u2019t reached the server yet. Run the latest sync-fix.sql in Supabase, then tap Save again.');return}
+    if(m){m.textContent=nc?'Saved. Customers can now search '+nc+' card'+(nc==1?'':'s')+' from '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved, but the boxes you picked have no cards in them yet, so customers won\u2019t see anything. Tick boxes that have cards, or add cards and save again.'}return}catch(e){}}if(m)m.textContent=d.on?'Saved. Customer Search Mode is on: customers can search '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved. Customer Search Mode is off.'}
 function boothSign(slug,name){
   var w=window.open('','_blank');if(!w)return;var url=boothUrl(slug);
   function write(svg){w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(name)+' booth sign</title><style>body{font-family:system-ui,sans-serif;text-align:center;margin:40px;color:#111}h1{font-size:44px;margin:0 0 10px}p{font-size:22px;margin:6px 0}.qr svg{width:340px;height:340px;margin:26px auto 14px;display:block}.u{font-size:18px;color:#444}.pw{margin-top:30px;font-size:14px;color:#666}@media print{button{display:none}}</style></head><body>'
@@ -2255,12 +2268,12 @@ function salesCsv(){if(!POS.sales||!POS.sales.rows)return;var L=[['Date','Time',
 var LIVE=null,LIVEQ={},LIVET=null;
 function liveOn(){if(LIVE||!sb||!U||!sb.channel)return;try{LIVE=sb.channel('boxes-'+U.id).on('postgres_changes',{event:'*',schema:'public',table:'boxes',filter:'user_id=eq.'+U.id},function(p){var id=(p.new&&p.new.id)||(p.old&&p.old.id);if(!id)return;LIVEQ[id]=1;clearTimeout(LIVET);LIVET=setTimeout(function(){var ids=Object.keys(LIVEQ);LIVEQ={};liveFetch(ids)},400)}).subscribe()}catch(e){LIVE=null}}
 function liveOff(){try{if(LIVE)sb.removeChannel(LIVE)}catch(e){}LIVE=null}
-async function liveFetch(ids,force){if(!sb||!U||!ids.length)return;var r;try{r=await sb.from('boxes').select('id,name,cards,updated_at'+(GCOL!==false?',game':'')).in('id',ids)}catch(e){return}
-  if(r.error)return;var ch=false,cid=location.hash.slice(1);
+async function liveFetch(ids,force){if(!sb||!U||!ids.length)return null;var r;try{r=await sb.from('boxes').select('id,name,cards,updated_at'+(GCOL!==false?',game':'')).in('id',ids)}catch(e){return null}
+  if(r.error)return null;var ch=false,cid=location.hash.slice(1);
   (r.data||[]).forEach(function(w){var t=Date.parse(w.updated_at),l=S.boxes[w.id];if(!l||force||(t>(l.s||0)&&!dirty(l))){var gm=(GAMES[w.game]&&w.game)||(l&&l.game);S.boxes[w.id]={name:w.name,cards:w.cards||[],t:t,s:t,st:t};if(gm)S.boxes[w.id].game=gm;if(w.id==cid||cid=='pos'||cid=='inventory'||cid=='')ch=true}});
   if(ch){persist();var a=document.activeElement,typing=a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName);
     if(cid=='pos'){POS.cart.forEach(function(l){var c=posCard(l.box,l.card);l.qty=Math.min(l.qty,c?c.qty:0)});POS.cart=POS.cart.filter(function(l){return l.qty>0});posRes();if(!typing)cartDraw()}
-    else if(!typing)render()}}
+    else if(!typing)render()}return (r.data||[]).map(function(w){return w.id})}
 var ADMIN=null,ADMINU='';
 async function isAdmin(){if(!sb||!U)return false;if(ADMINU!==U.id){ADMINU=U.id;ADMIN=null}
   if(ADMIN===null){try{var r=await sb.rpc('is_admin');ADMIN=!r.error&&r.data===true}catch(e){ADMIN=false}}return ADMIN}
