@@ -1699,7 +1699,7 @@ async function vSave(){
   if(m)m.textContent='Saving…';
   try{r=await sb.rpc('save_brand',{p_name:d.name,p_slug:d.slug,p_brand:{bg:d.bg,acc:d.acc,font:d.font,logo:d.logo,link:d.link}})}catch(e){r={error:e}}
   var x=r&&r.data;
-  if(r.error||x!='saved'){if(m)m.textContent=x=='bad_name'?'Enter a shop name (2 to 60 characters).':x=='bad_slug'?'Enter a shop page link of 3 to 40 letters, numbers or dashes.':x=='slug_taken'?'That shop page link is taken. Try another.':x=='not_vendor'?'Your vendor account isn’t active yet.':'Couldn’t save. Please try again.';return}
+  if(r.error||x!='saved'){if(m)m.textContent=x=='bad_name'?'Enter a shop name (2 to 60 characters).':x=='bad_slug'?'Enter a shop page link of 3 to 40 letters, numbers or dashes.':x=='slug_taken'?'That shop page link is taken. Try another.':x=='not_vendor'?'Your vendor account isn’t active yet.':'Couldn’t save'+(r.error&&r.error.message?' ('+String(r.error.message).slice(0,120)+')':'')+'. Please try again.';return}
   BRANDS={};VDRAFT=null;await vendorLoad();var sm=$('#vsm');if(sm)sm.textContent='Saved. Boxes from your shop now show this branding.';
 }
 async function vendorBuy(t){
