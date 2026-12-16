@@ -1666,7 +1666,6 @@ async function tagView(app,id){
     else{h=back+'<h1>Box already registered</h1><p class="sub">This box is registered to a different account.'+(CONTACT?' '+esc(CONTACT):' If you think this is a mistake, please contact the shop.')+'</p>';}
   }else if(s=='unknown'){h=back+'<h1>Box not found</h1><p class="sub">We couldn’t find a box with this code. Check the code, or scan your box again.</p>'+shopCard('Looking for a Deck Dex Box?','Deck Dex works with deck boxes from Legendary Layers.')}else{h=back+'<h1>Couldn’t check this box</h1><p class="sub">Please check your connection and try again.</p>'}
   if(location.hash.slice(1)!==id||S.boxes[id])return;
-  if(s=='unclaimed'){var mv=await myVendor();if(mv&&mv.paid&&!adm)h+='<div class="card vadd"><b>Add this box to your shop</b><p class="note" style="margin:6px 0 10px">It will show your shop\u2019s branding and be locked until you activate it at the sale.</p><button class="pri" onclick="vendorAdd(\''+esc(id)+'\')">Add to my shop</button><p class="note" id="vam" role="status"></p></div>'}
   if(location.hash.slice(1)!==id||S.boxes[id])return;
   if(s=='unclaimed'&&adm)h+='<div class="card"><b>Seller</b><p class="note" style="margin:6px 0 10px">This box is activated, so anyone who taps it can register it. Don\u2019t register it yourself if it\u2019s for a buyer. Lock it again if it hasn\u2019t been sold.</p><button onclick="setLock(\''+esc(id)+'\',true)">Lock box</button><p class="note" id="lkm"></p></div>';
   app.innerHTML=h;bar();
@@ -1702,7 +1701,7 @@ async function xAccept(id){
   pend('');XGOT=id;await sync();render();
 }
 
-/* ---- vendor accounts: card shops brand the Deck Dex Boxes they sell ---- */
+/* ---- vendor accounts: card shops can brand their Deck Dex ---- */
 var VFONTS=['Geist','Poppins','Montserrat','Oswald','Nunito','Space Grotesk','Playfair Display','Bebas Neue','Bangers','Press Start 2P'];
 var VEND=null,VENDU='',BRANDS={},CURB=null,VDRAFT=null;
 var VENDP=null;
@@ -1758,7 +1757,7 @@ async function shopView(app,slug){
   if(location.hash.slice(1)!=='shop/'+slug)return;
   if(!v){applyBrand(null);app.innerHTML='<h1>Shop not found</h1><p class="sub">Check the link and try again.</p>';return}
   applyBrand(v);var b=v.brand||{};
-  app.innerHTML='<div class="shophero">'+(b.logo?'<img src="'+esc(b.logo)+'" alt="'+esc(v.name)+'">':'')+'<h1>'+esc(v.name)+'</h1><p class="sub">Tap your '+esc(v.name)+' Deck Dex Box with your phone to see every card inside, search it, sort it and check its value.</p>'+(b.link?'<a class="btn" href="'+esc(b.link)+'" target="_blank" rel="noopener">Visit '+esc(v.name)+'</a>':'')+'</div>';
+  app.innerHTML='<div class="shophero">'+(b.logo?'<img src="'+esc(b.logo)+'" alt="'+esc(v.name)+'">':'')+'<h1>'+esc(v.name)+'</h1><p class="sub">'+esc(v.name)+' keeps track of every card it has with Deck Dex, so it can find any card for you fast.</p>'+(b.link?'<a class="btn" href="'+esc(b.link)+'" target="_blank" rel="noopener">Visit '+esc(v.name)+'</a>':'')+'</div>';
 }
 /* vendor section on the Account tab */
 function vendorCard(){return'<div class="card" id="vend"><p class="note" style="margin:0">Loading…</p></div>'}
@@ -1773,7 +1772,7 @@ async function vendorLoad(){
   VWAIT=0;if(location.hash.slice(1)!='vendor'){el.innerHTML=vendorLink();return}
   VDRAFT=VDRAFT||{name:v.name||'',slug:v.slug||'',bg:(v.brand||{}).bg||'#041422',acc:(v.brand||{}).acc||'#26f568',font:(v.brand||{}).font||'Geist',logo:(v.brand||{}).logo||'',link:(v.brand||{}).link||''};
   var d=VDRAFT,opts=VFONTS.map(function(f){return'<option'+(f==d.font?' selected':'')+'>'+f+'</option>'}).join('');
-  var bb=v.brand||{},brandHtml=VBOPEN?('<b class="vh" id="vbrand">Your shop branding</b><p class="note" style="margin:6px 0 12px">Customers see this when they tap a Deck Dex Box from your shop.</p>'
+  var bb=v.brand||{},brandHtml=VBOPEN?('<b class="vh" id="vbrand">Your shop branding</b><p class="note" style="margin:6px 0 12px">Your logo, colors and font show across Deck Dex while you’re signed in, and on your shop page.</p>'
    +'<div class="vgrid"><div>'
    +'<label class="l" for="vn">Shop name</label><input id="vn" maxlength="60" value="'+esc(d.name)+'" oninput="vSet(\'name\',this.value)">'
    +'<label class="l" for="vs">Shop page link</label><div class="vslug"><span>deckdex.io/#shop/</span><input id="vs" maxlength="40" value="'+esc(d.slug)+'" oninput="vSet(\'slug\',this.value.toLowerCase().replace(/[^a-z0-9-]/g,\'\'))" placeholder="your-shop"></div>'
@@ -1782,7 +1781,7 @@ async function vendorLoad(){
    +'<label class="l" for="vf">Heading font</label><select id="vf" onchange="vSet(\'font\',this.value)">'+opts+'</select>'
    +'<label class="l" for="vk">Your store website (optional)</label><input id="vk" type="url" placeholder="https://yourshop.com" value="'+esc(d.link)+'" oninput="vSet(\'link\',this.value.trim())">'
    +'</div><div><label class="l">Preview</label><div id="vprev"></div></div></div>'
-   +'<div class="row" style="margin-top:14px;align-items:center"><button class="pri" onclick="vSave()">Save branding</button><button class="ghost" onclick="VBOPEN=false;VDRAFT=null;vendorLoad()">Cancel</button>'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'</div><p class="note" id="vsm" role="status"></p>'):'<div class="vbsum" id="vbrand"><div class="vbsw" style="background:'+esc(bb.bg||'#041422')+'">'+(bb.logo?'<img src="'+esc(bb.logo)+'" alt="">':'<span style="background:'+esc(bb.acc||'#26f568')+'"></span>')+'</div><div class="t"><b>'+(v.name?esc(v.name):'No branding yet')+'</b><small>'+(v.name?'Your logo, colors and font on every box you sell'+(v.slug?'<br>deckdex.io/#shop/'+esc(v.slug):''):'Optional. Add your shop name, logo and colors if you want customers who tap a box from your shop to see your brand.')+'</small></div><div class="row" style="margin:0">'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'<button class="pri" onclick="vbOpen()">'+(v.name?'Change shop branding':'Add branding')+'</button></div></div><p class="note" id="vsm" role="status"></p>';
+   +'<div class="row" style="margin-top:14px;align-items:center"><button class="pri" onclick="vSave()">Save branding</button><button class="ghost" onclick="VBOPEN=false;VDRAFT=null;vendorLoad()">Cancel</button>'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'</div><p class="note" id="vsm" role="status"></p>'):'<div class="vbsum" id="vbrand"><div class="vbsw" style="background:'+esc(bb.bg||'#041422')+'">'+(bb.logo?'<img src="'+esc(bb.logo)+'" alt="">':'<span style="background:'+esc(bb.acc||'#26f568')+'"></span>')+'</div><div class="t"><b>'+(v.name?esc(v.name):'No branding yet')+'</b><small>'+(v.name?'Your logo, colors and font across Deck Dex'+(v.slug?'<br>deckdex.io/#shop/'+esc(v.slug):''):'Optional. Add your shop name, logo and colors to make Deck Dex look like your shop.')+'</small></div><div class="row" style="margin:0">'+(v.slug?'<a class="btn sec" href="#shop/'+esc(v.slug)+'">View shop page</a>':'')+'<button class="pri" onclick="vbOpen()">'+(v.name?'Change shop branding':'Add branding')+'</button></div></div><p class="note" id="vsm" role="status"></p>';
   el.innerHTML=(VBOPEN?'':'<b class="vh">Shop branding'+(v.name?'':' <span class="chip">Optional</span>')+'</b>')+brandHtml+'<b class="vh" style="display:block;margin-top:20px">Plan &amp; billing</b>'+planBox(v);
   if(VBOPEN)vPrev();
 }
@@ -2292,7 +2291,7 @@ function vdTop(v){var el=$('#vdtop');if(!el)return;if(!v||!v.paid){el.innerHTML=
     var left=steps.filter(function(s){return!s[0]}).length,N=steps.length;
     el.innerHTML='<div class="stats vdstats"><div class="stat"><b id="vdsales">—</b><span>sales today</span></div><div class="stat"><b>'+inBox+'</b><span>cards in boxes</span></div><div class="stat"><b>'+uns+'</b><span>unsorted</span></div></div>'
      +(left?'<div class="card vstart"><b class="vh">Getting started</b><p class="note" style="margin:4px 0 8px">'+(N-left)+' of '+N+' done</p>'+steps.map(function(s,i){return'<div class="vstep'+(s[0]?' done':'')+'"><span class="vnum">'+(s[0]?'✓':i+1)+'</span><div class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small></div>'+(s[0]?'':s[3])+'</div>'}).join('')
-       +(v.name?'':'<div class="vstep vopt"><span class="vnum">+</span><div class="t"><b>Brand your shop <span class="chip">Optional</span></b><small>Add your shop name, logo and colors if you want customers to see your brand.</small></div><button onclick="vbOpen()">Set up</button></div>')+'</div>':'')}
+       +(v.name?'':'<div class="vstep vopt"><span class="vnum">+</span><div class="t"><b>Brand your shop <span class="chip">Optional</span></b><small>Add your shop name, logo and colors to make Deck Dex look like your shop.</small></div><button onclick="vbOpen()">Set up</button></div>')+'</div>':'')}
   paint(false);
   var d=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate());
   sb.from('sales').select('total,refunded_at,created_at').order('created_at',{ascending:false}).then(function(r){if(r.error||!$('#vdtop'))return;var rows=r.data||[];paint(rows.length>0);
@@ -2376,7 +2375,7 @@ async function vSave(){
   try{r=await sb.rpc('save_brand',{p_name:d.name,p_slug:d.slug,p_brand:{bg:d.bg,acc:d.acc,font:d.font,logo:d.logo,link:d.link}})}catch(e){r={error:e}}
   var x=r&&r.data;
   if(r.error||x!='saved'){if(m)m.textContent=x=='bad_name'?'Enter a shop name (2 to 60 characters).':x=='bad_slug'?'Enter a shop page link of 3 to 40 letters, numbers or dashes.':x=='slug_taken'?'That shop page link is taken. Try another.':x=='not_vendor'?'Your vendor account isn’t active yet.':'Couldn’t save'+(r.error&&r.error.message?' ('+String(r.error.message).slice(0,120)+')':'')+'. Please try again.';return}
-  BRANDS={};VDRAFT=null;VBOPEN=false;await myVendor(true);await vendorLoad();brandNow();var sm=$('#vsm');if(sm)sm.textContent='Saved. Boxes from your shop now show this branding.';
+  BRANDS={};VDRAFT=null;VBOPEN=false;await myVendor(true);await vendorLoad();brandNow();var sm=$('#vsm');if(sm)sm.textContent='Saved. Your branding now shows across Deck Dex.';
 }
 async function vendorBuy(t){
   var m=$('#vbm'),r;if(m)m.textContent='Opening secure checkout\u2026';
@@ -2616,7 +2615,7 @@ function posView(app){
   if(!U){app.innerHTML='<h1>Point of sale</h1><p class="sub">Sign in to your vendor account to sell from your boxes.</p><a class="btn pri" href="#account">Sign in</a>';return}
   if(!app.querySelector('.pos'))app.innerHTML='<p class="note">Loading…</p>';
   myVendor().then(function(v){if(location.hash.slice(1)!='pos')return;
-    if(!v||!v.pro){app.innerHTML='<h1>Point of sale</h1><p class="sub">Sell straight from your Deck Dex Boxes. Every sale takes the cards out of their box right away, on every phone and tablet signed in to your shop.</p>'+proUp('The point of sale',!!(v&&v.paid))+(v&&v.paid?'':'<p class="note" style="margin-top:12px"><a href="#account">See vendor plans</a></p>');return}
+    if(!v||!v.pro){app.innerHTML='<h1>Point of sale</h1><p class="sub">Sell straight from your boxes. Every sale takes the cards out of their box right away, on every phone and tablet signed in to your shop.</p>'+proUp('The point of sale',!!(v&&v.paid))+(v&&v.paid?'':'<p class="note" style="margin-top:12px"><a href="#account">See vendor plans</a></p>');return}
     liveOn();posDraw();custLoad().then(function(){if(POS.method=='credit')cartDraw()})})}
 function posDraw(){var app=$('#app');if(!app||location.hash.slice(1)!='pos')return;
   var keepQ=document.activeElement&&document.activeElement.id=='posq';
