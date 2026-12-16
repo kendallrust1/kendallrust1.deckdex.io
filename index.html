@@ -747,9 +747,9 @@ function boxView(app,id,b){
   var lp=lastPriced(b);
   h+='<div class="row" style="margin:-6px 0 4px;align-items:center"><button onclick="priceBox()">Update prices</button><span class="note" id="pst" style="margin:0">'+(lp?'Prices updated '+new Date(lp).toLocaleDateString():'')+'</span></div><p class="note" style="margin:4px 0 14px">'+(mg?gc.note:'Estimate uses the TCGplayer market price (USD) for the printing chosen on each card (normal by default; pick holo or reverse after updating prices)')+', adjusted for condition (LP 85%, MP 65%, HP 45%, DMG 25%). Graded cards and hand-added cards are not priced.</p>';
   h+='<div class="card"><label class="l">Add a card</label><form onsubmit="return addCard(event)"><div class="row">'
-   +'<input id="cn" class="grow" placeholder="Search card name…" required autocomplete="off" oninput="srch(this.value)">'
-   +'<input id="cs" class="grow" placeholder="Set (e.g. '+(mg?gc.setEx:'Obsidian Flames')+')">'
-   +'<input id="cx" class="sm" placeholder="No.">'
+   +'<input id="cn" class="grow" placeholder="Card name, set or number…" required autocomplete="off" oninput="srch(this.value)">'
+   +'<input id="cs" class="grow" placeholder="Set (e.g. '+(mg?gc.setEx:'Obsidian Flames')+')" autocomplete="off" oninput="srch($(\'#cn\').value)">'
+   +'<input id="cx" class="sm" placeholder="No." autocomplete="off" oninput="srch($(\'#cn\').value)">'
    +'<input id="cq" class="sm" type="number" min="1" value="1" aria-label="Quantity">'
    +'<select id="cc"><option>NM</option><option>LP</option><option>MP</option><option>HP</option><option>DMG</option><option>Graded</option></select>'
    +'<button class="pri" type="submit">Add manually</button></div></form><div id="res"></div>'
@@ -859,17 +859,18 @@ function setsMap(){
   return fetch('https://api.tcgdex.net/v2/en/sets').then(function(r){return r.json()}).then(function(a){SETS={};SETL=a;a.forEach(function(s){SETS[s.id]=s.name});return SETS}).catch(function(){SETS={};return SETS});
 }
 var SQN=0;
+function srchQ(v){return[v,($('#cs')||{}).value||'',($('#cx')||{}).value||''].join(' ').replace(/\s+/g,' ').trim()}
 function srch(v){
   clearTimeout(tm);var el=$('#res');if(!el)return;
-  v=v.trim();if(v.length<2){el.innerHTML='';SQN++;return}
+  v=srchQ(v);if(v.length<2){el.innerHTML='';SQN++;return}
   if(isM())return srchX(v,el);
+  var n=++SQN;
   tm=setTimeout(function(){
     el.innerHTML='<div class="note">Searching…</div>';
-    var get=fetch('https://api.tcgdex.net/v2/en/cards?name='+encodeURIComponent(v)).then(function(r){if(r.status==404)return[];if(!r.ok)throw 0;return r.json()});
-    Promise.all([get,setsMap()]).then(function(x){
-      RES=(x[0]||[]).slice(0,15).map(function(c){var sid=c.id.slice(0,c.id.lastIndexOf('-'));return{id:c.id,name:c.name,number:c.localId,set:x[1][sid]||sid,img:c.image?c.image+'/low.webp':''}});
-      el.innerHTML=RES.length?RES.map(function(c,i){return '<div class="item">'+(c.img?'<img class="th" src="'+esc(c.img)+'" data-hi="'+esc(hiImg(c.img))+'" alt="'+esc(c.name)+'" loading="lazy">':'')+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc(c.set)+' · #'+esc(c.number)+'</small></div><button class="pri" onclick="pick('+i+')">Add</button></div>'}).join(''):'<div class="note">No matches. You can add it by hand instead.</div>';
-    }).catch(function(){el.innerHTML='<div class="note">Search is unavailable right now. You can still add cards by hand.</div>'});
+    smartSearch('pokemon',v).then(function(l){if(n!=SQN)return;
+      RES=l.slice(0,15).map(function(d){return{id:d.api,name:d.name,number:d.num,set:d.set,img:d.img}});
+      el.innerHTML=RES.length?RES.map(function(c,i){return '<div class="item">'+(c.img?'<img class="th" src="'+esc(c.img)+'" data-hi="'+esc(hiImg(c.img))+'" alt="'+esc(c.name)+'" loading="lazy">':'')+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc(c.set)+' · #'+esc(c.number)+'</small></div><button class="pri" onclick="pick('+i+')">Add</button></div>'}).join(''):'<div class="note">No matches. Check the set name and number, or add it by hand instead.</div>';
+    }).catch(function(){if(n==SQN)el.innerHTML='<div class="note">Search is unavailable right now. You can still add cards by hand.</div>'});
   },350);
 }
 function pick(i){
@@ -1153,7 +1154,7 @@ function srchX(v,el){
   var n=++SQN,gm=gameOf(cur()),P=PROV[gm];
   tm=setTimeout(function(){
     el.innerHTML='<div class="note">'+(gm=='onepiece'&&!OPDB?'Loading the One Piece card list\u2026':'Searching\u2026')+'</div>';
-    P.search(v).then(function(r){
+    smartSearch(gm,v).then(function(l){return{list:l,total:l.length}}).then(function(r){
       if(n!=SQN)return;
       RES=r.list.slice(0,30).map(function(d){return{id:d.api,name:d.name,number:d.num,set:d.set,img:d.img,det:d}});
       el.innerHTML=RES.length?RES.map(function(c,i){var d=c.det,pk=Object.keys(d.pv).sort(function(a,b){return PR_ORDER.indexOf(a)-PR_ORDER.indexOf(b)});return '<div class="item">'+(c.img?'<img class="th" src="'+esc(c.img)+'" data-hi="'+esc(d.imh||c.img)+'" data-hi2="'+esc(c.img)+'" alt="'+esc(c.name)+'" loading="lazy">':'')+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc(c.set)+(d.sc&&gm!='onepiece'?' ('+esc(String(d.sc).toUpperCase())+')':'')+' · #'+esc(c.number)+(pk.length?' · ~'+fmt(d.pv[pk[0]]):'')+'</small></div><button class="pri" onclick="pick('+i+')">Add</button></div>'}).join('')
@@ -1818,21 +1819,63 @@ function proNeedAcct(){pend('pro');location.hash='account';setTimeout(function()
 function proBuy(){if(!U)return proNeedAcct();vendorBuy('pro')}
 function proLife(){if(!U)return proNeedAcct();vendorLife()}
 function proLinkCard(){return'<b class="vh">Card vendors</b><p class="note" style="margin:6px 0 12px">Sell cards? Deck Dex Pro adds inventory import, a point of sale, TCGplayer and eBay listing, QR code tags and your own branding.</p><a class="btn pri" href="#pro">Card Vendors Click Here</a>'}
+/* ---- card search that understands set names, set codes and card numbers ----
+   "Charizard Base Set 4", "Charizard 4/102", "base1-4", "Pikachu ex sv1 25", "Sol Ring C21 263", "Elsa 1 42", "OP01-120" */
+function qParse(v){var w=String(v||'').trim().split(/\s+/).filter(Boolean),num='',tot='',id='';
+  for(var i=w.length-1;i>=0;i--){var t=w[i],m;
+    if(!id&&/^[a-z][a-z0-9.]{1,12}-[a-z]{0,3}\d{1,4}[a-z]?$/i.test(t)&&/\d/.test(t)){id=t;w.splice(i,1);continue}
+    if(!num&&(m=t.match(/^#?(\d{1,4}[a-z]?)(?:\/(\d{1,4}))?$/i))){num=m[1];tot=m[2]||'';w.splice(i,1);continue}
+    if(!num&&(m=t.match(/^#?(\d{1,4})\/(\d{1,4})$/))){num=m[1];tot=m[2];w.splice(i,1)}}
+  return{words:w,num:num,tot:tot,id:id}}
+// find the longest run of words that names a set; names = {key: setName or code}, keys via nk()
+function qSet(words,keys,partial){var best=null;
+  for(var n=Math.min(6,words.length);n>=1&&!best;n--)for(var i=0;i+n<=words.length&&!best;i++){var k=nk(words.slice(i,i+n).join(' '));if(k.length<2)continue;
+    if(keys[k]!=null)best={at:i,n:n,key:k};
+    else if(partial&&k.length>=4){var hit=Object.keys(keys).filter(function(x){return x.indexOf(k)==0});if(hit.length==1)best={at:i,n:n,key:hit[0]}}}
+  if(!best)return null;var rest=words.slice(0,best.at).concat(words.slice(best.at+best.n));return{key:best.key,rest:rest}}
+// like qSet, but a number can be part of the set's name ("Commander 2021", "151"); then it isn't the card number
+function qSetN(P,keys,partial){if(P.num){var h=qSet(P.words.concat([P.num]),keys,partial);if(h&&h.rest.indexOf(P.num)<0){P.num='';P.tot='';return h}}return qSet(P.words,keys,partial)}
+function nameOk(d,words){if(!words.length)return true;var s=nk(d.name);return words.every(function(w){return s.indexOf(nk(w))>-1})}
+function pkSetDets(sid,sname){return fetch('https://api.tcgdex.net/v2/en/sets/'+encodeURIComponent(sid)).then(function(r){return r.ok?r.json():null}).then(function(j){
+  return j?(j.cards||[]).map(function(k){return{api:k.id,name:k.name,num:k.localId,set:j.name||sname,img:k.image?k.image+'/low.webp':'',pv:null}}):[]}).catch(function(){return[]})}
+function pkPriceAll(l,upd){var q=l.slice();function one(){var d=q.shift();if(!d)return;d.loading=1;pkPrice(d).then(function(){if(upd)upd();one()})}[1,2,3,4].forEach(one)}
+async function smartSearch(g,v,upd){var P=qParse(v);
+  if(g=='pokemon'){
+    var sets=await setsMap(),L=[];
+    if(P.id){try{var r0=await fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(P.id.toLowerCase()));if(r0.ok){var j0=await r0.json();
+      L=[{api:j0.id,name:j0.name,num:j0.localId,set:(j0.set&&j0.set.name)||'',img:j0.image?j0.image+'/low.webp':'',pv:null}]}}catch(e){}}
+    if(!L.length){
+      var keys={};(SETL||[]).forEach(function(s){keys[nk(s.name)]=s.id;keys[nk(s.id)]=s.id;keys[nk(s.id).replace(/([a-z])0+(\d)/g,'$1$2')]=s.id});
+      var hit=qSetN(P,keys,true),words=hit?hit.rest:P.words,sids=[];
+      if(hit)sids=[keys[hit.key]];else if(P.num&&P.tot)sids=(SETL||[]).filter(function(s){return s.cardCount&&(+s.cardCount.official==+P.tot||+s.cardCount.total==+P.tot)}).map(function(s){return s.id}).slice(0,8);
+      if(sids.length){var all=await Promise.all(sids.map(function(id){return pkSetDets(id,sets[id])}));all.forEach(function(a){L=L.concat(a)});
+        L=L.filter(function(d){return(!P.num||nnum(d.num)==nnum(P.num))&&nameOk(d,words)})}
+      else if(words.length){var r1=await fetch('https://api.tcgdex.net/v2/en/cards?name='+encodeURIComponent(words.join(' ')));if(r1.status!=404&&!r1.ok)throw 0;var a1=r1.ok?await r1.json():[];
+        L=(a1||[]).map(function(c){var sid=c.id.slice(0,c.id.lastIndexOf('-'));return{api:c.id,name:c.name,num:c.localId,set:sets[sid]||sid,img:c.image?c.image+'/low.webp':'',pv:null}});
+        if(P.num){var f=L.filter(function(d){return nnum(d.num)==nnum(P.num)});if(f.length)L=f}}}
+    L=L.slice(0,20);pkPriceAll(L,upd);return L}
+  if(g=='mtg'){
+    var ms=await mSets(),h=qSetN(P,ms,false),code=h?ms[h.key]:'',wd=h?h.rest:P.words;
+    if(P.id&&!code){var pm=P.id.match(/^([a-z0-9]{2,5})-(\d+[a-z]?)$/i);if(pm&&ms[nk(pm[1])]){code=ms[nk(pm[1])];P.num=pm[2]}}
+    if(code&&P.num&&!wd.length){try{var r2=await sf('/cards/'+encodeURIComponent(code.toLowerCase())+'/'+encodeURIComponent(P.num));if(r2.ok)return[sfDet(await r2.json())]}catch(e){}}
+    var q=wd.join(' ')+(code?' e:'+code:'')+(P.num?' cn:"'+P.num+'"':'');if(!q.trim())return[];
+    return(await PROV.mtg.search(q.trim())).list.slice(0,20)}
+  if(g=='lorcana'){
+    var ls=await lcSets(),h2=qSetN(P,ls,true),lset=h2?ls[h2.key]:'',wd2=h2?h2.rest:P.words;
+    if(!lset&&P.num&&wd2.length&&/^\d{1,2}$/.test(wd2[wd2.length-1])&&ls[wd2[wd2.length-1]]){lset=wd2[wd2.length-1];wd2=wd2.slice(0,-1)}
+    if(lset&&P.num){try{var r3=await lc('/cards/'+encodeURIComponent(lset)+'/'+encodeURIComponent(nnum(P.num)));if(r3.ok){var d3=lcDet(await r3.json());if(nameOk(d3,wd2))return[d3]}}catch(e){}}
+    if(!wd2.length&&lset){var r4=await lc('/cards/search?unique=prints&q='+encodeURIComponent('set:'+lset));return r4.ok?lcList(await r4.json()).map(lcDet).slice(0,30):[]}
+    if(!wd2.length)return[];
+    var l4=(await PROV.lorcana.search(wd2.join(' '))).list;
+    if(lset){var f4=l4.filter(function(d){return String(d.sc)==String(lset)});if(f4.length)l4=f4}
+    if(P.num){var f5=l4.filter(function(d){return nnum(d.num)==nnum(P.num)});if(f5.length)l4=f5}
+    return l4.slice(0,20)}
+  // One Piece: card IDs (OP01-120), set names and names are all matched on the device
+  return(await PROV.onepiece.search(v)).list.slice(0,30)}
 /* ---- card lookup with market prices (trades and buying) ---- */
 function mkt(d,v){if(!d||!d.pv)return null;var ks=prKeys(d),k=v&&d.pv[v]!=null?v:ks[0];return k?d.pv[k]:null}
 function newCid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function cardSearch(g,v,upd){
-  if(g!='pokemon')return PROV[g].search(v).then(function(r){return r.list.slice(0,20)});
-  var get=fetch('https://api.tcgdex.net/v2/en/cards?name='+encodeURIComponent(v)).then(function(r){if(r.status==404)return[];if(!r.ok)throw 0;return r.json()});
-  return Promise.all([get,setsMap()]).then(function(x){
-    var l=(x[0]||[]).slice(0,15).map(function(c){var sid=c.id.slice(0,c.id.lastIndexOf('-'));return{api:c.id,name:c.name,num:c.localId,set:x[1][sid]||sid,img:c.image?c.image+'/low.webp':'',pv:null,loading:1}});
-    var q=l.slice();
-    function one(){var d=q.shift();if(!d)return;
-      fetch('https://api.tcgdex.net/v2/en/cards/'+encodeURIComponent(d.api)).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
-        var t=j.pricing&&j.pricing.tcgplayer,pv={};if(t)Object.keys(t).forEach(function(k){var o=t[k];if(o&&typeof o=='object'&&typeof o.marketPrice=='number')pv[k]=o.marketPrice});
-        d.pv=pv;var dd=detOf(j);d.cat=dd.cat;d.ty=dd.ty}).catch(function(){}).then(function(){d.loading=0;if(upd)upd();one()})}
-    [1,2,3,4].forEach(one);
-    return l})}
+function cardSearch(g,v,upd){return smartSearch(g,v,upd)}
 // put a looked-up card into a box (merging with the same card, condition and printing)
 function addDet(b,d,qty,cond,v){
   if(gameOf(b)!='pokemon')return addM(b,d,qty,cond,v);
@@ -1860,12 +1903,12 @@ function pkFind(ctx,v){var P=pkObj(ctx);P.q=v;clearTimeout(PKT[ctx]);v=v.trim();
       .catch(function(){if(n!=P.n)return;P.res=[];P.st='Card search is unavailable right now. Please try again in a moment.';pkRes(ctx)})},350)}
 function pkHtml(ctx){var P=pkObj(ctx);
   return'<div class="row gp pkg" id="pkg-'+ctx+'" role="radiogroup" aria-label="Card game">'+Object.keys(GAMES).map(function(k){return'<button type="button" class="opt grow" role="radio" data-g="'+k+'" aria-checked="'+(P.g==k)+'" onclick="pkGame(\''+ctx+'\',\''+k+'\')">'+GSHORT[k]+'</button>'}).join('')+'</div>'
-   +'<div class="row pkrow"><input id="pkq-'+ctx+'" class="grow" type="search" placeholder="Search for a card…" autocomplete="off" aria-label="Card name" value="'+esc(P.q)+'" oninput="pkFind(\''+ctx+'\',this.value)">'
+   +'<div class="row pkrow"><input id="pkq-'+ctx+'" class="grow" type="search" placeholder="Card name, set or number…" autocomplete="off" aria-label="Card name, set or number" value="'+esc(P.q)+'" oninput="pkFind(\''+ctx+'\',this.value)">'
    +'<select aria-label="Condition" onchange="pkObj(\''+ctx+'\').cond=this.value;pkRes(\''+ctx+'\')">'+['NM','LP','MP','HP','DMG'].map(function(c){return'<option'+(P.cond==c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'
    +'<input class="sm" type="number" min="1" value="'+P.qty+'" aria-label="Quantity" oninput="pkObj(\''+ctx+'\').qty=Math.max(1,parseInt(this.value)||1)"></div>'
    +'<div id="pkr-'+ctx+'" class="pkres"></div>'}
 function pkRes(ctx){var P=pkObj(ctx),el=$('#pkr-'+ctx);if(!el)return;
-  if(!P.res.length){el.innerHTML='<p class="note">'+esc(P.st||(ctx=='BUY'?'Type a card name to see its market value and your offer.':'Type the name of a card you’re getting.'))+'</p>';return}
+  if(!P.res.length){el.innerHTML='<p class="note">'+esc(P.st||(ctx=='BUY'?'Type a card name to see its market value and your offer. Add the set or number to narrow it down, like Charizard Base Set 4.':'Type the name of a card you’re getting. Add the set or number to narrow it down, like Charizard 4/102.'))+'</p>';return}
   el.innerHTML=(P.st?'<p class="note">'+esc(P.st)+'</p>':'')+P.res.map(function(d,i){var ks=prKeys(d),v=P.v[d.api]&&ks.indexOf(P.v[d.api])>-1?P.v[d.api]:ks[0],m=mkt(d,v),a=m==null?null:m*COND[P.cond];
     var sel=ks.length>1?'<select class="pr" aria-label="Printing" onchange="pkObj(\''+ctx+'\').v[this.getAttribute(\'data-a\')]=this.value;pkRes(\''+ctx+'\')" data-a="'+esc(d.api)+'">'+ks.map(function(k){return'<option value="'+esc(k)+'"'+(k==v?' selected':'')+'>'+esc(prName(k))+'</option>'}).join('')+'</select>'
       :ks.length==1&&ks[0]!='market'?'<span class="chip">'+esc(prName(ks[0]))+'</span>':'';
