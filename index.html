@@ -338,6 +338,7 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 .ciimp{margin-bottom:12px}@media (max-width:560px){.ciimp .vint{display:flex;flex-direction:column;align-items:stretch;border-radius:18px;width:100%}.ciimp .vint button{width:100%}}.cimap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}.cimap label{display:flex;flex-direction:column;gap:4px;color:var(--ink2);font-size:.88rem}
 .ciprev{margin:12px 0 4px;border-top:1px solid var(--line)}.ciprev>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink2)}.ciprev small{color:var(--mute)}.ciprev b{color:var(--acc)}
 html:not(.vendor) .qrhl{display:none}.qrhl{border-color:var(--acc);background:linear-gradient(135deg,var(--acc-soft),transparent 70%)}.qrhl .chip{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.vdstats .stat b{color:var(--ink)!important;text-shadow:none!important;font-size:1.55rem!important;letter-spacing:-.02em!important}.vdstats .stat:first-child b{color:var(--acc)!important;font-size:clamp(2rem,7vw,2.5rem)!important;letter-spacing:-.04em!important}
 .vds{margin-top:26px}.vds h2{font-size:1.25rem;margin:0 0 10px;color:var(--ink)}
 .vtool{margin-bottom:12px}.vthead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.vthead>div{flex:1;min-width:200px}.vthead b{color:var(--ink);font-size:1.05rem}.vthead .note{margin:4px 0 0}
 .how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.how summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.9rem}.how ol{margin:8px 0 2px;padding-left:20px;color:var(--ink2);line-height:1.5}.how li{margin:4px 0}.how b{color:var(--ink)}
@@ -601,7 +602,7 @@ function view(){
   demoMode();navSet();
   brandNow();
   if(id.indexOf('booth/')!==0)document.documentElement.classList.remove('kiosk');
-  if(id.indexOf('booth/')==0){document.documentElement.classList.remove('kiosk');location.replace('#shop/'+id.slice(6).split('/')[0]);return}
+  if(id.indexOf('booth/')==0){var bp=id.slice(6).split('/');return boothView(app,bp[0],bp[1]=='kiosk')}
   if(id.indexOf('shop/')==0){scrollTo(0,0);return shopView(app,id.slice(5))}
   if(!id)return home(app);
   if(id=='info'){if(U&&VEND&&VEND.paid){location.replace('#vendor');return}scrollTo(0,0);return infoView(app)}
@@ -1796,14 +1797,14 @@ function proView(app){
     var go=U?(trial?'Start '+PTRIAL+'-day free trial':'Choose Deck Dex Pro'):'Start your free trial';
     var Y='<td class="y">✓</td>',N='<td class="n">—</td>',PY='<td class="pc y">✓</td>';
     var rows=[['Track cards in your Deck Dex Boxes',Y],['See which box every card is in',Y],['Card prices and box values',Y],['Scan cards with your camera',Y],['Trade cards: what you give leaves your boxes, what you get waits to be sorted',Y],
-      ['Import your inventory and sort it into boxes',N,1],['Mass-list cards on TCGplayer and eBay',N,1],['Point of sale that updates your boxes live',N,1],['Look up card values and buy cards for cash or store credit, at your own rates',N,1],['Store credit balances customers spend at your counter',N,1],
+      ['Import your inventory and sort it into boxes',N,1],['Mass-list cards on TCGplayer and eBay',N,1],['Point of sale that updates your boxes live',N,1],['Optional Customer Search Mode: let customers search your stock',N,1],['Look up card values and buy cards for cash or store credit, at your own rates',N,1],['Store credit balances customers spend at your counter',N,1],
       ['Generate QR code tags to place on boxes or binders you already own',N]];
     var h='<div class="propage">'+(ended?'<div class="card acct" role="status">Your Deck Dex Pro plan has ended. Choose a plan below to turn your vendor tools back on. Your branding and settings are still saved.</div>':'')
      +'<h1 class="prohero">List EVERY Card,<br>Find ANY Card FAST!</h1>'
      +'<p class="sub"><b class="pg">Deck Dex Pro</b> is the ultimate card inventory tracking solution for people who sell cards. Bring in your whole inventory, know exactly which box every card is in, and sell it at your counter, your booth and online, without losing track of a single card.</p>'
      +'<div class="profeat">'
      +'<div><b>Sell everywhere</b><span>Turn tracked cards into ready-to-upload TCGplayer and eBay listings in one step, priced from market value.</span></div>'
-     +'<div><b>Find any card in seconds</b><span>Search every box at once and see exactly which box each card is in, so you can pull it for a customer right away.</span></div>'
+     +'<div><b>Find any card in seconds</b><span>Search every box at once. If you want, turn on Customer Search Mode so customers can search your stock on a tablet at your counter or booth.</span></div>'
      +'<div><b>Ring it up live</b><span>The point of sale takes sold cards out of their boxes instantly, on every phone and tablet in your shop.</span></div>'
      +'<div><b>Set up in an afternoon</b><span>Import your inventory from a CSV, sort it into boxes by set or value, and tag boxes you already own with QR codes.</span></div></div>'
      +'<div class="vint protog" role="group" aria-label="Billing"><button class="'+(i=='month'?'on':'')+'" onclick="VINT=\'month\';render()">Monthly</button><button class="'+(i=='year'?'on':'')+'" onclick="VINT=\'year\';render()">Yearly <small>save over 25%</small></button></div>'
@@ -2257,17 +2258,18 @@ function vendorDash(app,sec){
       h='<h1>Vendor Dashboard</h1><p class="sub">Everything for running '+esc(v.name||'your card business')+'. Your tools are on the <a href="#vendor/sell">Sell</a>, <a href="#vendor/buy">Buy</a>, <a href="#vendor/stock">Stock</a> and <a href="#vendor/qr">QR tags</a> pages. Tap <b>How it works</b> on any tool for step-by-step help.</p><div id="vdtop"></div>';
       h+='<section class="vds vshop"><h2>Your shop</h2><div class="card" id="vend"></div></section>';
       h+='<section class="vds"><h2>Your tools</h2><div class="vsecs">'
-        +'<a class="card boxlink" href="#vendor/sell"><span><b>Sell</b><br><small>Point of sale and listing cards on TCGplayer and eBay</small></span></a>'
+        +'<a class="card boxlink" href="#vendor/sell"><span><b>Sell</b><br><small>Point of sale, online listings and Customer Search Mode</small></span></a>'
         +'<a class="card boxlink" href="#vendor/buy"><span><b>Buy</b><br><small>Look up card values, buy cards and manage store credit</small></span></a>'
         +'<a class="card boxlink" href="#vendor/stock"><span><b>Stock</b><br><small>Inventory and trades</small></span></a>'
         +'<a class="card boxlink" href="#vendor/qr"><span><b>QR tags</b><br><small>Tags for boxes and binders you already own</small></span></a></div></section>';
       app.innerHTML=h;vendorLoad();vdTop(v);return}
     h='<h1>'+title+'</h1>';
-    if(sec=='sell')h+='<p class="sub">Sell cards at your counter or booth, and list them online.</p>'
+    if(sec=='sell')h+='<p class="sub">Sell cards at your counter or booth, list them online, and optionally let customers search your stock.</p>'
      +vtool({t:'Point of sale',d:'Ring up sales at your counter or booth. Sold cards come out of their boxes right away, on every device signed in to your shop.',btn:'<a class="btn pri" href="#pos">Open point of sale</a>',
         how:['Tap <b>Open point of sale</b>.','Search for a card. Results come from every box and your unsorted inventory, with how many are left.','Tap <b>Add</b>. Change the price in the cart if you like, and add a discount in $ or %.','Choose <b>Cash</b>, <b>Card</b>, <b>Other</b> or <b>Store credit</b> and tap <b>Complete sale</b>. Take payment the way you normally do.','Open the <b>Sales</b> tab for daily totals, refunds (cards go back in their box) and a CSV download.']})
      +vtool({t:'List cards for sale online',d:'Turn a whole box of tracked cards into a file you can upload to TCGplayer or eBay, priced from market value.',btn:'<a class="btn sec" href="#">Choose a box</a>',
-        how:['Open any of your boxes from <b>Collection</b> (or your unsorted inventory).','Tap <b>List for sale</b>.','Pick <b>TCGplayer</b> or <b>eBay</b>, set your price (% of market) and shipping, then download the file.','Upload it: on TCGplayer use the Seller Portal’s inventory import; on eBay use Seller Hub → Reports → Upload.']});
+        how:['Open any of your boxes from <b>Collection</b> (or your unsorted inventory).','Tap <b>List for sale</b>.','Pick <b>TCGplayer</b> or <b>eBay</b>, set your price (% of market) and shipping, then download the file.','Upload it: on TCGplayer use the Seller Portal’s inventory import; on eBay use Seller Hub → Reports → Upload.']})
+     +'<div class="card vtool"><div id="vbooth"></div>'+howTo(['This is optional. Tick <b>Customer Search Mode is on</b> and pick the boxes customers may search. Only boxes with cards in them show anything.','Choose whether to show prices, and at what % of market, then tap <b>Save Customer Search Mode</b>. It tells you how many cards customers can search.','Put <b>Open booth screen</b> on a tablet, print the <b>booth sign</b> QR code, or share the booth link.','When a customer finds a card, the screen tells your staff which box it’s in.','Untick it and save when you’re done.'])+'</div>';
     if(sec=='buy')h+='<p class="sub">Look up what cards are worth, buy cards from customers, and keep track of store credit.</p>'
      +vtool({t:'Buy cards from customers',d:'Look up what any card is worth and see your cash and store credit offer, using your own buy rates. Bought cards go into your unsorted inventory.',btn:'<a class="btn pri" href="#buy">Buy cards</a>',
         how:['Tap <b>Buy cards</b>. The first time, tap <b>Change rates</b> and set what you pay: one % for every card, or different rates by card value.','Pick the card game, choose the condition and search for a card. Each result shows its market value and what you’d pay in cash or store credit.','Tap <b>Add</b> for each card you’re buying. You can change any price.','Choose <b>Cash</b> (pay from your till) or <b>Store credit</b> (pick or add the customer), then tap the pay button.','The cards go into your unsorted inventory, ready to sort into boxes. The <b>History</b> tab lists every buy.']})
@@ -2280,7 +2282,7 @@ function vendorDash(app,sec){
         how:['Tap <b>Start a trade</b>.','Under <b>You give</b>, search your boxes and add the cards going out.','Under <b>You get</b>, pick the game, search for each card coming in and add it. Both sides show market values, so you can see if the trade is fair.','Tap <b>Complete trade</b>. Changed your mind? Tap <b>Undo trade</b> right after.']})
     ;
     if(sec=='qr')h+='<p class="sub">Turn the boxes, binders and storage you already own into tracked boxes.</p>'+qrCard();
-    app.innerHTML=h;if(sec=='qr')qrLoad()})}
+    app.innerHTML=h;if(sec=='qr')qrLoad();if(sec=='sell')boothCtl(v)})}
 function vdGo(sel){var e=$(sel);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function vdTop(v){var el=$('#vdtop');if(!el)return;if(!v||!v.paid){el.innerHTML='';return}
   var inBox=0,uns=0,nb=0;Object.keys(S.boxes).forEach(function(i){var t=totals(S.boxes[i]).t;if(CODE.test(i)){inBox+=t;nb++}else if(isInv(i))uns+=t});
@@ -2296,7 +2298,7 @@ function vdTop(v){var el=$('#vdtop');if(!el)return;if(!v||!v.paid){el.innerHTML=
   var d=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate());
   sb.from('sales').select('total,refunded_at,created_at').order('created_at',{ascending:false}).then(function(r){if(r.error||!$('#vdtop'))return;var rows=r.data||[];paint(rows.length>0);
     var t=0,n=0;rows.forEach(function(s){if(!s.refunded_at&&new Date(s.created_at)>=a){t+=+s.total;n++}});var e=$('#vdsales');if(e){e.textContent=fmt(t);e.title=n+' sale'+(n==1?'':'s')}}).catch(function(){})}
-function vendorLink(){return'<b class="vh">Deck Dex Pro</b><p class="note" style="margin:6px 0 12px">Your point of sale, inventory, QR code tags, branding and billing are all in the Vendor Dashboard.</p><a class="btn pri" href="#vendor">Open Vendor Dashboard</a>'}
+function vendorLink(){return'<b class="vh">Deck Dex Pro</b><p class="note" style="margin:6px 0 12px">Your point of sale, inventory, Customer Search Mode, QR code tags, branding and billing are all in the Vendor Dashboard.</p><a class="btn pri" href="#vendor">Open Vendor Dashboard</a>'}
 
 /* ---- vendor plans (Stripe subscriptions) ---- */
 var PLANP={pro:{month:8,year:70}},PLIFE=299,PTRIAL=7,VINT='year',VCHG=null;
@@ -2307,7 +2309,7 @@ function planPitch(v){var ended=v&&v.plan&&v.plan.status&&!v.paid,trial=!(v&&v.p
   return'<b class="vh">'+(ended?'Your Deck Dex Pro plan has ended':'Run your card shop with Deck Dex Pro')+'</b><p class="note" style="margin:6px 0 12px">'+(ended?'Choose a plan to turn your shop branding and vendor tools back on. Your branding and settings are still saved.':'Import your whole inventory, sort it into boxes, sell it at the counter, buy cards for cash or store credit, and list it on TCGplayer and eBay. Your free account keeps tracking the cards in your Deck Dex Boxes either way.')+'</p>'
    +'<div class="vint" role="group" aria-label="Billing"><button class="'+(i=='month'?'on':'')+'" onclick="vInt(\'month\')">Monthly</button><button class="'+(i=='year'?'on':'')+'" onclick="vInt(\'year\')">Yearly <small>save over 25%</small></button></div>'
    +'<div class="vplans"><div class="vplan"><b>Free</b><p class="vpp">$0</p><ul class="note vlist"><li>Track cards in your Deck Dex Boxes</li><li>See which box every card is in</li><li>Card prices and box values</li><li>Scan cards with your camera</li><li>Trade cards</li><li>Needs a Deck Dex Box</li></ul><span class="note">Your account today</span></div>'
-   +'<div class="vplan pro"><b>Deck Dex Pro</b><p class="vpp">'+planPrice('pro',i)+'</p><ul class="note vlist"><li>Everything in Free</li><li>Import your inventory and sort it into boxes</li><li>Buy cards for cash or store credit</li><li>List for sale on TCGplayer and eBay</li><li>Point of sale that updates your boxes live</li><li>Generate QR code tags to place on boxes or binders you already own</li></ul><button class="pri" onclick="vendorBuy(\'pro\')">'+(trial?'Start '+PTRIAL+'-day free trial':'Choose Deck Dex Pro')+'</button>'
+   +'<div class="vplan pro"><b>Deck Dex Pro</b><p class="vpp">'+planPrice('pro',i)+'</p><ul class="note vlist"><li>Everything in Free</li><li>Import your inventory and sort it into boxes</li><li>Buy cards for cash or store credit</li><li>Optional Customer Search Mode</li><li>List for sale on TCGplayer and eBay</li><li>Point of sale that updates your boxes live</li><li>Generate QR code tags to place on boxes or binders you already own</li></ul><button class="pri" onclick="vendorBuy(\'pro\')">'+(trial?'Start '+PTRIAL+'-day free trial':'Choose Deck Dex Pro')+'</button>'
    +'<p class="note vonce">Or pay once: <b>$'+PLIFE+'</b> for lifetime Deck Dex Pro, no subscription. <button class="linkish" onclick="vendorLife()">Buy Lifetime Pro</button></p></div></div>'
    +'<p class="note" id="vbm" role="status" style="margin:10px 0 0">'+(trial?'Your card is charged when the '+PTRIAL+'-day trial ends, unless you cancel first. ':'')+'Secure payment through Stripe. Cancel anytime.</p>'}
 function fdate(s){try{return new Date(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return''}}
@@ -2475,6 +2477,94 @@ async function lstTcg(){
 }
 var QRLIB='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
 function bnorm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+/* ---- Customer Search Mode: a searchable booth catalog of a vendor's chosen boxes ---- */
+var BOOTH=null,BIDLE=null,BTICK=null,BDRAFT=null;
+function boothUrl(slug,kiosk){return'https://deckdex.io/#booth/'+slug+(kiosk?'/kiosk':'')}
+function boothPrice(c,d){if(!d.prices)return null;var p=parseFloat(c.p),f=COND[c.cond];if(isNaN(p)||f==null)return null;return Math.round(p*f*(+d.pct||100))/100}
+async function boothView(app,slug,kiosk){
+  document.documentElement.classList.toggle('kiosk',!!kiosk);
+  var fresh=!BOOTH||BOOTH.slug!==slug||!BOOTH.at||Date.now()-BOOTH.at>5000;
+  if(fresh){var keep=BOOTH&&BOOTH.slug===slug?BOOTH:null;BOOTH={slug:slug,d:null,q:keep?keep.q:'',sort:keep?keep.sort:'pd',sel:-1,at:Date.now()};if(!keep)app.innerHTML='<p class="note">Loading the booth\u2026</p>';
+    try{var r=await sb.rpc('booth_catalog',{s:slug});BOOTH.d=r.error?null:r.data}catch(e){BOOTH.d=null}}
+  boothTick(slug);
+  if(location.hash.slice(1).indexOf('booth/'+slug)!==0)return;
+  var d=BOOTH.d;applyBrand(d&&d.name?{name:d.name,slug:d.slug,brand:d.brand}:null);
+  if(!d){app.innerHTML='<h1>Booth not found</h1><p class="sub">Check the link and try again.</p>';return}
+  if(!d.on){app.innerHTML='<div class="bclosed"><h1>'+esc(d.name)+'</h1><p class="sub">The booth catalog isn’t open right now. Ask a staff member for help finding a card.</p></div>'+(kiosk?boothExit():'');return}
+  app.innerHTML='<div class="booth"><div class="bhead"><h1>Looking for a card?</h1><p class="sub">Search everything '+esc(d.name)+' has in stock, including cards that aren’t on display.</p>'
+    +'<div class="bsearch"><input id="bq" type="search" placeholder="Search by card name or set" autocomplete="off" value="'+esc(BOOTH.q)+'" oninput="BOOTH.q=this.value;boothList()">'
+    +'<select id="bso" onchange="BOOTH.sort=this.value;boothList()" aria-label="Sort">'+[['pd','Price: high to low'],['pa','Price: low to high'],['na','Name A–Z']].filter(function(o){return d.prices||o[0]=='na'}).map(function(o){return'<option value="'+o[0]+'"'+(BOOTH.sort==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'
+    +'<p class="note" id="bn"></p></div><div class="bgrid" id="bgrid"></div><div id="bmod"></div>'+(kiosk?boothExit():'')+'</div>';
+  if(!d.prices&&BOOTH.sort!='na')BOOTH.sort='na';
+  boothList();
+  if(kiosk)boothIdle();
+}
+// keep the booth screen current (new cards, point-of-sale sales) without interrupting someone mid-search
+var BTICK=null;
+function boothTick(slug){clearInterval(BTICK);BTICK=setInterval(async function(){
+  if(location.hash.slice(1).indexOf('booth/'+slug)!==0){clearInterval(BTICK);BTICK=null;return}
+  if($('#bmod')&&$('#bmod').innerHTML)return;
+  try{var r=await sb.rpc('booth_catalog',{s:slug});if(!r.error&&r.data&&BOOTH&&BOOTH.slug===slug){var before=JSON.stringify(BOOTH.d);BOOTH.d=r.data;BOOTH.at=Date.now();if(JSON.stringify(r.data)!==before){if(!r.data.on||!(before&&JSON.parse(before).on))render();else boothList()}}}catch(e){}
+},60000)}
+function boothExit(){return'<a class="bexit" href="'+(U&&VEND&&VEND.paid?'#vendor':'#')+'">Exit booth screen</a>'}
+function boothCards(){var d=BOOTH.d,q=bnorm(BOOTH.q),ws=q?q.split(' '):[];
+  var l=(d.cards||[]).map(function(c,i){c.i=i;c.bp=boothPrice(c,d);return c}).filter(function(c){var t=' '+bnorm([c.name,c.set,c.num,c.box].join(' '))+' ';return ws.every(function(w){return t.indexOf(w)>-1})});
+  var s=BOOTH.sort;l.sort(function(a,b){if(s=='na')return String(a.name).localeCompare(b.name);var x=a.bp==null?-1:a.bp,y=b.bp==null?-1:b.bp;return s=='pd'?y-x:(a.bp==null?1e9:x)-(b.bp==null?1e9:y)});
+  return l}
+function boothImg(c){var lo=c.img||'';if(+c.tp>0)return TCGI+c.tp+'_200w.jpg';return lo}
+function boothList(){var g=$('#bgrid');if(!g)return;var l=boothCards(),n=$('#bn'),tot=(BOOTH.d.cards||[]).length;
+  if(n)n.textContent=BOOTH.q?(l.length?l.length+' match'+(l.length==1?'':'es'):'No matches. Try fewer words, or ask a staff member.'):tot?tot+' card'+(tot==1?'':'s')+' to browse':'No cards to browse yet.';
+  if(!tot&&!BOOTH.q){g.innerHTML='<div class="empty">'+(U&&VEND&&VEND.slug===BOOTH.slug?'Customers can\u2019t see any cards yet. On the Account tab, under Customer Search Mode, tick boxes that have cards in them and tap Save. Cards you add to those boxes later show up here within a minute.':'This shop hasn\u2019t added any cards yet. Ask a staff member for help finding a card.')+'</div>';return}
+  g.innerHTML=l.slice(0,240).map(function(c){return'<button class="btile" onclick="boothOpen('+c.i+')">'+(boothImg(c)?'<img src="'+esc(boothImg(c))+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="bnoimg"></span>')
+    +'<b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small><span class="bmeta"><span class="chip">'+esc(c.cond||'')+'</span>'+(+c.qty>1?'<span>×'+esc(c.qty)+'</span>':'')+(c.bp!=null?'<span class="bpr">'+fmt(c.bp)+'</span>':'')+'</span></button>'}).join('')
+    +(l.length>240?'<p class="note">Showing the first 240. Search to narrow it down.</p>':'');
+}
+function boothOpen(i){var c=(BOOTH.d.cards||[])[i],m=$('#bmod');if(!c||!m)return;var big=+c.tp>0?TCGI+c.tp+'_in_1000x1000.jpg':(c.imh||hiImg(c.img)||c.img||'');
+  m.innerHTML='<div class="bmodal" onclick="if(event.target==this)boothClose()"><div class="bcard" role="dialog" aria-label="'+esc(c.name)+'">'+(big?'<img src="'+esc(big)+'" alt="'+esc(c.name)+'" onerror="this.src=\''+esc(c.img||'')+'\'">':'')
+    +'<div><h2>'+esc(c.name)+'</h2><p class="sub">'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</p><p><span class="chip">'+esc(CNAME[c.cond]||c.cond||'')+'</span> '+(+c.qty>1?'×'+esc(c.qty)+' available':'1 available')+'</p>'
+    +(c.bp!=null?'<p class="bbig">'+fmt(c.bp)+'</p>':'')+'<div class="bask"><b>Want this card?</b><span>Show this screen to a staff member. It’s in the box <b>'+esc(c.box||'')+'</b>.</span></div><button class="pri" onclick="boothClose()">Back to search</button></div></div></div>'}
+function boothClose(){var m=$('#bmod');if(m)m.innerHTML=''}
+// on the booth screen, go back to a fresh search after 90 seconds without a touch
+function boothIdle(){if(BIDLE)return;var t=null;function reset(){clearTimeout(t);t=setTimeout(function(){if(!BOOTH||location.hash.indexOf('/kiosk')<0)return;BOOTH.q='';boothClose();var q=$('#bq');if(q)q.value='';boothList();scrollTo(0,0)},90000)}
+  BIDLE=reset;['pointerdown','keydown','input','scroll'].forEach(function(e){window.addEventListener(e,function(){if(BIDLE)BIDLE()},{passive:true})});reset()}
+/* vendor controls, on the Account tab */
+var BDRAFT=null;
+function boothCtl(v){var el=$('#vbooth');if(!el)return;var bo=(v&&v.booth)||{};
+  if(!v||!v.pro){el.innerHTML='<b>Customer Search Mode</b><p class="note" style="margin:6px 0 10px">Keep your inventory boxes behind the counter or booth table and let customers search them on a tablet or their own phone.</p>'+proUp('Customer Search Mode',1);return}
+  if(!BDRAFT)BDRAFT={on:!!bo.on,boxes:(bo.boxes||[]).slice(),prices:bo.prices!==false,pct:bo.pct||100};var d=BDRAFT;
+  var mine=Object.keys(S.boxes).filter(function(i){return CODE.test(i)||isInv(i)});
+  el.innerHTML='<b>Customer Search Mode</b><p class="note" style="margin:6px 0 10px">Keep your inventory boxes behind the counter or booth table and let customers search them. Pick the boxes to share, then put the booth screen on a tablet or let customers open the link on their own phones.</p>'
+   +'<label class="btog"><input type="checkbox"'+(d.on?' checked':'')+' onchange="BDRAFT.on=this.checked"> <b>Customer Search Mode is on</b></label>'
+   +'<p class="note" style="margin:10px 0 6px">Boxes to share</p>'+(mine.length?'<div class="bboxes">'+mine.map(function(i){var b=S.boxes[i];return'<label><input type="checkbox"'+(d.boxes.indexOf(i)>-1?' checked':'')+' onchange="boothBox(\''+i+'\',this.checked)"> '+esc(b.name)+' <small>('+totals(b).t+' cards)</small></label>'}).join('')+'</div>':'<p class="note">Register a box first.</p>')
+   +'<label class="btog" style="margin-top:10px"><input type="checkbox"'+(d.prices?' checked':'')+' onchange="BDRAFT.prices=this.checked"> Show prices at <input type="number" min="1" max="500" value="'+d.pct+'" style="width:76px" onchange="BDRAFT.pct=parseFloat(this.value)||100">% of market</label>'
+   +'<div class="row" style="margin-top:12px"><button class="pri" onclick="boothSave()">Save Customer Search Mode</button></div><p class="note" id="bsm" role="status"></p>'
+   +(v.slug?'<div class="blinks"><p class="note" style="margin:0 0 6px">Booth link</p><div class="vperk"><code>deckdex.io/#booth/'+esc(v.slug)+'</code><button class="ghost" onclick="cp(\''+boothUrl(v.slug)+'\',this)">Copy</button></div>'
+     +'<div class="row" style="margin-top:10px"><a class="btn sec" href="#booth/'+esc(v.slug)+'/kiosk">Open booth screen</a><button onclick="boothSign(\''+esc(v.slug)+'\',\''+esc(v.name||'')+'\')">Print booth sign</button></div>'
+     +'<p class="note" style="margin:8px 0 0">Tip: write the booth link to a Deck Dex tag and set it on the table, so customers can tap it to search.</p></div>':'<p class="note">Save your shop branding with a shop page link first to get a booth link.</p>');
+}
+function boothBox(i,on){var a=BDRAFT.boxes,k=a.indexOf(i);if(on&&k<0)a.push(i);if(!on&&k>-1)a.splice(k,1)}
+async function boothSave(){var m=$('#bsm'),d=BDRAFT,r;if(!d)return;if(m)m.textContent='Saving…';await doPush();
+  try{r=await sb.rpc('save_booth',{p_on:d.on,p_boxes:d.boxes,p_prices:d.prices,p_pct:d.pct})}catch(e){r={error:e}}var x=r&&r.data;
+  if(r.error||x!='saved'){if(m)m.textContent=x=='not_pro'?'Customer Search Mode is part of Deck Dex Pro.':x=='no_slug'?'Save your shop branding with a shop page link first.':'Couldn’t save. Please try again.';return}
+  BOOTH=null;if(d.on&&VEND&&VEND.slug){try{
+    var cat=async function(){var bc=await sb.rpc('booth_catalog',{s:VEND.slug});return bc.data&&bc.data.cards?bc.data.cards:[]};
+    var miss=function(cs){var on={};cs.forEach(function(c){on[c.box]=1});return d.boxes.filter(function(i){var b=S.boxes[i];return b&&b.cards.length&&!on[b.name]})};
+    var cs=await cat(),ms=miss(cs);
+    if(ms.length){if(m)m.textContent='Sending '+ms.length+' box'+(ms.length==1?'':'es')+' to the server\u2026';ms.forEach(function(i){S.boxes[i].st=null;S.boxes[i].t=Date.now()});persist();await doPush();cs=await cat();ms=miss(cs)}
+    var nc=cs.length,nm=function(a){return a.map(function(i){return S.boxes[i].name}).join(', ')};
+    if(ms.length&&m){var ref=ms.filter(function(i){return S.boxes[i].ns});
+      m.textContent=(nc?'Saved. Customers can search '+nc+' card'+(nc==1?'':'s')+', but ':'Saved, but ')
+        +(SYNCERR?nm(ms)+' couldn\u2019t sync ('+SYNCERR+'). Check your connection and tap Save again.'
+        :ref.length?'the server turned away the cards in '+nm(ref)+', so customers can\u2019t see '+(ref.length==1?'them':'those boxes')+'. Run the latest sync-fix.sql in Supabase (it lets your shop\u2019s own boxes hold cards), then tap Save again. If the box belongs to another account, it can\u2019t be used here.'
+        :nm(ms)+(ms.length==1?' has':' have')+' cards on this device that haven\u2019t reached the server yet. Run the latest sync-fix.sql in Supabase, then tap Save again.');return}
+    if(m){m.textContent=nc?'Saved. Customers can now search '+nc+' card'+(nc==1?'':'s')+' from '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved, but the boxes you picked have no cards in them yet, so customers won\u2019t see anything. Tick boxes that have cards, or add cards and save again.'}return}catch(e){}}if(m)m.textContent=d.on?'Saved. Customer Search Mode is on: customers can search '+d.boxes.length+' box'+(d.boxes.length==1?'':'es')+'.':'Saved. Customer Search Mode is off.'}
+function boothSign(slug,name){
+  var w=window.open('','_blank');if(!w)return;var url=boothUrl(slug);
+  function write(svg){w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(name)+' booth sign</title><style>body{font-family:system-ui,sans-serif;text-align:center;margin:40px;color:#111}h1{font-size:44px;margin:0 0 10px}p{font-size:22px;margin:6px 0}.qr svg{width:340px;height:340px;margin:26px auto 14px;display:block}.u{font-size:18px;color:#444}.pw{margin-top:30px;font-size:14px;color:#666}@media print{button{display:none}}</style></head><body>'
+    +'<h1>Looking for a card?</h1><p>Scan to search everything '+esc(name)+' has in stock.</p><div class="qr">'+(svg||'')+'</div><p class="u">'+esc(url.replace('https://',''))+'</p><p class="pw">Powered by Deck Dex</p><button onclick="print()" style="margin-top:20px;font-size:18px;padding:10px 22px">Print</button></body></html>');w.document.close()}
+  function go(){try{var q=qrcode(0,'M');q.addData(url);q.make();write(q.createSvgTag({cellSize:8,margin:2,scalable:true}))}catch(e){write('')}}
+  qrLib().then(function(ok){ok?go():write('')});
+}
 /* ---- QR code tags (vendors only): printable codes that open a box ---- */
 var QRD=null,QRSEL={};
 function qrLib(){return new Promise(function(ok){if(window.qrcode)return ok(true);var s=document.createElement('script');s.src=QRLIB;s.onload=function(){ok(!!window.qrcode)};s.onerror=function(){ok(false)};document.head.appendChild(s)})}
