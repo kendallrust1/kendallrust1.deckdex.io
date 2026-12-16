@@ -335,6 +335,8 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 .linkp{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.linkqr{width:190px;max-width:100%;flex:none;background:#fff;padding:12px;border-radius:14px}.linkqr svg{display:block;width:100%;height:auto}.linkqr .note{color:#333;word-break:break-all}
 .linkt{flex:1;min-width:220px}.linkt ol{margin:8px 0;padding-left:20px;color:var(--ink2);line-height:1.5}.linkst{color:var(--acc)!important;font-weight:600}
 .linkphone .cgo{margin-top:12px}
+.ciimp{margin-bottom:12px}@media (max-width:560px){.ciimp .vint{display:flex;flex-direction:column;align-items:stretch;border-radius:18px;width:100%}.ciimp .vint button{width:100%}}.cimap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}.cimap label{display:flex;flex-direction:column;gap:4px;color:var(--ink2);font-size:.88rem}
+.ciprev{margin:12px 0 4px;border-top:1px solid var(--line)}.ciprev>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink2)}.ciprev small{color:var(--mute)}.ciprev b{color:var(--acc)}
 .vds{margin-top:26px}.vds h2{font-size:1.25rem;margin:0 0 10px;color:var(--ink)}
 .vtool{margin-bottom:12px}.vthead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.vthead>div{flex:1;min-width:200px}.vthead b{color:var(--ink);font-size:1.05rem}.vthead .note{margin:4px 0 0}
 .how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.how summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.9rem}.how ol{margin:8px 0 2px;padding-left:20px;color:var(--ink2);line-height:1.5}.how li{margin:4px 0}.how b{color:var(--ink)}
@@ -2062,16 +2064,17 @@ function buyHistDraw(){var el=$('#byh');if(!el||!BUY.hist)return;
 /* ---- store credit page (Deck Dex Pro) ---- */
 var CR={q:'',open:null,log:{},msg:'',newc:false};
 function creditView(app){proGate(app,'credit','Store credit','Keep track of store credit for each customer. It goes up when you buy their cards for credit and down when they spend it at your point of sale.').then(function(v){if(!v)return;custLoad(true).then(crDraw)})}
-function crDraw(){var app=$('#app');if(!app||location.hash.slice(1)!='credit')return;
+function crDraw(){var app=$('#app');setTimeout(function(){CR.done=''},0);if(!app||location.hash.slice(1)!='credit')return;
   var h='<a class="back" href="#vendor/buy">← Buy</a><div class="creditpg"><h1>Store credit</h1><p class="sub">Each customer’s store credit balance. It goes up when you buy cards for credit, and down when they spend it at the point of sale.</p>';
   if(CUST===false){app.innerHTML=h+'<p class="note err">Store credit isn’t available right now. Check your connection and try again.</p></div>';return}
   var tot=0;CUST.forEach(function(c){tot+=+c.balance});
   h+='<div class="stats"><div class="stat"><b>'+fmt(tot)+'</b><span>credit owed to customers</span></div><div class="stat"><b>'+CUST.length+'</b><span>customer'+(CUST.length==1?'':'s')+'</span></div></div>';
-  h+='<div class="row" style="align-items:center;margin:0 0 12px"><input class="grow" type="search" placeholder="Find a customer…" aria-label="Find a customer" value="'+esc(CR.q)+'" oninput="CR.q=this.value;crList()"><button onclick="CR.newc=!CR.newc;crDraw()">'+(CR.newc?'Cancel':'Add a customer')+'</button></div>';
+  h+='<div class="row" style="align-items:center;margin:0 0 12px"><input class="grow" type="search" placeholder="Find a customer…" aria-label="Find a customer" value="'+esc(CR.q)+'" oninput="CR.q=this.value;crList()"><button onclick="CR.newc=!CR.newc;crDraw()">'+(CR.newc?'Cancel':'Add a customer')+'</button><button onclick="ciPick()">Import from CSV</button><input type="file" id="cif" accept=".csv,.tsv,.txt,text/csv" hidden onchange="ciFile(this)"></div>'
+   +(CR.done?'<div class="card acct" role="status">'+esc(CR.done)+'</div>':'')+ciHtml();
   if(CR.newc)h+='<div class="card custnew"><input id="crn" placeholder="Customer name" maxlength="80" aria-label="Customer name"><input id="crc" placeholder="Phone or email (optional)" maxlength="120" aria-label="Phone or email"><div class="row" style="margin:0"><button class="pri" onclick="crAdd()">Save customer</button></div><p class="note" id="crm" role="status"></p></div>';
   h+='<div id="crl"></div></div>';app.innerHTML=h;crList()}
 function crList(){var el=$('#crl');if(!el||!CUST)return;var f=bnorm(CR.q),L=CUST.filter(function(c){return !f||bnorm(c.name+' '+(c.contact||'')).indexOf(f)>-1});
-  if(!L.length){el.innerHTML='<div class="empty">'+(CUST.length?'No customer matches that.':'No customers yet. They’re added when you buy cards for store credit, or tap Add a customer.')+'</div>';return}
+  if(!L.length){el.innerHTML='<div class="empty">'+(CUST.length?'No customer matches that.':'No customers yet. They’re added when you buy cards for store credit, or tap Add a customer. Moving from another system? Tap Import from CSV to bring in your customers and their store credit (<button class="linkish" onclick="ciTemplate()">download a template</button>).')+'</div>';return}
   el.innerHTML='<div class="card">'+L.map(function(c){var op=CR.open==c.id;
     return'<div class="crrow'+(op?' open':'')+'"><button class="crhead" aria-expanded="'+op+'" onclick="crOpen(\''+c.id+'\')"><span><b>'+esc(c.name)+'</b>'+(c.contact?'<small>'+esc(c.contact)+'</small>':'')+'</span><b class="crbal">'+fmt(+c.balance)+'</b></button>'+(op?'<div class="crbody" id="crb-'+c.id+'">'+crBody(c)+'</div>':'')+'</div>'}).join('')+'</div>'}
 function crBody(c){var lg=CR.log[c.id];
@@ -2079,7 +2082,7 @@ function crBody(c){var lg=CR.log[c.id];
   if(!lg)return h+'<p class="note">Loading history…</p>';
   if(lg.err)return h+'<p class="note">History couldn’t be loaded.</p>';
   if(!lg.rows.length)return h+'<p class="note">No credit history yet.</p>';
-  var K={buy:'Bought cards',sale:'Spent at the point of sale',refund:'Refunded sale',adjust:'Changed by hand'};
+  var K={buy:'Bought cards',sale:'Spent at the point of sale',refund:'Refunded sale',adjust:'Changed by hand',import:'Imported'};
   return h+'<div class="crlog">'+lg.rows.map(function(x){return'<div><span>'+new Date(x.created_at).toLocaleDateString()+' · '+(K[x.kind]||x.kind)+(x.note?' · '+esc(x.note):'')+'</span><b class="'+(+x.amount<0?'neg':'pos')+'">'+(+x.amount<0?'−':'+')+fmt(Math.abs(+x.amount))+'</b><small>'+fmt(+x.balance)+'</small></div>'}).join('')+'</div>'}
 function crOpen(id){CR.open=CR.open==id?null:id;CR.msg='';crList();if(CR.open)crLog(id)}
 async function crLog(id){var r;
@@ -2154,6 +2157,45 @@ function buyPhoneDraw(app){var P=BUY.pk;
    +'<div id="scan"></div><p class="note"><a href="#buy" onclick="linkStop()">Use the full Buy screen on this phone instead</a></p></div>';
   scanDraw()}
 window.addEventListener('hashchange',function(){if(LINK.role&&scanCtx()!='buy')linkStop()});
+/* ---- import customers and their store credit from a CSV (from a store system, spreadsheet or another app) ---- */
+var CIA={name:['name','customer','customername','fullname','client','clientname','member','membername'],first:['firstname','first','fname','givenname'],last:['lastname','last','lname','surname','familyname'],
+  email:['email','emailaddress','mail','customeremail'],phone:['phone','phonenumber','mobile','cell','cellphone','telephone','tel','customerphone'],contact:['contact','contactinfo'],
+  balance:['balance','storecredit','credit','creditbalance','storecreditbalance','amount','giftcardbalance','currentbalance','value','total','credits']};
+function ciPick(){var f=$('#cif');if(f){f.value='';f.click()}}
+function ciFile(inp){var file=inp.files&&inp.files[0];if(!file)return;
+  if(file.size>5*1024*1024){CR.imp={err:'That file is too large (5 MB max).'};crDraw();return}
+  var rd=new FileReader();rd.onload=function(){ciLoad(String(rd.result||''))};rd.onerror=function(){CR.imp={err:'That file couldn’t be read.'};crDraw()};rd.readAsText(file)}
+function ciLoad(txt){var rows=parseCSV(txt),hi=-1,best=0;
+  for(var i=0;i<Math.min(10,rows.length);i++){var n=0;rows[i].forEach(function(h){var k=hk(h);Object.keys(CIA).forEach(function(f){if(CIA[f].indexOf(k)>-1)n++})});if(n>best){best=n;hi=i}}
+  if(hi<0||!rows.length){CR.imp={err:'Deck Dex couldn’t find the column names in that file. The first row should name the columns, like Name, Email and Store credit. Download the template to see the layout.'};crDraw();return}
+  var head=rows[hi],map={};Object.keys(CIA).forEach(function(f){var j=head.map(hk).findIndex(function(k){return CIA[f].indexOf(k)>-1});map[f]=j});
+  CR.imp={head:head,rows:rows.slice(hi+1),map:map,mode:'replace',msg:''};crDraw()}
+function ciAmt(v){var s=String(v||'').trim();if(!s)return 0;var neg=/^\(.*\)$/.test(s)||/^-/.test(s.replace(/[$\s]/g,''));s=s.replace(/[^0-9.,]/g,'');
+  if(/,\d{2}$/.test(s)&&s.indexOf('.')<0)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');var n=parseFloat(s);return isNaN(n)?null:Math.round((neg?-n:n)*100)/100}
+function ciRows(){var I=CR.imp,m=I.map,g=function(r,f){return m[f]>-1?String(r[m[f]]||'').trim():''};
+  return I.rows.map(function(r){var nm=g(r,'name')||[g(r,'first'),g(r,'last')].filter(Boolean).join(' '),ct=g(r,'email')||g(r,'phone')||g(r,'contact'),a=ciAmt(g(r,'balance'));
+    return{name:nm.replace(/\s+/g,' ').slice(0,80),contact:ct.slice(0,120),balance:a}}).filter(function(x){return x.name})}
+function ciSet(f,v){CR.imp.map[f]=parseInt(v);crDraw()}
+function ciHtml(){var I=CR.imp;if(!I)return'';
+  if(I.err)return'<div class="card ciimp"><b class="vh">Import customers</b><p class="note err">'+esc(I.err)+'</p><div class="row" style="margin:0"><button onclick="ciPick()">Choose another file</button><button onclick="ciTemplate()">Download a template</button><button class="ghost" onclick="CR.imp=null;crDraw()">Cancel</button></div></div>';
+  var rows=ciRows(),bad=rows.filter(function(r){return r.balance==null||r.balance<0}).length,good=rows.length-bad,tot=0;rows.forEach(function(r){if(r.balance>0)tot+=r.balance});
+  var opt=function(f){return'<select aria-label="'+f+' column" onchange="ciSet(\''+f+'\',this.value)"><option value="-1">(none)</option>'+I.head.map(function(h,i){return'<option value="'+i+'"'+(I.map[f]==i?' selected':'')+'>'+esc(h||'Column '+(i+1))+'</option>'}).join('')+'</select>'};
+  var h='<div class="card ciimp"><b class="vh">Import customers</b><p class="note" style="margin:4px 0 10px">Found <b>'+rows.length+'</b> customer'+(rows.length==1?'':'s')+' with <b>'+fmt(tot)+'</b> in store credit. Check that each column is matched correctly. <button class="linkish" onclick="ciTemplate()">Download a template</button></p>'
+   +'<div class="cimap"><label>Name '+opt('name')+'</label><label>Or first name '+opt('first')+'</label><label>and last name '+opt('last')+'</label><label>Email '+opt('email')+'</label><label>Phone '+opt('phone')+'</label><label>Store credit '+opt('balance')+'</label></div>';
+  if(I.map.balance<0)h+='<p class="note err">Choose the column with each customer’s store credit, or they’ll be added with $0.00.</p>';
+  h+='<div class="ciprev">'+rows.slice(0,5).map(function(r){return'<div><span>'+esc(r.name)+(r.contact?' <small>'+esc(r.contact)+'</small>':'')+'</span>'+(r.balance==null||r.balance<0?'<small>Skipped</small>':'<b>'+fmt(r.balance)+'</b>')+'</div>'}).join('')+(rows.length>5?'<p class="note" style="margin:6px 0 0">and '+(rows.length-5)+' more</p>':'')+'</div>';
+  if(bad)h+='<p class="note">'+bad+' row'+(bad==1?' has':'s have')+' a store credit amount that can’t be read or is below zero, and will be skipped.</p>';
+  h+='<p class="note" style="margin:12px 0 6px"><b>If a customer is already in Deck Dex</b> (same name and contact):</p><div class="vint" role="radiogroup" aria-label="Existing customers">'
+   +[['replace','Use the imported amount'],['add','Add it to their credit'],['skip','Leave them as they are']].map(function(o){return'<button role="radio" aria-checked="'+(I.mode==o[0])+'" class="'+(I.mode==o[0]?'on':'')+'" onclick="CR.imp.mode=\''+o[0]+'\';crDraw()">'+o[1]+'</button>'}).join('')+'</div>'
+   +'<div class="row" style="margin:12px 0 0"><button class="pri" onclick="ciGo()"'+(good&&!I.busy?'':' disabled')+'>'+(I.busy?'Importing…':'Import '+good+' customer'+(good==1?'':'s'))+'</button><button class="ghost" onclick="CR.imp=null;crDraw()">Cancel</button></div><p class="note'+(I.msg?' err':'')+'" role="status">'+esc(I.msg||'')+'</p></div>';
+  return h}
+async function ciGo(){var I=CR.imp;if(!I||I.busy)return;var rows=ciRows().filter(function(r){return r.balance!=null&&r.balance>=0});if(!rows.length)return;
+  I.busy=true;I.msg='';crDraw();var tot={added:0,updated:0,skipped:0},bad=ciRows().length-rows.length;
+  for(var i=0;i<rows.length;i+=1000){var r;try{r=await sb.rpc('customer_import',{p_rows:rows.slice(i,i+1000),p_mode:I.mode})}catch(e){r={error:e}}var x=r&&r.data;
+    if(r.error||!x||x.status!='ok'){I.busy=false;I.msg=(x&&x.status=='not_pro'?'Importing customers is part of Deck Dex Pro.':'The import stopped partway. Check your connection and try again'+(i?'; customers already imported are matched again, so nothing doubles up if you leave the choice on “Use the imported amount”.':'.'));crDraw();return}
+    tot.added+=x.added;tot.updated+=x.updated;tot.skipped+=x.skipped}
+  CR.imp=null;CR.done='Imported: '+tot.added+' new customer'+(tot.added==1?'':'s')+', '+tot.updated+' updated'+(tot.skipped+bad?', '+(tot.skipped+bad)+' skipped':'')+'.';await custLoad(true);crDraw()}
+function ciTemplate(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Name,Email,Phone,Store credit\r\nAsh Ketchum,ash@example.com,555-0101,25.00\r\nMisty,,555-0102,12.50\r\n'],{type:'text/csv'}));a.download='deck-dex-customers-template.csv';document.body.appendChild(a);a.click();a.remove()}
 /* ---- Vendor Dashboard: every vendor tool, grouped by what you're trying to do ---- */
 function howTo(steps){return'<details class="how"><summary>How it works</summary><ol>'+steps.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol></details>'}
 function vtool(o){return'<div class="card vtool"'+(o.id?' id="'+o.id+'"':'')+'><div class="vthead"><div><b>'+o.t+'</b><p class="note">'+o.d+'</p></div>'+(o.btn||'')+'</div>'+(o.body||'')+(o.how?howTo(o.how):'')+'</div>'}
