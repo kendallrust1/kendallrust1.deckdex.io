@@ -18,7 +18,6 @@
 <meta property="og:site_name" content="Deck Dex">
 <meta property="og:title" content="Deck Dex by Legendary Layers">
 <meta property="og:description" content="Tap your Legendary Layers deck box with your phone to see every card inside. Search, sort and track your Pokémon, Magic, One Piece and Lorcana cards.">
-<meta property="og:url" content="https://deckdex.io/">
 <meta property="og:image" content="https://deckdex.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1848,7 +1847,7 @@ async function vendorAdd(id){var m=$('#vam'),r;if(m)m.textContent='Adding…';
   delete BRANDS[id];render()}
 /* shop page: deckdex.io/?shop=your-shop opens #shop/your-shop (with an online shop when the vendor has one open).
    The ?shop= form is what vendors share, because Facebook, Messenger and some text apps drop the part after #. */
-function shopUrl(slug){var o=/^https?:/.test(location.protocol)?location.origin:'https://deckdex.io';return o+'/?shop='+encodeURIComponent(slug)}
+function shopUrl(slug){var o=/(^|\.)deckdex\.io$/i.test(location.hostname)||!/^https?:/.test(location.protocol)?'https://deckdex.io':location.origin;return o+'/?shop='+encodeURIComponent(slug)}
 function shopUrlText(slug){return 'deckdex.io/?shop='+slug}
 function shopShare(slug,name,btn){var u=shopUrl(slug);
   if(navigator.share){navigator.share({title:name||'My shop',text:(name?name+' on Deck Dex':'Shop my cards on Deck Dex'),url:u}).catch(function(){});return}
