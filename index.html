@@ -285,8 +285,8 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 .vbsw{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line2);flex:none}.vbsw img{max-width:80%;max-height:80%}.vbsw span{width:18px;height:18px;border-radius:50%}
 .propage .prohero{font-size:clamp(2rem,7vw,3.4rem);line-height:1.04;letter-spacing:-.02em;margin:6px 0 14px}
 .pg{color:var(--acc)}
-.profeat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 22px}@media (max-width:620px){.profeat{grid-template-columns:1fr}}
-.profeat div{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px 18px}.profeat b{display:block;color:var(--acc);font-size:1.08rem;margin-bottom:6px}.profeat span{color:var(--ink2);line-height:1.45;font-size:.95rem}
+.profeat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:18px 0 22px}@media (max-width:620px){.profeat{grid-template-columns:1fr}}
+.profeat div{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px 18px}.profeat b{display:block;color:var(--acc);font-size:1.08rem;margin-bottom:6px}.profeat span{color:var(--ink2);line-height:1.45;font-size:.95rem}.profeat .pfwide{grid-column:1/-1}.profeat span .z{display:inline;color:#fff;font-size:inherit;margin:0}
 .protog{margin:4px 0 14px}
 .protbl{overflow-x:auto}.protbl table{width:100%;border-collapse:separate;border-spacing:0}
 .protbl th,.protbl td{padding:12px 10px;text-align:center;vertical-align:middle;border-top:1px solid var(--line)}.protbl thead th{border-top:0;vertical-align:bottom}
@@ -294,7 +294,7 @@ a.btn.sec:hover{background:var(--s3);border-color:#2f6380;box-shadow:none}
 .protbl .pn{display:block;font-weight:800;font-size:1.15rem;color:var(--ink)}.protbl .pp{display:block;color:var(--mute);font-size:.88rem;line-height:1.4;font-weight:500}.protbl .pp b{color:var(--ink)}
 .protbl .pc{background:var(--acc-soft);border-left:2px solid var(--acc);border-right:2px solid var(--acc)}.protbl thead .pc{border-top:2px solid var(--acc);border-radius:16px 16px 0 0}.protbl .ctarow .pc{border-bottom:2px solid var(--acc);border-radius:0 0 16px 16px}
 .protbl .y{color:var(--acc);font-weight:800;font-size:1.2rem}.protbl .n{color:var(--faint)}.protbl .ctarow td{border-top:1px solid var(--line)}.protbl .ctarow button{white-space:nowrap}
-.prolife{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0 12px;padding:16px 20px;border:2px solid var(--acc);border-radius:18px}.prolife>div:first-child{flex:1;min-width:200px}.prolife b{display:block;color:var(--ink);font-size:1.1rem}.prolife span{color:var(--mute);font-size:.92rem}.prolife .amt{font-size:2rem;font-weight:800;color:var(--acc)}
+.prolife{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0 12px;padding:16px 20px;border:2px solid var(--acc);border-radius:18px}.prolife>div:first-child{flex:1;min-width:200px}.prolife b{display:block;color:var(--ink);font-size:1.1rem}.prolife span{color:var(--mute);font-size:.92rem}.prolife .amt{font-size:1.4rem;font-weight:700;color:var(--ink)}
 .protrial{margin-top:10px}
 .protbl th:nth-child(2),.protbl td:nth-child(2){width:22%}.protbl th:nth-child(3),.protbl td:nth-child(3){width:26%}
 @media (max-width:560px){.protbl th,.protbl td{padding:10px 6px;font-size:.9rem}.protbl th:first-child,.protbl td:first-child{width:52%}.protbl .pn{font-size:1rem}.protbl .pp{font-size:.78rem}.protbl .ctarow button{white-space:normal;padding:10px 12px;font-size:.88rem;line-height:1.2;border-radius:14px}}
@@ -2081,10 +2081,13 @@ function proView(app){
      +'<p class="sub"><b class="pg">Deck Dex Pro</b> is the ultimate card inventory tracking solution for people who sell cards. Bring in your whole inventory, know exactly which box every card is in, and sell it at your counter, your booth and online, without losing track of a single card.</p>'
      +'<button class="btn provid" onclick="proVideo()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Watch the Overview Video</button>'
      +'<div class="profeat">'
-     +'<div><b>Sell Everywhere</b><span>Turn tracked cards into ready-to-upload TCGplayer and eBay listings in one step, priced from market value.</span></div>'
-     +'<div><b>Find Any Card in Seconds</b><span>Search every box at once. If you want, turn on Customer Search Mode so customers can search your stock on a tablet at your counter or booth.</span></div>'
-     +'<div><b>Ring It Up Live</b><span>The point of sale takes sold cards out of their boxes instantly, on every phone and tablet in your shop.</span></div>'
-     +'<div><b>Set Up in an Afternoon</b><span>Import your inventory from a CSV, sort it into boxes by set or value, and tag boxes you already own with QR codes.</span></div></div>'
+     +'<div><b>Your Own Online Shop</b><span><b class="z">ZERO Listing Fees.</b> Customers order cards straight from your boxes, payments go straight to your own Stripe account, and every order shows which box to grab.</span></div>'
+     +'<div><b>Ring It Up Live</b><span>The point of sale takes sold cards out of their boxes instantly. Take cash, card, store credit, or a QR code customers pay with on their phone.</span></div>'
+     +'<div><b>Buy Cards for Cash or&nbsp;Store&nbsp;Credit</b><span>Look up card values, make offers at your own rates, and keep store credit balances customers spend at your&nbsp;counter.</span></div>'
+     +'<div><b>Your Brand, Your Look</b><span>Add your logo, colors and font. Deck Dex shows your brand across your dashboard, point of sale, Customer Search Mode and online shop&nbsp;page.</span></div>'
+     +'<div><b>Sell Everywhere</b><span>Turn tracked cards into TCGplayer and eBay listings in one step. Sold somewhere else? Import the sales report and the cards leave their&nbsp;boxes.</span></div>'
+     +'<div><b>Find Any Card in Seconds</b><span>Search every box at once. Tag the boxes and binders you already own with QR codes, and turn on Customer Search Mode if you&nbsp;want.</span></div>'
+     +'</div>'
      +'<div class="vint protog" role="group" aria-label="Billing"><button class="'+(i=='month'?'on':'')+'" onclick="VINT=\'month\';render()">Monthly</button><button class="'+(i=='year'?'on':'')+'" onclick="VINT=\'year\';render()">Yearly <small>save over 25%</small></button></div>'
      +'<div class="protbl"><table><thead><tr><th></th><th><span class="pn">Free</span><span class="pp"><b>$0</b><br>Needs a Deck Dex Box from Legendary Layers</span></th><th class="pc"><span class="pn">Deck Dex Pro</span><span class="pp"><b>$'+PLANP.pro[i]+'</b>/'+(i=='year'?'year':'month')+'</span></th></tr></thead><tbody>'
      +rows.map(function(r){return'<tr'+(r[2]?' class="hl"':'')+'><td>'+r[0]+'</td>'+r[1]+(r[3]?'<td class="pc n">—</td>':PY)+'</tr>'}).join('')
