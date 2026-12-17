@@ -1850,7 +1850,7 @@ async function vendorAdd(id){var m=$('#vam'),r;if(m)m.textContent='Adding…';
 function shopUrl(slug){var o=/(^|\.)deckdex\.io$/i.test(location.hostname)||!/^https?:/.test(location.protocol)?'https://deckdex.io':location.origin;return o+'/?shop='+encodeURIComponent(slug)}
 function shopUrlText(slug){return 'deckdex.io/?shop='+slug}
 function shopShare(slug,name,btn){var u=shopUrl(slug);
-  if(navigator.share){navigator.share({title:name||'My shop',text:(name?name+' on Deck Dex':'Shop my cards on Deck Dex'),url:u}).catch(function(){});return}
+  if(navigator.share){navigator.share({title:name||'My shop',text:(name?'Check out the inventory at '+name+'!':'Check out my card inventory on Deck Dex!'),url:u}).catch(function(){});return}
   var done=function(){if(btn){var t=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=t},1800)}};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy your shop link:',u)});else prompt('Copy your shop link:',u)}
 function shareBtn(slug,name){return'<button class="sec" onclick="shopShare(\''+esc(slug)+'\',\''+esc(String(name||'').replace(/'/g,'’'))+'\',this)">Share shop link</button>'}
