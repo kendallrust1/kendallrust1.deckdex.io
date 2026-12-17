@@ -465,6 +465,15 @@ input,textarea,select,pre,code{text-wrap:wrap}
 <script>
 var KEY='pkbox:v1',S={boxes:{}},q='';
 try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||S;if(!S.boxes)S.boxes={}}catch(e){}
+// an account's boxes only show while that account is signed in. If the session ends some other way (it expired,
+// or the account signed out in another tab), they're put aside on this device and come back at the next sign-in.
+function hasAcctBoxes(){return Object.keys(S.boxes).some(function(i){var b=S.boxes[i];return b&&(b.s||CODE.test(i)||isInv(i))})}
+function localOwner(){if(INDEMO)return;var me=U?U.id:'',own=S.uid||'';
+  if(own&&own===me)return;
+  if(own||(!me&&hasAcctBoxes())){try{if(Object.keys(S.boxes).length)localStorage.setItem(KEY+':'+(own||'anon'),JSON.stringify(S))}catch(e){}S={boxes:{}}}
+  if(me){var back=null;try{back=JSON.parse(localStorage.getItem(KEY+':'+me)||localStorage.getItem(KEY+':anon')||'null');localStorage.removeItem(KEY+':'+me);localStorage.removeItem(KEY+':anon')}catch(e){}
+    if(back&&back.boxes&&!Object.keys(S.boxes).length)S=back;S.uid=me}
+  persist()}
 function persist(){if(INDEMO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){var b=S.boxes[location.hash.slice(1)];if(b)b.t=Date.now();persist();push()}
 var SUPABASE_URL='https://acobfzadvymmrmuywtxm.supabase.co',SUPABASE_KEY='sb_publishable_4313Hd13DH1fg3gF2bUCGw_aClDsIhl';
@@ -567,7 +576,7 @@ async function out(){
   liveOff();
   await within(doPush(),8000);
   if(String(st).indexOf('failed')>-1&&!confirm('Some changes could not be synced and will be lost from this device. Sign out anyway?')){if(bt){bt.disabled=false;bt.textContent='Sign out'}return}
-  S={boxes:{}};persist();
+  var ou=U&&U.id;S={boxes:{}};persist();try{if(ou)localStorage.removeItem(KEY+':'+ou)}catch(e){}
   /* sign out on the server; if that fails, still sign out on this device */
   var r=await within(sb.auth.signOut(),6000);
   if(!r||r.error)await within(sb.auth.signOut({scope:'local'}),3000);
@@ -597,8 +606,8 @@ async function initAuth(){
   try{var s=await sb.auth.getSession();U=s.data.session?s.data.session.user:null}catch(e){}
   if(/error_code=|error=access_denied/.test(ARR))NOTE='That email link has expired or was already used. Sign in below, or use Forgot password to get a new one.';
   else if(/[?&]code=|type=signup/.test(ARR))NOTE=U?'You\u2019re signed in.':'Email confirmed. Please sign in to continue.';
-  sb.auth.onAuthStateChange(function(ev,sess){var nu=sess?sess.user:null,chg=(nu&&nu.id)!=(U&&U.id);U=nu;if(ev==='PASSWORD_RECOVERY')rec=true;if(chg||ev==='PASSWORD_RECOVERY'){render();if(U&&!rec){setTimeout(sync,0);goPending(true)}}});
-  render();if(U){sync();goPending()}
+  sb.auth.onAuthStateChange(function(ev,sess){var nu=sess?sess.user:null,chg=(nu&&nu.id)!=(U&&U.id);U=nu;if(chg)localOwner();if(ev==='PASSWORD_RECOVERY')rec=true;if(chg||ev==='PASSWORD_RECOVERY'){render();if(U&&!rec){setTimeout(sync,0);goPending(true)}}});
+  localOwner();render();if(U){sync();goPending()}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&U)sync()});
 }
 
@@ -1704,7 +1713,8 @@ window.addEventListener('scroll',hideZoom,{passive:true});
 window.addEventListener('hashchange',function(){hideZoom();closeLb()});
 function pend(v){try{if(v)localStorage.setItem('pkbox:pending',v);else localStorage.removeItem('pkbox:pending')}catch(e){}}
 function pending(){try{return localStorage.getItem('pkbox:pending')||''}catch(e){return''}}
-function goPending(justIn){var p=pending(),h=location.hash.slice(1);if(!U)return;if(p&&(!h||h=='home'||h=='account'))location.hash=p;else if(justIn&&h=='account'&&!rec)location.hash='home'}
+// the page someone was headed to before signing in: used once, then forgotten, so opening the site later lands on Collection
+function goPending(justIn){var p=pending(),h=location.hash.slice(1);if(!U)return;if(p&&(!h||h=='home'||h=='account')){pend('');location.hash=p}else if(justIn&&h=='account'&&!rec)location.hash='home'}
 async function tagView(app,id){
   if(!sb){app.innerHTML='<a class="back" href="#">← Collection</a><p class="sub">Box registration isn’t available right now.</p>';return}
   app.innerHTML='<a class="back" href="#">← Collection</a><p class="sub">Checking this box…</p>';
