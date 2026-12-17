@@ -389,6 +389,38 @@ html:not(.vendor) .invimp{display:none}
 .bask{display:flex;flex-direction:column;gap:4px;background:var(--acc-soft);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin:12px 0 16px;color:var(--ink2)}.bask b{color:var(--ink)}
 .bexit{display:block;text-align:center;margin:30px 0 10px;font-size:.8rem;color:var(--faint)}
 .bclosed{text-align:center;padding:40px 0}
+.shtop{display:flex;align-items:center;gap:16px;margin-bottom:6px}.shlogo{max-height:72px;max-width:140px;object-fit:contain}.shtop h1{margin:0 0 4px}
+.shgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;margin-top:10px}.shcart{position:sticky;top:12px}.shcart h2{margin:0 0 10px;font-size:1.2rem}
+@media (max-width:860px){.shgrid{grid-template-columns:1fr}.shcart{position:static}}
+.shgrid .bsearch{flex-wrap:wrap}.shgrid .bsearch input{min-width:220px}.shgrid .bsearch select{flex:1}.shtile{cursor:default}.shbuy{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:6px}.shbuy button{padding:6px 14px}
+.shlines{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.shline{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.shline span:first-child{display:flex;flex-direction:column;min-width:0}.shline small{color:var(--mute);font-size:.78rem}.shp{font-weight:700;text-align:right;min-width:62px}
+.shqty{display:flex;align-items:center;gap:6px}.shqty button{padding:2px 10px;min-width:32px}
+.shm{margin:6px 0 8px}.shsum{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 12px;color:var(--ink2)}.shsum b{color:var(--ink);font-size:1.1rem}
+.shgo{width:100%}.shsafe{font-size:.78rem}.shdone{max-width:620px;margin:0 auto}.shdone .card{margin:14px 0}
+.shbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:500;display:none}@media (max-width:860px){.shbar:not([hidden]):not(.away){display:block}.shop{padding-bottom:70px}}
+.ostat{display:flex;align-items:center;gap:12px}.ostat>div{flex:1;display:flex;flex-direction:column}.ostat small{color:var(--mute)}
+.odot{width:12px;height:12px;border-radius:50%;background:var(--faint);flex:none}.odot.on{background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.ofilt{display:flex;gap:6px;margin:4px 0 12px}.ofilt button{border-radius:999px;padding:6px 14px}.ofilt button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ord .ordh{display:flex;align-items:center;gap:10px}.ordh>div{flex:1;display:flex;flex-direction:column}.ordh small{color:var(--mute)}.ordt{font-size:1.15rem}
+.ord.st-paid .ost,.ord.st-refund_due .ost{background:var(--acc);color:var(--bg)}
+.ordi{display:flex;flex-direction:column;gap:4px;margin:10px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.ordi>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.ordi small{color:var(--mute)}
+.ordm{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--ink2)}.ordm small{display:block;color:var(--mute);margin-bottom:2px}@media (max-width:560px){.ordm{grid-template-columns:1fr}}
+.orda{margin-top:12px;align-items:center}.orda input{flex:1;min-width:160px}.ordask{margin-top:12px;padding:12px;border:1px solid var(--line2);border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.qrmod .qrcard{max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px}
+.qrtot{font-size:2.4rem;font-weight:800;color:var(--acc);line-height:1}.qrbox{background:#fff;padding:14px;border-radius:16px;width:250px;max-width:100%;margin:6px 0}.qrbox svg{width:100%;height:auto;display:block}
+.qrwait{display:flex;align-items:center;gap:8px;color:var(--ink2);margin:4px 0}.qrwait .odot{animation:qrp 1.4s ease-in-out infinite}@keyframes qrp{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.qrwait .odot{animation:none}}
+.qrbtns{justify-content:center;flex-wrap:wrap;gap:6px}.qrl{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;color:var(--ink2);text-decoration:none;border:1px solid var(--line2)}.qrl:hover{border-color:var(--acc);color:var(--ink)}.qrhint{margin:8px 0 0}.paidv{text-align:center;padding:30px 0}.paidv .odot{display:inline-block;width:18px;height:18px;margin-bottom:10px}
+.ordbx{display:flex;flex-direction:column;gap:3px}.ordbx+.ordbx{margin-top:8px}.ordbn{font-size:.82rem;color:var(--acc);text-transform:none}.ordbn b{color:var(--ink)}.ordout{margin:4px 0 0;font-size:.78rem}
+.silist{display:flex;flex-direction:column;gap:8px;margin:12px 0}.siline{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}.siline.off{opacity:.6}.sion{padding-top:3px}.sit{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.sit small{color:var(--mute)}.sit select{margin-top:4px;width:100%}
+.sigo{margin-top:6px}.sih{font-size:1.1rem;margin:20px 0 8px}.sibox,.siord{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}.sibox>b{color:var(--acc)}.sipk small{color:var(--mute)}
+.additem summary{cursor:pointer;font-weight:600;color:var(--ink)}.additem form{margin-top:12px;display:flex;flex-direction:column;gap:10px}.additem .row{margin:0}.itk{margin:0}.vpin{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);font-size:.85rem}.vpin input{width:90px;padding:4px 8px}.phbtn{padding:3px 10px;font-size:.8rem}.upcrow{align-items:center;gap:10px}.upcmod{z-index:900}.upccard{max-width:460px;width:100%;display:flex;flex-direction:column;gap:10px}.upcv{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3}.upcv video{width:100%;height:100%;object-fit:cover;display:block}
+.upcaim{position:absolute;left:12%;right:12%;top:32%;bottom:32%;border:3px solid var(--acc);border-radius:10px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}.upcbtn{flex-wrap:wrap;gap:6px}.posqr{display:flex;gap:8px}.posqr .posq{flex:1;min-width:0}.posupc{white-space:nowrap}
+html.vendor .trlink{display:none}.provid{display:inline-flex;align-items:center;gap:10px;margin:6px 0 18px}.provid svg{width:22px;height:22px}
+.vidmod{z-index:950;background:rgba(0,0,0,.82)}.vidbox{position:relative;width:min(1100px,94vw)}.vidbox video{width:100%;height:auto;display:block;border-radius:14px;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.vidx{position:absolute;right:-6px;top:-46px;width:38px;height:38px;border-radius:50%;padding:0;font-size:24px;line-height:1}
+.kchip{background:var(--acc-soft);color:var(--acc)}
+.oship{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0 26px;color:var(--ink2)}
 .btog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink2)}.btog b{color:var(--ink)}
 .bboxes{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:auto}.bboxes label{color:var(--ink2)}.bboxes small{color:var(--mute)}
 .blinks{margin-top:14px}
@@ -506,7 +538,7 @@ async function sync(){
 }
 function bar(){
   var app=$('#app'),h='';if(!app||!sb)return;
-  if(rec&&U)h='<div class="card acct"><b>Set a new password</b><div class="row" style="margin-top:8px"><input id="np" class="grow" type="password" placeholder="New password (6+ characters)" autocomplete="new-password"><button class="pri" onclick="setPw()">Save</button></div><p class="note err" id="am"></p></div>';
+  if(rec&&U)h='<div class="card acct"><b>Set a New Password</b><div class="row" style="margin-top:8px"><input id="np" class="grow" type="password" placeholder="New password (6+ characters)" autocomplete="new-password"><button class="pri" onclick="setPw()">Save</button></div><p class="note err" id="am"></p></div>';
   if(U&&NOTE&&NOTE.indexOf('signed in.')<0)NOTE='';
   if(NOTE&&!rec)h='<div class="card acct" role="status">'+esc(NOTE)+'</div>'+h;
   app.insertAdjacentHTML('afterbegin',h);
@@ -518,7 +550,7 @@ function acctView(app){
     +'<div class="card acct row" style="justify-content:space-between;align-items:center"><span>'+esc(U.email||'')+' \u00b7 <span id="st">'+esc(st)+'</span></span><button onclick="out()">Sign out</button></div>'+vendorCard()+qrCard();
     try{if(sessionStorage.getItem('pkbox:vpay')){sessionStorage.removeItem('pkbox:vpay');VWAIT=8}}catch(e){}
     setTimeout(vendorLoad,0);setTimeout(qrLoad,0);return}
-  app.innerHTML='<h1>Sign in</h1><p class="sub">Sign in or create a free account to register your Deck Dex Boxes and keep your cards synced across your devices.</p>'
+  app.innerHTML='<h1>Sign In</h1><p class="sub">Sign in or create a free account to register your Deck Dex Boxes and keep your cards synced across your devices.</p>'
     +'<div class="card acct"><div class="row" style="margin-top:0"><input id="ae" class="grow" type="email" placeholder="Email" autocomplete="email"><input id="ap" class="grow" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"></div><div class="row" style="margin-top:8px"><button class="pri" onclick="auth(0)">Sign in</button><button onclick="auth(1)">Create account</button></div><div class="row" style="margin-top:6px"><button class="ghost" onclick="link(0)">Email me a sign-in link</button><button class="ghost" onclick="link(1)">Forgot password?</button></div><p class="note err" id="am"></p></div>';
 }
 async function auth(m){
@@ -574,9 +606,14 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 var COND={NM:1,LP:.85,MP:.65,HP:.45,DMG:.25};
-function priced(c){return typeof c.p=='number'&&COND[c.cond]!=null}
+function priced(c){return hasVp(c)||typeof c.p=='number'&&COND[c.cond]!=null}
+// sealed products, graded cards and other items: the vendor sets the price (vp) instead of a market price
+var KIND={sealed:'Sealed product',graded:'Graded card',misc:'Other item'},GRADERS=['PSA','BGS','CGC','SGC','TAG','ACE','Other'];
+function isItem(c){return!!(c&&c.k&&c.k!='card')}
+function hasVp(c){return typeof c.vp=='number'&&c.vp>0}
+function kindChip(c){return c.k=='graded'?[c.gco,c.gr].filter(Boolean).join(' ')||'Graded':c.k=='sealed'?'Sealed':c.k=='misc'?'Other':c.cond}
 function fmt(n){return '$'+n.toFixed(2)}
-function totals(b){var n=0,v=0,pc=0;b.cards.forEach(function(c){n+=c.qty;if(priced(c)){v+=c.p*COND[c.cond]*c.qty;pc++}});return{u:b.cards.length,t:n,v:v,pc:pc}}
+function totals(b){var n=0,v=0,pc=0;b.cards.forEach(function(c){n+=c.qty;var x=cv(c);if(x!=null){v+=x*c.qty;pc++}});return{u:b.cards.length,t:n,v:v,pc:pc}}
 
 // ---- card games ----
 var GAMES={pokemon:'Pok\u00e9mon',mtg:'Magic: The Gathering',onepiece:'One Piece',lorcana:'Disney Lorcana'},GSHORT={pokemon:'Pok\u00e9mon',mtg:'Magic',onepiece:'One Piece',lorcana:'Lorcana'},GCOL;
@@ -604,6 +641,7 @@ function view(){
   if(id.indexOf('booth/')!==0)document.documentElement.classList.remove('kiosk');
   if(id.indexOf('booth/')==0){var bp=id.slice(6).split('/');return boothView(app,bp[0],bp[1]=='kiosk')}
   if(id.indexOf('shop/')==0){scrollTo(0,0);return shopView(app,id.slice(5))}
+  if(id.indexOf('paid/')==0){scrollTo(0,0);var pp=id.slice(5).split('/');return paidView(app,pp[0],pp[1]||'')}
   if(!id)return home(app);
   if(id=='info'){if(U&&VEND&&VEND.paid){location.replace('#vendor');return}scrollTo(0,0);return infoView(app)}
   if(id=='account'){scrollTo(0,0);return acctView(app)}
@@ -612,6 +650,8 @@ function view(){
   if(id=='trade'){scrollTo(0,0);return trView(app)}
   if(id=='buy'||id.indexOf('buy/')==0){scrollTo(0,0);return buyView(app)}
   if(id=='credit'){scrollTo(0,0);return creditView(app)}
+  if(id=='orders'||id.indexOf('orders/')==0){scrollTo(0,0);return ordersView(app)}
+  if(id=='salesimport'){scrollTo(0,0);return siView(app)}
   if(id=='vendor'||id.indexOf('vendor/')==0){scrollTo(0,0);return vendorDash(app,id.slice(7))}
   if(id=='pro'){scrollTo(0,0);return proView(app)}
   if(id=='demo')return demoHome(app);
@@ -682,15 +722,15 @@ function ivid(n,label){return '<div class="ivid"><video muted loop playsinline p
 function isec(t,p,media){return '<section class="card isec"><div class="itx"><h2>'+t+'</h2><p>'+p+'</p></div>'+media+'</section>'}
 function infoView(app){
   var h='<h1>How Deck Dex Works</h1><p class="sub">Every Deck Dex Box has a tag inside. Tap it with your phone to open that box’s card list, then search, sort and update it in seconds.</p>';
-  h+='<div class="ireg">'+isec('Tap to register your box','With your phone unlocked, tap the top of your phone to the front of your box. Your phone should show a notification at the top of your screen. Log in or create an account, then register your box. After that, you can pick your card game and give the box a name. That’s it, the box is yours.',ivid('register','A phone taps a Deck Dex Box and registers it as Charizard Deck'))+'</div>';
-  h+=isec('Add cards by name','Type a card’s name and Deck Dex shows the matching printings with pictures. Tap Add on the right one and it goes straight into the box.',ivid('add','Searching for Charizard and adding a card'));
-  h+=isec('Or scan the card','Take a photo of a card, or pick one you already have. Deck Dex reads the name, set and number and finds the card for you, ready to add.',ivid('scan','Scanning a Pikachu ex card with the camera'));
-  h+=isec('Search and sort your box','Search by name, filter by set, type or condition, and sort by value, name or when you added it. Even a box of hundreds of cards takes a second to check.',ivid('sort','Searching a box for Charizard, then sorting by value'));
-  h+=isec('See what your cards are worth','Tap update prices and Deck Dex looks up current market prices for every card in the box, adjusted for condition. You see what each card is worth and the value of the whole box, and you can refresh them any time.',ivid('value','Tapping Update prices to fill in card values and the box total'));
-  h+=isec('Find a card without opening a box','Looking for one card? Tap your boxes one at a time and search. Deck Dex tells you straight away if the card isn’t there, and how many you have when it is.',ivid('find','Tapping two boxes to find which one holds Pikachu'));
-  h+=isec('Bring your collection with you','Already track cards in another app? Export a CSV file and import it into a box. Deck Dex matches each card and fills in pictures and prices.',ivid('import','Importing a CSV file of cards into a box'));
-  h+=isec('Trade cards','Trading with a friend? Tap Trade cards on your Collection page. Add the cards you\u2019re giving from your boxes and search for the cards you\u2019re getting. Deck Dex shows what each side is worth, takes your cards out of their boxes and keeps the new ones in Waiting until you sort them into a box.','');
-  h+='<div class="card itips ireg"><b>Tips for tapping</b><ul>'+
+  h+='<div class="ireg">'+isec('Tap to Register Your Box','With your phone unlocked, tap the top of your phone to the front of your box. Your phone should show a notification at the top of your screen. Log in or create an account, then register your box. After that, you can pick your card game and give the box a name. That’s it, the box is yours.',ivid('register','A phone taps a Deck Dex Box and registers it as Charizard Deck'))+'</div>';
+  h+=isec('Add Cards by Name','Type a card’s name and Deck Dex shows the matching printings with pictures. Tap Add on the right one and it goes straight into the box.',ivid('add','Searching for Charizard and adding a card'));
+  h+=isec('Or Scan the Card','Take a photo of a card, or pick one you already have. Deck Dex reads the name, set and number and finds the card for you, ready to add.',ivid('scan','Scanning a Pikachu ex card with the camera'));
+  h+=isec('Search and Sort Your Box','Search by name, filter by set, type or condition, and sort by value, name or when you added it. Even a box of hundreds of cards takes a second to check.',ivid('sort','Searching a box for Charizard, then sorting by value'));
+  h+=isec('See What Your Cards Are Worth','Tap update prices and Deck Dex looks up current market prices for every card in the box, adjusted for condition. You see what each card is worth and the value of the whole box, and you can refresh them any time.',ivid('value','Tapping Update prices to fill in card values and the box total'));
+  h+=isec('Find a Card Without Opening a Box','Looking for one card? Tap your boxes one at a time and search. Deck Dex tells you straight away if the card isn’t there, and how many you have when it is.',ivid('find','Tapping two boxes to find which one holds Pikachu'));
+  h+=isec('Bring Your Collection With You','Already track cards in another app? Export a CSV file and import it into a box. Deck Dex matches each card and fills in pictures and prices.',ivid('import','Importing a CSV file of cards into a box'));
+  h+=isec('Trade Cards','Trading with a friend? Tap Trade cards on your Collection page. Add the cards you\u2019re giving from your boxes and search for the cards you\u2019re getting. Deck Dex shows what each side is worth, takes your cards out of their boxes and keeps the new ones in Waiting until you sort them into a box.','');
+  h+='<div class="card itips ireg"><b>Tips for Tapping</b><ul>'+
      '<li><b>iPhone:</b> hold the top edge of the phone to the box. Your phone needs to be unlocked.</li>'+
      '<li><b>Android:</b> hold the middle of the back of the phone to the box, and make sure NFC is on in Settings.</li>'+
      '<li><b>Use it like an app:</b> in your browser’s share menu, choose Add to Home Screen.</li>'+
@@ -712,7 +752,7 @@ function infoRun(){
 function vSubNav(on,k){var sec=vSec();document.querySelectorAll('.nav a.nsub').forEach(function(a){a.hidden=!on;a.classList.toggle('on',on&&k=='vendor'&&a.getAttribute('data-s')==sec)});
   var sn=document.getElementById('subnav');if(!sn)return;sn.hidden=!(on&&k=='vendor')||document.documentElement.classList.contains('kiosk');
   sn.querySelectorAll('a').forEach(function(a){var o=a.getAttribute('data-s')==sec;a.classList.toggle('on',o);if(o)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-function navSet(){var id=location.hash.slice(1),k=(id=='info'||id=='account'||id=='pro')?id:(id=='vendor'||id.indexOf('vendor/')==0||id=='pos'||id=='inventory'||id=='buy'||id.indexOf('buy/')==0||id=='credit'||isInv(id)||(id=='trade'&&VEND&&VEND.paid))?'vendor':(id.indexOf('shop/')==0||id.indexOf('booth/')==0)?'':'home';var na=document.getElementById('navacct');if(na)na.textContent=U?'Account':'Sign in';var nh=document.querySelector('.nav a[data-k=home]');if(nh)nh.textContent='Collection';var npr=document.getElementById('navpro');if(npr)npr.hidden=!!(U&&VEND&&VEND.paid);
+function navSet(){var id=location.hash.slice(1),k=(id=='info'||id=='account'||id=='pro')?id:(id=='vendor'||id.indexOf('vendor/')==0||id=='pos'||id=='orders'||id.indexOf('orders/')==0||id=='salesimport'||id=='inventory'||id=='buy'||id.indexOf('buy/')==0||id=='credit'||isInv(id)||(id=='trade'&&VEND&&VEND.paid))?'vendor':(id.indexOf('shop/')==0||id.indexOf('booth/')==0||id.indexOf('paid/')==0)?'':'home';var na=document.getElementById('navacct');if(na)na.textContent=U?'Account':'Sign in';var nh=document.querySelector('.nav a[data-k=home]');if(nh)nh.textContent='Collection';var npr=document.getElementById('navpro');if(npr)npr.hidden=!!(U&&VEND&&VEND.paid);
   var np=document.getElementById('navvend');if(!U){document.documentElement.classList.remove('vendor');vSubNav(false,k)}if(np){if(!U)np.hidden=true;else myVendor().then(function(v){np.hidden=!(v&&v.paid&&U);vSubNav(!!(v&&v.paid&&U),k);var npr2=document.getElementById('navpro');if(npr2)npr2.hidden=!!(v&&v.paid&&U);document.documentElement.classList.toggle('vendor',!!(v&&v.paid&&U));if(v&&v.paid)liveOn();brandNow()})}
   document.querySelectorAll('.nav a[data-k]').forEach(function(a){var on=a.getAttribute('data-k')==k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 
@@ -723,10 +763,10 @@ function home(app){
   if(FLASH)h='<div class="card acct" role="status">'+esc(FLASH)+'</div>'+h;
   if(!ids.length)h+='<div class="empty">No boxes yet. Scan your box to register it.</div>';
   ids.forEach(function(i){var b=S.boxes[i],t=totals(b);
-    h+='<a class="card boxlink" href="#'+i+'"><span><b>'+esc(b.name)+'</b><br><small>'+GSHORT[gameOf(b)]+' · '+t.t+' cards · '+t.u+' unique'+(t.pc?' · ~'+fmt(t.v):'')+'</small></span><span class="chip">'+i+'</span></a>'});
+    h+='<a class="card boxlink" href="#'+i+'"><span><b>'+esc(b.name)+'</b><br><small>'+GSHORT[gameOf(b)]+' · '+t.t+(b.cards.some(isItem)?' items':' cards')+' · '+t.u+' unique'+(t.pc?' · ~'+fmt(t.v):'')+'</small></span><span class="chip">'+i+'</span></a>'});
   var it=0;inv.forEach(function(i){it+=totals(S.boxes[i]).t});if(it)h+='<a class="card boxlink invlink" href="#inventory"><span><b>'+waitName()+'</b><br><small>'+it+' card'+(it==1?'':'s')+' to sort into boxes</small></span><span class="chip">Sort</span></a>';
   if(U)h+='<a class="card boxlink qrhl" href="#vendor/qr"><span><b>Use boxes you already own</b><br><small>Make QR code tags for deck boxes, binders or storage without a Deck Dex tag. Print them, stick them on, and any phone camera opens the box.</small></span><span class="chip">QR tags</span></a>';
-  if(U&&ids.length)h+='<a class="card boxlink trlink" href="#trade"><span><b>Trade cards</b><br><small>Trading with someone? Take the cards you give out of your boxes and add the cards you get in one step.</small></span><span class="chip">Trade</span></a>';
+  if(U&&ids.length&&!(VEND&&VEND.paid))h+='<a class="card boxlink trlink" href="#trade"><span><b>Trade cards</b><br><small>Trading with someone? Take the cards you give out of your boxes and add the cards you get in one step.</small></span><span class="chip">Trade</span></a>';
   h+=shopCard(U&&ids.length?'Need another box?':'Don\u2019t have a Deck Dex Box yet?','Get yours from Legendary Layers.','big');
   app.innerHTML=h;
 }
@@ -742,13 +782,13 @@ function renameSave(){var id=RENAME,b=S.boxes[id],i=$('#rnm');if(!b||!i)return r
 function boxView(app,id,b){
   if(RENAME&&RENAME!==id)RENAME=null;
   var inv=isInv(id),t=totals(b),h=(INDEMO?'<a class="back" href="#demo">← Demo boxes</a>':inv?'<a class="back" href="#inventory">← '+(VEND&&VEND.paid?'Inventory':'Waiting')+'</a>':'<a class="back" href="#">← Collection</a>')+(RENAME===id?renameForm(b):'<div class="bxname"><h1>'+esc(b.name)+'</h1>'+(!inv&&!INDEMO&&CODE.test(id)?'<button class="ghost bxren" onclick="renameOpen(\''+id+'\')" aria-label="Rename this box">Rename</button>':'')+'</div>')+'<p class="sub"><span class="chip">'+GAMES[gameOf(b)]+'</span> <span class="chip">'+(inv?'Not in a box yet':id)+'</span></p>';
-  if(inv)h+='<div class="card invimp"><b class="vh">Import your inventory</b><p class="note" style="margin:6px 0 10px">Upload a CSV of your '+GSHORT[gameOf(b)]+' inventory. You can import more than one file; matching cards are combined.</p><button class="pri" onclick="impPick()">Import CSV</button></div>';
+  if(inv)h+='<div class="card invimp"><b class="vh">Import Your Inventory</b><p class="note" style="margin:6px 0 10px">Upload a CSV of your '+GSHORT[gameOf(b)]+' inventory. You can import more than one file; matching cards are combined.</p><button class="pri" onclick="impPick()">Import CSV</button></div>';
   if(!b.cards.length&&!inv)h+='<div class="card"><label class="l">Card game for this box (you can change it while the box is empty)</label>'+gamePick(gameOf(b),'setBoxGame')+'</div>';
   if(INDEMO)h+='<div class="card acct demobar" role="status"><span><b>Demo box.</b> Try the search box, sort menu and filters below. Changes are not saved.</span><a class="btn getbox" href="'+SHOP+'" target="_blank" rel="noopener">Get a Deck Dex Box</a></div>';
   var gm=gameOf(b),mg=gm!='pokemon',gc=GCFG[gm]||{};
-  h+='<div class="stats"><div class="stat"><b>'+t.t+'</b><span>total cards</span></div><div class="stat"><b>'+t.u+'</b><span>unique</span></div><div class="stat"><b>'+(t.pc?fmt(t.v):'—')+'</b><span>est. value'+(t.pc&&t.pc<t.u?' ('+t.pc+' of '+t.u+' priced)':'')+'</span></div></div>';
+  h+='<div class="stats"><div class="stat"><b>'+t.t+'</b><span>'+(b.cards.some(isItem)?'total items':'total cards')+'</span></div><div class="stat"><b>'+t.u+'</b><span>unique</span></div><div class="stat"><b>'+(t.pc?fmt(t.v):'—')+'</b><span>est. value'+(t.pc&&t.pc<t.u?' ('+t.pc+' of '+t.u+' priced)':'')+'</span></div></div>';
   var lp=lastPriced(b);
-  h+='<div class="row" style="margin:-6px 0 4px;align-items:center"><button onclick="priceBox()">Update prices</button><span class="note" id="pst" style="margin:0">'+(lp?'Prices updated '+new Date(lp).toLocaleDateString():'')+'</span></div><p class="note" style="margin:4px 0 14px">'+(mg?gc.note:'Estimate uses the TCGplayer market price (USD) for the printing chosen on each card (normal by default; pick holo or reverse after updating prices)')+', adjusted for condition (LP 85%, MP 65%, HP 45%, DMG 25%). Graded cards and hand-added cards are not priced.</p>';
+  h+='<div class="row" style="margin:-6px 0 4px;align-items:center"><button onclick="priceBox()">Update prices</button><span class="note" id="pst" style="margin:0">'+(lp?'Prices updated '+new Date(lp).toLocaleDateString():'')+'</span></div><p class="note" style="margin:4px 0 14px">'+(mg?gc.note:'Estimate uses the TCGplayer market price (USD) for the printing chosen on each card (normal by default; pick holo or reverse after updating prices)')+', adjusted for condition (LP 85%, MP 65%, HP 45%, DMG 25%). Hand-added cards aren’t priced. Sealed products, graded cards and other items use the price you give them.</p>';
   h+='<div class="card"><label class="l">Add a card</label><form onsubmit="return addCard(event)"><div class="row">'
    +'<input id="cn" class="grow" placeholder="Card name, set or number…" required autocomplete="off" oninput="srch(this.value)">'
    +'<input id="cs" class="grow" placeholder="Set (e.g. '+(mg?gc.setEx:'Obsidian Flames')+')" autocomplete="off" oninput="srch($(\'#cn\').value)">'
@@ -759,6 +799,7 @@ function boxView(app,id,b){
    +'<div class="row" style="margin-top:10px;align-items:center"><span class="note" style="margin:0">Scan a card with your camera:</span><button onclick="rcamOpen()">Scan cards</button><button onclick="scanPick(0)">Upload photos</button>'
    +'<input type="file" id="scc" accept="image/*" capture="environment" hidden onchange="scanFiles(this)"><input type="file" id="scu" accept="image/*" multiple hidden onchange="scanFiles(this)"></div>'
    +'<div class="row" style="margin-top:10px;align-items:center"><span class="note" style="margin:0">Have your collection in another app?</span><button onclick="impPick()">Import CSV</button><input type="file" id="impf" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden onchange="impFile(this)"></div></div>';
+  h+=itemForm();
   h+='<div id="scan"></div><div id="imp"></div>'+(inv?'<div id="sortp"></div>':(CODE.test(id)&&U&&!INDEMO?'<div id="movep"></div>':''));
   h+='<div class="row" style="margin-bottom:12px"><input id="sq" class="grow" placeholder="Search this box…" value="'+esc(q)+'" oninput="q=this.value;window.list()"><select id="so" aria-label="Sort cards" onchange="setSort(this.value)">'+SORTS.map(function(o){return'<option value="'+o[0]+'"'+(o[0]==srt?' selected':'')+'>'+(mg&&{cat:gc.sortCat,type:gc.sortTy}[o[0]]||o[1])+'</option>'}).join('')+'</select></div>';
   h+='<div class="row" id="fb" style="margin:-4px 0 12px;align-items:center"></div>';
@@ -781,11 +822,44 @@ function list(){
   var fc=fltOn()?'<div class="note" style="margin:0 0 8px">Showing '+rows.length+' of '+b.cards.length+' cards (filters on)</div>':'';
   var inv=isInv(id)||(MOVEON===id&&MVOPEN);
   el.innerHTML=fc+hint+rows.map(function(c){
-    return '<div class="item">'+(inv?'<input type="checkbox" class="selbox" aria-label="Select '+esc(c.name)+'"'+(SEL[c.id]?' checked':'')+' onchange="selTog(\''+c.id+'\',this.checked)">':'')+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small>'+(priced(c)?' <small>· ~'+fmt(c.p*COND[c.cond])+' each</small>':'')+' <span class="chip">'+esc(c.cond)+'</span> '+(c.cat?'<span class="chip">'+esc(c.cat)+'</span> ':'')+(c.ty?'<span class="chip">'+esc(c.ty)+'</span> ':'')+prSel(c)+'</div>'
+    return '<div class="item">'+(inv?'<input type="checkbox" class="selbox" aria-label="Select '+esc(c.name)+'"'+(SEL[c.id]?' checked':'')+' onchange="selTog(\''+c.id+'\',this.checked)">':'')+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small>'+(isItem(c)?'':priced(c)?' <small>· ~'+fmt(cv(c))+' each</small>':'')+' <span class="chip'+(isItem(c)?' kchip':'')+'">'+esc(kindChip(c))+'</span> '+(canPhoto(c)?'<button class="ghost phbtn" onclick="photoPick(\''+c.id+'\')">'+(c.own?'Change photo':'Add photo')+'</button> ':'')+(isItem(c)?'<label class="vpin">Price $<input type="number" min="0" step="0.01" value="'+(hasVp(c)?c.vp.toFixed(2):'')+'" placeholder="0.00" aria-label="Your price for '+esc(c.name)+'" onchange="setVp(\''+c.id+'\',this.value)"></label> ':'')+(c.cat?'<span class="chip">'+esc(c.cat)+'</span> ':'')+(c.ty?'<span class="chip">'+esc(c.ty)+'</span> ':'')+prSel(c)+'</div>'
     +'<div class="qty"><button onclick="chg(\''+c.id+'\',-1)" aria-label="Fewer">−</button><b>'+c.qty+'</b><button onclick="chg(\''+c.id+'\',1)" aria-label="More">+</button></div>'
     +'<button class="ghost" onclick="rm(\''+c.id+'\')" aria-label="Remove">✕</button></div>'}).join('');
 }
 function cur(){return S.boxes[location.hash.slice(1)]}
+var ITK='sealed',ITOPEN=false;
+function itemForm(){var k=ITK;return'<details class="card additem"'+(ITOPEN?' open':'')+' ontoggle="ITOPEN=this.open"><summary>Add a sealed product, graded card or other item</summary><form onsubmit="return addItem(event)">'
+  +'<div class="vint itk" role="radiogroup" aria-label="Item type">'+Object.keys(KIND).map(function(x){return'<button type="button" role="radio" aria-checked="'+(k==x)+'" class="'+(k==x?'on':'')+'" onclick="ITK=\''+x+'\';itemRedraw()">'+KIND[x]+'</button>'}).join('')+'</div>'
+  +(k!='graded'?'<div class="row upcrow"><button type="button" onclick="itemScan()">Scan UPC</button><span class="note" id="iupm" style="margin:0">'+(ITUPC?'UPC '+esc(ITUPC):'Scan the barcode to fill in the name.')+'</span></div>':'')
+  +'<div class="row"><input id="in" class="grow" required autocomplete="off" placeholder="'+(k=='sealed'?'e.g. Prismatic Evolutions Elite Trainer Box':k=='graded'?'Card name, e.g. Charizard ex':'e.g. Pikachu playmat')+'">'
+  +(k!='misc'?'<input id="is" class="grow" autocomplete="off" placeholder="Set (optional)">':'')+(k=='graded'?'<input id="ix" class="sm" autocomplete="off" placeholder="No.">':'')+'</div>'
+  +'<div class="row">'+(k=='graded'?'<select id="ig" aria-label="Grading company">'+GRADERS.map(function(g){return'<option>'+g+'</option>'}).join('')+'</select><input id="ir" class="sm" placeholder="Grade" aria-label="Grade" autocomplete="off"><input id="ic" class="grow" placeholder="Cert number (optional)" autocomplete="off">':'')
+  +'<input id="iq" class="sm" type="number" min="1" value="1" aria-label="Quantity"><label class="vpin">Price $<input id="ip" type="number" min="0" step="0.01" placeholder="0.00" aria-label="Your price"></label><button class="pri" type="submit">Add item</button></div>'
+  +'<p class="note" style="margin:6px 0 0">Your price is used at the point of sale, in your online shop and in Customer Search Mode. You can change it on the item any time.</p></form></details>'}
+function itemRedraw(){var d=document.querySelector('.additem');if(!d)return;var keep={n:($('#in')||{}).value,s:($('#is')||{}).value,q:($('#iq')||{}).value,p:($('#ip')||{}).value};var t=document.createElement('div');t.innerHTML=itemForm();d.replaceWith(t.firstChild);
+  if($('#in'))$('#in').value=keep.n||'';if($('#is'))$('#is').value=keep.s||'';if($('#iq'))$('#iq').value=keep.q||1;if($('#ip'))$('#ip').value=keep.p||''}
+function addItem(e){e.preventDefault();var b=cur();if(!b)return false;var v=function(i){var x=$('#'+i);return x?x.value.trim():''};
+  var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:ITK,name:v('in'),set:v('is'),num:v('ix'),qty:Math.max(1,parseInt(v('iq'))||1),cond:ITK=='graded'?'Graded':ITK=='sealed'?'Sealed':'Other'};
+  if(!c.name)return false;var pr=parseFloat(v('ip'));if(pr>0)c.vp=Math.round(pr*100)/100;
+  if(ITUPC&&ITK!='graded'){c.upc=ITUPC;if(ITIMG){c.img=ITIMG;c.imh=ITIMG}var um=b.cards.filter(function(x){return x.upc==ITUPC})[0];
+    if(sb&&U)try{sb.rpc('upc_save',{p_upc:ITUPC,p_name:c.name}).then(function(){},function(){})}catch(e){}
+    ITUPC='';ITIMG='';if(um){um.qty+=c.qty;if(c.vp)um.vp=c.vp;ITOPEN=true;save();render();return false}}
+  if(ITK=='graded'){c.gco=v('ig');c.gr=v('ir');if(v('ic'))c.cert=v('ic')}if(gameOf(b)!='pokemon'&&ITK!='misc')c.g=gameOf(b);
+  var m=b.cards.filter(function(x){return x.k==c.k&&x.name.toLowerCase()==c.name.toLowerCase()&&String(x.set||'').toLowerCase()==c.set.toLowerCase()&&String(x.num||'')==c.num&&(x.gco||'')==(c.gco||'')&&(x.gr||'')==(c.gr||'')&&(x.cert||'')==(c.cert||'')})[0];
+  if(m){m.qty+=c.qty;if(c.vp)m.vp=c.vp}else b.cards.unshift(c);ITOPEN=true;save();render();return false}
+// photos for sealed products, graded cards, other items and hand-added cards (vendors)
+var PHID=null;
+function canPhoto(c){return!!(U&&VEND&&VEND.paid&&sb&&(isItem(c)||!c.api||c.own))}
+function photoPick(id){PHID=id;var f=$('#phf');if(!f){f=document.createElement('input');f.type='file';f.id='phf';f.accept='image/*';f.hidden=true;f.onchange=function(){photoFile(this)};document.body.appendChild(f)}f.value='';f.click()}
+function photoShrink(file,max){return new Promise(function(ok,bad){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(function(b){b?ok(b):bad(new Error('shrink'))},'image/jpeg',.85)};im.onerror=function(){URL.revokeObjectURL(u);bad(new Error('read'))};im.src=u})}
+async function photoFile(inp){var file=inp.files&&inp.files[0],bid=location.hash.slice(1),b=S.boxes[bid],id=PHID;if(!file||!b)return;var c=b.cards.filter(function(x){return x.id==id})[0];if(!c)return;
+  var btn=document.querySelector('.phbtn[onclick*="'+id+'"]');if(btn){btn.disabled=true;btn.textContent='Uploading…'}
+  try{var blob=await photoShrink(file,900),path=U.id+'/'+bid+'/'+id+'-'+Date.now()+'.jpg';
+    var up=await sb.storage.from('item-photos').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;
+    var url=sb.storage.from('item-photos').getPublicUrl(path).data.publicUrl;c.img=url;c.imh=url;c.own=1;delete c.tp;save();render()}
+  catch(e){if(btn){btn.disabled=false;btn.textContent=c.own?'Change photo':'Add photo'}alert('Couldn\u2019t upload the photo. '+(/bucket|not found|row-level|policy/i.test(String(e&&e.message))?'Run the latest shop.sql in Supabase (it sets up photo storage), then try again.':'Check your connection and try again.'))}}
+function setVp(id,val){var b=cur();if(!b)return;var c=b.cards.filter(function(x){return x.id==id})[0];if(!c)return;var n=parseFloat(val);if(n>0)c.vp=Math.round(n*100)/100;else delete c.vp;save();render()}
+
 function addCard(e){
   e.preventDefault();var b=cur();if(!b)return false;
   var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:$('#cn').value.trim(),set:$('#cs').value.trim(),num:$('#cx').value.trim(),qty:Math.max(1,parseInt($('#cq').value)||1),cond:$('#cc').value};
@@ -803,7 +877,7 @@ if(!SORTS.some(function(o){return o[0]==srt}))srt='new';
 function detOf(j){var c=j.category,p=(c=='Pokemon'||c=='Pok\u00e9mon');return{cat:p?'Pok\u00e9mon':(c||''),ty:p?((j.types&&j.types[0])||''):''}}
 function norm(c){if(c.g)return;if(!c.cat&&c.ty){if(c.ty=='Trainer'||c.ty=='Energy'){c.cat=c.ty;c.ty=''}else c.cat='Pok\u00e9mon'}}
 function catRank(c){var t=c.cat;if(c.g){var L=GCFG[c.g]&&GCFG[c.g].cats||MCATS,i=L.indexOf(t);return i<0?L.length:i}return t=='Pok\u00e9mon'?0:t=='Trainer'?1:t=='Energy'?2:3}
-function cv(c){return priced(c)?c.p*COND[c.cond]:null}
+function cv(c){return hasVp(c)?c.vp:typeof c.p=='number'&&COND[c.cond]!=null?c.p*COND[c.cond]:null}
 function cmpName(a,b){return a.name.localeCompare(b.name,undefined,{sensitivity:'base',numeric:true})||String(a.set).localeCompare(String(b.set))||String(a.num).localeCompare(String(b.num),undefined,{numeric:true})}
 function sortRows(rows){
   var r=rows.slice();r.forEach(norm);
@@ -1646,26 +1720,26 @@ async function tagView(app,id){
     if(location.hash.slice(1)!==id||S.boxes[id])return;
     if(lk){
       if(pending()==id)pend('');
-      app.innerHTML=adm?back+'<h1>Activate this box</h1><p class="sub">This box is locked, so nobody can register it. Activate it once it\u2019s sold. The buyer can then tap it to register it to their own account.</p><div class="card"><div class="chip" style="display:inline-block;margin-bottom:10px">'+esc(id)+'</div><div class="row"><button class="pri" onclick="setLock(\''+esc(id)+'\',false)">Activate box</button></div><p class="note" id="lkm"></p></div>'
-        :back+'<h1>This box isn\u2019t activated yet</h1><p class="sub">Deck Dex Boxes are activated when they\u2019re sold. If you just bought this box, ask the seller to activate it, then tap it again.</p>'+shopCard('Want a Deck Dex Box?','Get yours from Legendary Layers.');
+      app.innerHTML=adm?back+'<h1>Activate This Box</h1><p class="sub">This box is locked, so nobody can register it. Activate it once it\u2019s sold. The buyer can then tap it to register it to their own account.</p><div class="card"><div class="chip" style="display:inline-block;margin-bottom:10px">'+esc(id)+'</div><div class="row"><button class="pri" onclick="setLock(\''+esc(id)+'\',false)">Activate box</button></div><p class="note" id="lkm"></p></div>'
+        :back+'<h1>This Box Isn\u2019t Activated Yet</h1><p class="sub">Deck Dex Boxes are activated when they\u2019re sold. If you just bought this box, ask the seller to activate it, then tap it again.</p>'+shopCard('Want a Deck Dex Box?','Get yours from Legendary Layers.');
       bar();return;
     }
   }
   if(s=='unclaimed'){
     pend(id);
-    if(!U){want=id;h=back+'<h1>Register your box</h1><p class="sub">Create a free account or sign in to add this box to your collection and keep it synced across your devices.</p><a class="btn" href="#account">Sign in or create an account</a>'}
-    else h=back+'<h1>Register your box</h1><p class="sub">This box is ready to be added to your account.</p><div class="card">'+newGameBlock()+'<label class="l">Name this box</label><div class="row"><input id="bn" class="grow" value="My Deck Box"><button class="pri" onclick="claim(\''+esc(id)+'\')">Register</button></div><p class="note err" id="cm"></p></div>';
+    if(!U){want=id;h=back+'<h1>Register Your Box</h1><p class="sub">Create a free account or sign in to add this box to your collection and keep it synced across your devices.</p><a class="btn" href="#account">Sign in or create an account</a>'}
+    else h=back+'<h1>Register Your Box</h1><p class="sub">This box is ready to be added to your account.</p><div class="card">'+newGameBlock()+'<label class="l">Name this box</label><div class="row"><input id="bn" class="grow" value="My Deck Box"><button class="pri" onclick="claim(\''+esc(id)+'\')">Register</button></div><p class="note err" id="cm"></p></div>';
   }else if(s=='yours'){
     if(U){await sync();if(S.boxes[id]){render();return}}
-    h=back+(XGOT==id?'<h1>Box received</h1><p class="sub">This box is now in your account. Name it to start tracking its cards.</p>':'<h1>Welcome back</h1><p class="sub">This box is registered to your account. Name it to start tracking its cards.</p>')+'<div class="card">'+newGameBlock()+'<label class="l">Name this box</label><div class="row"><input id="bn" class="grow" value="My Deck Box"><button class="pri" onclick="makeBox(\''+esc(id)+'\')">Continue</button></div></div>';
+    h=back+(XGOT==id?'<h1>Box Received</h1><p class="sub">This box is now in your account. Name it to start tracking its cards.</p>':'<h1>Welcome Back</h1><p class="sub">This box is registered to your account. Name it to start tracking its cards.</p>')+'<div class="card">'+newGameBlock()+'<label class="l">Name this box</label><div class="row"><input id="bn" class="grow" value="My Deck Box"><button class="pri" onclick="makeBox(\''+esc(id)+'\')">Continue</button></div></div>';
   }else if(s=='taken'&&await xferWaiting(id)){
     if(location.hash.slice(1)!==id||S.boxes[id])return;
-    h=back+'<h1>Receive this box</h1>'+(U?'<p class="sub">Someone is giving you this box. Enter the transfer code they gave you to move it to your account.</p><div class="card"><label class="l" for="xc">Transfer code</label><div class="row"><input id="xc" class="grow" placeholder="e.g. K7P-4QX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.12em"><button class="pri" onclick="xAccept(\''+esc(id)+'\')">Receive box</button></div><p class="note" id="xm" role="status"></p></div>'
+    h=back+'<h1>Receive This Box</h1>'+(U?'<p class="sub">Someone is giving you this box. Enter the transfer code they gave you to move it to your account.</p><div class="card"><label class="l" for="xc">Transfer code</label><div class="row"><input id="xc" class="grow" placeholder="e.g. K7P-4QX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.12em"><button class="pri" onclick="xAccept(\''+esc(id)+'\')">Receive box</button></div><p class="note" id="xm" role="status"></p></div>'
       :'<p class="sub">Someone is giving you this box. Sign in or create an account, then enter the transfer code they gave you.</p><a class="btn" href="#account" onclick="pend(\''+esc(id)+'\')">Sign in or create an account</a>');
   }else if(s=='taken'){
-    if(!U){want=id;h=back+'<h1>Box already registered</h1><p class="sub">This box has already been registered. If it’s yours, sign in to view it.</p><a class="btn" href="#account" onclick="pend(\''+esc(id)+'\')">Sign in</a>'}
-    else{h=back+'<h1>Box already registered</h1><p class="sub">This box is registered to a different account.'+(CONTACT?' '+esc(CONTACT):' If you think this is a mistake, please contact the shop.')+'</p>';}
-  }else if(s=='unknown'){h=back+'<h1>Box not found</h1><p class="sub">We couldn’t find a box with this code. Check the code, or scan your box again.</p>'+shopCard('Looking for a Deck Dex Box?','Deck Dex works with deck boxes from Legendary Layers.')}else{h=back+'<h1>Couldn’t check this box</h1><p class="sub">Please check your connection and try again.</p>'}
+    if(!U){want=id;h=back+'<h1>Box Already Registered</h1><p class="sub">This box has already been registered. If it’s yours, sign in to view it.</p><a class="btn" href="#account" onclick="pend(\''+esc(id)+'\')">Sign in</a>'}
+    else{h=back+'<h1>Box Already Registered</h1><p class="sub">This box is registered to a different account.'+(CONTACT?' '+esc(CONTACT):' If you think this is a mistake, please contact the shop.')+'</p>';}
+  }else if(s=='unknown'){h=back+'<h1>Box Not Found</h1><p class="sub">We couldn’t find a box with this code. Check the code, or scan your box again.</p>'+shopCard('Looking for a Deck Dex Box?','Deck Dex works with deck boxes from Legendary Layers.')}else{h=back+'<h1>Couldn’t Check This Box</h1><p class="sub">Please check your connection and try again.</p>'}
   if(location.hash.slice(1)!==id||S.boxes[id])return;
   if(location.hash.slice(1)!==id||S.boxes[id])return;
   if(s=='unclaimed'&&adm)h+='<div class="card"><b>Seller</b><p class="note" style="margin:6px 0 10px">This box is activated, so anyone who taps it can register it. Don\u2019t register it yourself if it\u2019s for a buyer. Lock it again if it hasn\u2019t been sold.</p><button onclick="setLock(\''+esc(id)+'\',true)">Lock box</button><p class="note" id="lkm"></p></div>';
@@ -1745,21 +1819,185 @@ async function boxBrand(id){if(!sb||!CODE.test(id))return null;if(id in BRANDS)r
 // a signed-in vendor sees their own shop branding on every page; a box from another shop shows that shop's branding
 function myBrand(){return U&&VEND&&VEND.paid&&VEND.name?{name:VEND.name,slug:VEND.slug,brand:VEND.brand||{}}:null}
 async function brandFor(id){var v=await boxBrand(id);if(location.hash.slice(1)===id)applyBrand(v||myBrand())}
-function brandNow(){var id=location.hash.slice(1);if(id.indexOf('shop/')==0||id.indexOf('booth/')==0)return;if(CODE.test(id))brandFor(id);else applyBrand(myBrand())}
+function brandNow(){var id=location.hash.slice(1);if(id.indexOf('shop/')==0||id.indexOf('booth/')==0||id.indexOf('paid/')==0)return;if(CODE.test(id))brandFor(id);else applyBrand(myBrand())}
 async function canAct(id){try{var r=await sb.rpc('can_activate',{c:id});return !r.error&&r.data===true}catch(e){return false}}
 async function vendorAdd(id){var m=$('#vam'),r;if(m)m.textContent='Adding…';
   try{r=await sb.rpc('vendor_add_box',{c:id})}catch(e){r={error:e}}var d=r&&r.data;
   if(r.error||(d!='added'&&d!='already_yours')){if(m)m.textContent=d=='locked'?'This box is locked. Ask Legendary Layers to activate it for your shop first.':d=='other_vendor'?'This box already belongs to another shop.':d=='registered'?'This box is already registered to a customer.':'That didn’t work. Please try again.';return}
   delete BRANDS[id];render()}
-/* shop page: deckdex.io/#shop/your-shop */
-async function shopView(app,slug){
-  app.innerHTML='<p class="note">Loading…</p>';var v=null;
-  try{var r=await sb.rpc('shop_brand',{s:slug});v=r.error?null:r.data}catch(e){}
+/* shop page: deckdex.io/#shop/your-shop  (with an online shop when the vendor has one open) */
+var SHOP=null,SHOPFEE=1;
+function shopCartKey(s){return'dd-cart:'+s}
+function shopCartGet(s){try{return JSON.parse(localStorage.getItem(shopCartKey(s))||'{}')||{}}catch(e){return{}}}
+function shopCartSet(s,c){try{localStorage.setItem(shopCartKey(s),JSON.stringify(c))}catch(e){}}
+async function shopView(app,path){
+  var parts=String(path).split('/'),slug=parts[0];
+  if(parts[1]=='order'&&parts[2])return shopOrderView(app,slug,parts[2],parts[3]||'');
+  if(!SHOP||SHOP.slug!==slug){SHOP={slug:slug,v:null,cat:null,q:'',sort:'pd',method:null,msg:'',busy:false,open:false};app.innerHTML='<p class="note">Loading…</p>'}
+  var v=null,cat=null;
+  try{var rs=await Promise.all([sb.rpc('shop_brand',{s:slug}),sb.rpc('shop_catalog',{s:slug}).catch(function(){return{error:1}})]);v=rs[0].error?null:rs[0].data;cat=rs[1]&&!rs[1].error?rs[1].data:null}catch(e){}
   if(location.hash.slice(1)!=='shop/'+slug)return;
-  if(!v){applyBrand(null);app.innerHTML='<h1>Shop not found</h1><p class="sub">Check the link and try again.</p>';return}
-  applyBrand(v);var b=v.brand||{};
+  if(!v&&cat)v={name:cat.name,slug:cat.slug,brand:cat.brand};
+  if(!v){applyBrand(null);app.innerHTML='<h1>Shop Not Found</h1><p class="sub">Check the link and try again.</p>';return}
+  SHOP.v=v;SHOP.cat=cat;applyBrand(v);
+  if(cat&&cat.open){if(!SHOP.method)SHOP.method=cat.ship_on?'ship':'pickup';shopCartClean();return shopDraw(app)}
+  var b=v.brand||{};
   app.innerHTML='<div class="shophero">'+(b.logo?'<img src="'+esc(b.logo)+'" alt="'+esc(v.name)+'">':'')+'<h1>'+esc(v.name)+'</h1><p class="sub">'+esc(v.name)+' keeps track of every card it has with Deck Dex, so it can find any card for you fast.</p>'+(b.link?'<a class="btn" href="'+esc(b.link)+'" target="_blank" rel="noopener">Visit '+esc(v.name)+'</a>':'')+'</div>';
 }
+function shopKey(c){return c.box+'|'+c.card}
+function shopFind(k){var l=(SHOP.cat&&SHOP.cat.cards)||[];for(var i=0;i<l.length;i++)if(shopKey(l[i])==k)return l[i];return null}
+// drop cart lines that sold out, and cap quantities at what's left
+function shopCartClean(){var c=shopCartGet(SHOP.slug),ch=false;Object.keys(c).forEach(function(k){var x=shopFind(k);if(!x){delete c[k];ch=true}else if(c[k]>x.qty){c[k]=x.qty;ch=true}});if(ch)shopCartSet(SHOP.slug,c);return c}
+function shopTotals(){var c=shopCartGet(SHOP.slug),cat=SHOP.cat,n=0,sub=0;Object.keys(c).forEach(function(k){var x=shopFind(k);if(x){n+=c[k];sub+=x.price*c[k]}});sub=Math.round(sub*100)/100;
+  var ship=SHOP.method=='ship'&&n?(cat.ship_free_over!=null&&sub>=+cat.ship_free_over?0:+cat.ship_flat||0):0;return{n:n,sub:sub,ship:ship,total:Math.round((sub+ship)*100)/100,cart:c}}
+function shopDraw(app){app=app||$('#app');var v=SHOP.v,cat=SHOP.cat,b=v.brand||{};
+  var keep=document.activeElement&&document.activeElement.id=='shq';
+  app.innerHTML='<div class="shop"><div class="shtop">'+(b.logo?'<img class="shlogo" src="'+esc(b.logo)+'" alt="">':'')+'<div><h1>'+esc(v.name)+'</h1><p class="sub">Order cards and collectibles online'+(cat.ship_on&&cat.pickup_on?' for shipping or local pickup':cat.ship_on?' and get them shipped':' for local pickup')+'.'+(cat.note?' '+esc(cat.note):'')+'</p></div></div>'
+   +'<div class="shgrid"><div><div class="bsearch"><input id="shq" type="search" placeholder="Search by card name or set" autocomplete="off" value="'+esc(SHOP.q)+'" oninput="SHOP.q=this.value;shopList()">'
+   +'<select onchange="SHOP.sort=this.value;shopList()" aria-label="Sort">'+[['pd','Price: high to low'],['pa','Price: low to high'],['na','Name A–Z']].map(function(o){return'<option value="'+o[0]+'"'+(SHOP.sort==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'
+   +'<p class="note" id="shn"></p><div class="bgrid" id="shl"></div></div><aside class="card shcart" id="shcart"></aside></div>'
+   +'<button class="shbar pri" id="shbar" onclick="document.getElementById(\'shcart\').scrollIntoView({behavior:\'smooth\'})" hidden></button></div>';
+  shopList();shopCart();try{var sc=$('#shcart');if(window.IntersectionObserver&&sc)new IntersectionObserver(function(es){var br=$('#shbar');if(br)br.classList.toggle('away',es[0].isIntersecting)}).observe(sc)}catch(e){}if(keep){var q=$('#shq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}
+function shopCards(){var q=bnorm(SHOP.q),ws=q?q.split(' '):[],s=SHOP.sort;
+  var l=(SHOP.cat.cards||[]).filter(function(c){var t=' '+bnorm([c.name,c.set,c.num].join(' '))+' ';return ws.every(function(w){return t.indexOf(w)>-1})});
+  l.sort(function(a,b){return s=='na'?String(a.name).localeCompare(b.name):s=='pd'?b.price-a.price:a.price-b.price});return l}
+function shopList(){var g=$('#shl'),n=$('#shn');if(!g)return;var l=shopCards(),tot=(SHOP.cat.cards||[]).length;
+  if(n)n.textContent=SHOP.q?(l.length?l.length+' match'+(l.length==1?'':'es'):'No matches. Try fewer words.'):tot?tot+' item'+(tot==1?'':'s')+' for sale':'';
+  if(!tot){g.innerHTML='<div class="empty">'+(U&&VEND&&VEND.slug===SHOP.slug?'Your shop is open but has no cards for sale yet. On the Orders page, under Settings, pick boxes that have cards with prices, then save.':'Nothing for sale right now. Check back soon.')+'</div>';return}
+  g.innerHTML=l.slice(0,300).map(function(c){var k=shopKey(c),have=c.qty-SHOPC(k);return'<div class="btile shtile">'+(boothImg(c)?'<img src="'+esc(boothImg(c))+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="bnoimg"></span>')
+    +'<b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small><span class="bmeta"><span class="chip" title="'+esc(CNAME[c.cond]||KIND[c.k]||'')+'">'+esc(kindChip(c)||'')+'</span><span>'+c.qty+' left</span></span>'
+    +'<span class="shbuy"><span class="bpr">'+fmt(+c.price)+'</span>'+(have>0?'<button class="pri" onclick="shopAdd(\''+esc(k)+'\',1)">Add</button>':'<span class="note">'+(SHOPC(k)?'All in cart':'Sold out')+'</span>')+'</span></div>'}).join('')
+    +(l.length>300?'<p class="note">Showing the first 300. Search to narrow it down.</p>':'')}
+function SHOPC(k){return shopCartGet(SHOP.slug)[k]||0}
+function shopAdd(k,d){var c=shopCartGet(SHOP.slug),x=shopFind(k);if(!x)return;var q=Math.max(0,Math.min(x.qty,(c[k]||0)+d));if(q)c[k]=q;else delete c[k];shopCartSet(SHOP.slug,c);SHOP.msg='';shopList();shopCart()}
+function shopCart(){var el=$('#shcart'),cat=SHOP.cat;if(!el)return;var t=shopTotals(),keys=Object.keys(t.cart);
+  var bar=$('#shbar');if(bar){bar.hidden=!t.n;bar.textContent='Cart · '+t.n+' item'+(t.n==1?'':'s')+' · '+fmt(t.sub)}
+  var h='<h2>Your Cart</h2>';
+  if(!keys.length)h+='<p class="note">Your cart is empty. Tap <b>Add</b> on anything you like.</p>';
+  else h+='<div class="shlines">'+keys.map(function(k){var x=shopFind(k);if(!x)return'';return'<div class="shline"><span><b>'+esc(x.name)+'</b><small>'+esc([x.set,x.num&&'#'+x.num,kindChip(x)].filter(Boolean).join(' · '))+'</small></span><span class="shqty"><button class="ghost" aria-label="One less" onclick="shopAdd(\''+esc(k)+'\',-1)">−</button><b>'+t.cart[k]+'</b><button class="ghost" aria-label="One more" onclick="shopAdd(\''+esc(k)+'\',1)"'+(t.cart[k]>=x.qty?' disabled':'')+'>+</button></span><span class="shp">'+fmt(x.price*t.cart[k])+'</span></div>'}).join('')+'</div>';
+  if(cat.ship_on&&cat.pickup_on)h+='<div class="vint shm" role="tablist"><button class="'+(SHOP.method=='ship'?'on':'')+'" onclick="SHOP.method=\'ship\';shopCart()">Ship to me</button><button class="'+(SHOP.method=='pickup'?'on':'')+'" onclick="SHOP.method=\'pickup\';shopCart()">Local pickup</button></div>';
+  if(SHOP.method=='pickup')h+='<p class="note">Pick up at '+esc(SHOP.v.name)+(cat.pickup_note?': '+esc(cat.pickup_note):'. The shop will tell you when it’s ready.')+'</p>';
+  else if(cat.ship_free_over!=null&&t.n&&t.sub<+cat.ship_free_over)h+='<p class="note">Free shipping on orders of '+fmt(+cat.ship_free_over)+' or more.</p>';
+  h+='<div class="shsum"><span>Items</span><span>'+fmt(t.sub)+'</span>'+(SHOP.method=='ship'?'<span>Shipping</span><span>'+(t.n?t.ship?fmt(t.ship):'Free':'–')+'</span>':'')+'<b>Total</b><b>'+fmt(t.total)+'</b></div>'
+   +'<button class="pri shgo" onclick="shopCheckout()"'+(!t.n||SHOP.busy?' disabled':'')+'>'+(SHOP.busy?'Opening checkout…':'Check out')+'</button>'
+   +'<p class="note" id="shmsg" role="status">'+esc(SHOP.msg||'')+'</p><p class="note shsafe">Secure payment by Stripe. '+(SHOP.method=='ship'?'You’ll enter your shipping address at checkout.':'You’ll get a receipt by email.')+'</p>';
+  el.innerHTML=h}
+async function fnErr(r){try{if(r&&r.error&&r.error.context&&r.error.context.json)return await r.error.context.json()}catch(e){}return null}
+async function shopCheckout(){var t=shopTotals();if(!t.n||SHOP.busy)return;SHOP.busy=true;SHOP.msg='';shopCart();
+  var items=Object.keys(t.cart).map(function(k){var p=k.split('|');return{box:p[0],card:p.slice(1).join('|'),qty:t.cart[k]}}),r;
+  try{r=await sb.functions.invoke('shop-checkout',{body:{slug:SHOP.slug,items:items,method:SHOP.method}})}catch(e){r={error:e}}
+  if(r&&r.data&&r.data.url){location.href=r.data.url;return}
+  var e=(r&&r.data&&r.data.error?r.data:null)||await fnErr(r)||{};SHOP.busy=false;
+  if(e.error=='short'){SHOP.msg=(e.name?e.name:'A card in your cart')+(e.have?' has only '+e.have+' left':' just sold out')+'. Your cart has been updated.';var c=await sb.rpc('shop_catalog',{s:SHOP.slug});if(!c.error&&c.data)SHOP.cat=c.data;if(!SHOP.cat.open)return shopView($('#app'),SHOP.slug);shopCartClean();shopList()}
+  else SHOP.msg=e.error=='closed'?'This shop isn’t taking online orders right now.':e.error=='no_method'?'That delivery choice isn’t available. Pick another.':'Couldn’t open checkout. Please try again in a moment.';
+  shopCart()}
+// after checkout: deckdex.io/#shop/<slug>/order/<id>/<token>
+async function shopOrderView(app,slug,id,tok){app.innerHTML='<p class="note">Loading your order…</p>';var o=null,v=null,tries=0;
+  try{var br=await sb.rpc('shop_brand',{s:slug});v=br.error?null:br.data}catch(e){}applyBrand(v);
+  while(tries++<6){try{var r=await sb.rpc('shop_order_public',{p_order:id,p_token:tok});o=r.error?null:r.data}catch(e){o=null}if(!o||o.status!='pending')break;await new Promise(function(ok){setTimeout(ok,2000)})}
+  if(location.hash.slice(1).indexOf('shop/'+slug+'/order/')!==0)return;
+  if(!o){app.innerHTML='<h1>Order Not Found</h1><p class="sub">Check the link in your email receipt.</p><a class="btn" href="#shop/'+esc(slug)+'">Back to the shop</a>';return}
+  if(o.status=='paid'||o.status=='shipped'||o.status=='picked_up')shopCartSet(slug,{});
+  var head={paid:['Thank You! Your Order Is In.',o.method=='ship'?o.shop+' will ship your cards soon. Your receipt is in your email.':o.shop+' will get your cards ready for pickup'+(o.pickup_note?': '+o.pickup_note:'.')],
+    shipped:['Your Order Has Shipped.',o.tracking?'Tracking number: '+o.tracking:'It’s on its way.'],picked_up:['Your Order Was Picked Up.','Enjoy your cards!'],
+    pending:['Finishing Your Payment…','This page will update in a moment. If it doesn’t, check your email for a receipt.'],
+    refunded:['This Order Was Refunded.',o.note||'Your money is on its way back to your card. Refunds can take 5 to 10 days to show up.'],refund_due:['This Order Is Being Refunded.',o.note||''],
+    expired:['This Checkout Wasn’t Completed.','You weren’t charged. Your cart is still saved.']}[o.status]||['Your order',''];
+  app.innerHTML='<div class="shdone"><h1>'+esc(head[0])+'</h1><p class="sub">'+esc(head[1])+'</p><div class="card"><div class="shlines">'+(o.items||[]).map(function(x){return'<div class="shline"><span><b>'+esc(x.name)+'</b><small>'+esc([x.set,x.num&&'#'+x.num,kindChip(x)].filter(Boolean).join(' · '))+'</small></span><b>×'+x.qty+'</b><span class="shp">'+fmt(x.price*x.qty)+'</span></div>'}).join('')+'</div>'
+   +'<div class="shsum"><span>Items</span><span>'+fmt(+o.subtotal)+'</span>'+(o.method=='ship'?'<span>Shipping</span><span>'+(+o.shipping?fmt(+o.shipping):'Free')+'</span>':'')+'<b>Total</b><b>'+fmt(+o.total)+'</b></div></div>'
+   +'<p class="note">Order '+esc(String(id).slice(0,8).toUpperCase())+' · '+(o.method=='ship'?'Shipping':'Local pickup')+'</p><a class="btn" href="#shop/'+esc(slug)+'">Back to the shop</a></div>';
+  if(o.status=='pending')setTimeout(function(){if(location.hash.slice(1).indexOf('/order/'+id)>-1)shopOrderView(app,slug,id,tok)},5000)}
+
+/* ---- vendor: online shop orders and settings (#orders) ---- */
+var ORD={tab:'orders',f:'todo',list:null,shop:null,draft:null,st:null,msg:'',ask:null,busy:{}};
+var OST={pending:'Waiting for payment',paid:'To send',shipped:'Shipped',picked_up:'Picked up',refunded:'Refunded',refund_due:'Needs refund',expired:'Not paid'};
+function ordersView(app){var h=location.hash.slice(1);
+  if(h=='orders/connected'||h=='orders/connect'){ORD.tab='settings';ORD.back=h.slice(7);history.replaceState(null,'','#orders')}
+  proGate(app,'orders','Online Shop','Let customers order cards from your boxes online, with payment through your own Stripe account.').then(function(v){if(!v)return;
+    ORD.v=v;ordersDraw();ordersLoad()})}
+async function ordersLoad(){var a,b;
+  try{var rs=await Promise.all([sb.from('orders').select('*').neq('status','expired').order('created_at',{ascending:false}).limit(300),sb.rpc('my_shop')]);a=rs[0];b=rs[1]}catch(e){a={error:e};b={error:e}}
+  ORD.list=a.error?[]:(a.data||[]).filter(function(o){return o.status!='pending'||Date.now()-new Date(o.created_at)<36e5});ORD.lerr=!!a.error;ORD.shop=b.error?null:b.data;
+  if(ORD.shop&&!ORD.draft)ORD.draft={on:!!ORD.shop.on,boxes:(ORD.shop.boxes||[]).slice(),pct:+ORD.shop.pct||100,ship_on:ORD.shop.ship_on!==false,ship_flat:ORD.shop.ship_flat==null?5:+ORD.shop.ship_flat,ship_free_over:ORD.shop.ship_free_over==null?'':+ORD.shop.ship_free_over,pickup_on:!!ORD.shop.pickup_on,pickup_note:ORD.shop.pickup_note||'',note:ORD.shop.note||''};
+  ordersDraw();
+  if(ORD.shop&&ORD.shop.connected&&(!ORD.shop.ready||ORD.back)){ORD.back=null;ordersStatus()}
+  if(ORD.list.some(function(o){return o.status=='paid'}))try{sync()}catch(e){}}
+async function ordersStatus(){var r;try{r=await sb.functions.invoke('shop-vendor',{body:{action:'status'}})}catch(e){r={error:e}}
+  if(r&&r.data&&ORD.shop){ORD.shop.connected=!!r.data.connected;ORD.shop.ready=!!r.data.ready;ORD.shop.details=!!r.data.details;ordersDraw()}}
+function ordersDraw(){var app=$('#app');if(!app||location.hash.slice(1)!='orders')return;var s=ORD.shop,todo=(ORD.list||[]).filter(function(o){return o.status=='paid'||o.status=='refund_due'}).length;
+  var h='<a class="back" href="#vendor/sell">← Sell</a><div class="postop"><h1>Online Shop</h1><div class="vint" role="tablist"><button class="'+(ORD.tab=='orders'?'on':'')+'" onclick="ORD.tab=\'orders\';ordersDraw()">Orders'+(todo?' ('+todo+')':'')+'</button><button class="'+(ORD.tab=='settings'?'on':'')+'" onclick="ORD.tab=\'settings\';ordersDraw()">Settings</button></div></div>';
+  if(!ORD.list){app.innerHTML=h+'<p class="note">Loading…</p>';return}
+  if(ORD.lerr&&!s){app.innerHTML=h+'<div class="card"><b>The online shop isn’t set up on the server yet.</b><p class="note">Run shop.sql in Supabase (see the Online Shops setup guide), then reload this page.</p></div>';return}
+  var live=s&&s.on&&s.ready,url=s&&s.slug?'deckdex.io/#shop/'+s.slug:'';
+  h+='<div class="card ostat"><span class="odot '+(live?'on':'')+'"></span><div><b>'+(live?'Your shop is open':'Your shop is closed')+'</b><small>'+(live?'Customers can order at <a href="#shop/'+esc(s.slug)+'">'+esc(url)+'</a>':!s||!s.slug?'Add shop branding with a shop page link first (Vendor Dashboard → Your shop).':!s.ready?'Connect your Stripe account in Settings to take payments.':'Turn it on in Settings.')+'</small></div>'+(live?'<button class="ghost" onclick="cp(\'https://'+esc(url)+'\',this)">Copy link</button>':'')+'</div>';
+  if(ORD.tab=='orders')h+=ordersList();else h+=shopSettings();
+  app.innerHTML=h}
+function ordersList(){var f=ORD.f,l=(ORD.list||[]).filter(function(o){return f=='todo'?o.status=='paid'||o.status=='refund_due':f=='done'?o.status=='shipped'||o.status=='picked_up'||o.status=='refunded':true});
+  var h='<div class="ofilt">'+[['todo','To send'],['done','Done'],['all','All']].map(function(x){return'<button class="'+(f==x[0]?'on':'')+'" onclick="ORD.f=\''+x[0]+'\';ordersDraw()">'+x[1]+'</button>'}).join('')+'</div>';
+  if(!l.length)return h+'<div class="empty">'+(f=='todo'?'Nothing to send right now. New paid orders show up here, and the cards come out of their boxes automatically.':'No orders here yet.')+'</div>';
+  return h+l.map(ordCard).join('')}
+function ordBox(id,saved){var b=S.boxes[id];return b?b.name:isInv(id)?'Unsorted inventory':saved||'a box'}
+// an order's cards grouped by the box they came out of, so vendors can pull them for shipping
+function ordGroups(o){var g={},order=[];(o.items||[]).forEach(function(x){var k=x.box||'?';if(!g[k]){g[k]={name:ordBox(x.box,x.boxname),items:[]};order.push(k)}g[k].items.push(x)});
+  return order.map(function(k){return g[k]}).sort(function(a,b){return String(a.name).localeCompare(b.name)})}
+function ordSlip(id){var o=(ORD.list||[]).find(function(x){return x.id==id});if(!o)return;var w=window.open('','_blank');if(!w)return;var a=o.ship_address||{},shop=(ORD.shop&&ORD.shop.name)||'';
+  var addr=o.method=='ship'?[a.name||o.customer_name,a.line1,a.line2,[a.city,a.state,a.postal_code].filter(Boolean).join(' ')].filter(Boolean):['Local pickup: '+(o.customer_name||'')];
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Packing slip #'+esc(o.id.slice(0,8).toUpperCase())+'</title><style>body{font-family:system-ui,sans-serif;margin:32px;color:#111}h1{font-size:22px;margin:0}h2{font-size:15px;margin:22px 0 6px;border-bottom:2px solid #111;padding-bottom:4px}table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #ddd;vertical-align:top}td.q{width:40px;font-weight:700}td.c{width:28px}td.c span{display:inline-block;width:16px;height:16px;border:2px solid #111;border-radius:3px}.addr{margin:14px 0;font-size:15px;line-height:1.4}.m{color:#555;font-size:13px}@media print{button{display:none}}</style></head><body>'
+    +'<h1>'+esc(shop)+' Packing Slip</h1><p class="m">Order #'+esc(o.id.slice(0,8).toUpperCase())+' · '+new Date(o.created_at).toLocaleDateString()+'</p><div class="addr">'+addr.map(esc).join('<br>')+'</div>'
+    +ordGroups(o).map(function(gr){return'<h2>From Box: '+esc(gr.name)+'</h2><table>'+gr.items.map(function(x){return'<tr><td class="c"><span></span></td><td class="q">'+x.qty+'×</td><td><b>'+esc(x.name)+'</b><br><span class="m">'+esc([x.set,x.num&&'#'+x.num,kindChip(x)].filter(Boolean).join(' · '))+'</span></td></tr>'}).join('')+'</table>'}).join('')
+    +'<p class="m" style="margin-top:24px">'+(o.items||[]).reduce(function(n,x){return n+x.qty},0)+' cards · Thank you for your order!</p><button onclick="print()" style="margin-top:16px;font-size:16px;padding:8px 18px">Print</button></body></html>');w.document.close()}
+function ordCard(o){var a=o.ship_address||{},busy=ORD.busy[o.id],ask=ORD.ask==o.id,d=new Date(o.created_at);
+  var addr=o.method=='ship'&&a.line1?[a.name||o.customer_name,a.line1,a.line2,[a.city,a.state,a.postal_code].filter(Boolean).join(' ')].filter(Boolean):null;
+  var h='<div class="card ord st-'+o.status+'"><div class="ordh"><div><b>'+esc(o.customer_name||'Customer')+'</b><small>'+d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · #'+esc(o.id.slice(0,8).toUpperCase())+'</small></div><span class="chip ost">'+esc(OST[o.status]||o.status)+'</span><b class="ordt">'+fmt(+o.total)+'</b></div>'
+   +'<div class="ordi">'+ordGroups(o).map(function(gr){return'<div class="ordbx"><span class="ordbn">From box: <b>'+esc(gr.name)+'</b></span>'+gr.items.map(function(x){return'<div><span><b>'+x.qty+'×</b> '+esc(x.name)+' <small>'+esc([x.set,x.num&&'#'+x.num,kindChip(x)].filter(Boolean).join(' · '))+'</small></span></div>'}).join('')+'</div>'}).join('')+'<p class="note ordout">'+(o.status=='paid'||o.status=='shipped'||o.status=='picked_up'?'These cards are already out of their boxes in Deck Dex.':o.status=='refunded'?'Refunded.':'')+'</p></div>'
+   +'<div class="ordm"><div><small>'+(o.method=='ship'?'Ship to':'Local pickup')+'</small>'+(addr?addr.map(function(x){return esc(x)}).join('<br>'):o.method=='ship'?'No address':'')+(o.customer_email?'<br><a href="mailto:'+esc(o.customer_email)+'">'+esc(o.customer_email)+'</a>':'')+'</div>'
+   +'<div><small>Totals</small>Items '+fmt(+o.subtotal)+(o.method=='ship'?'<br>Shipping '+fmt(+o.shipping):'')+'<br><span class="note">Deck Dex fee '+SHOPFEE+'% · Stripe fees apply</span></div></div>'
+   +(o.tracking?'<p class="note">Tracking: '+esc(o.tracking)+'</p>':'')+(o.note?'<p class="note">'+esc(o.note)+'</p>':'');
+  if(ask)h+='<div class="ordask"><b>Refund '+fmt(+o.total)+' to '+esc(o.customer_name||'the customer')+'?</b>'+(o.status=='refund_due'?'':'<label class="btog"><input type="checkbox" id="rs-'+o.id+'" checked> Put the cards back in their boxes</label>')+'<div class="row"><button class="danger" onclick="ordRefund(\''+o.id+'\')"'+(busy?' disabled':'')+'>'+(busy?'Refunding…':'Refund order')+'</button><button class="ghost" onclick="ORD.ask=null;ordersDraw()">Cancel</button></div></div>';
+  else if(o.status=='paid')h+='<div class="row orda">'+'<button class="ghost" onclick="ordSlip(\''+o.id+'\')">Packing slip</button>'+(o.method=='ship'?'<input id="tk-'+o.id+'" placeholder="Tracking number (optional)"><button class="pri" onclick="ordMark(\''+o.id+'\',\'shipped\')">Mark shipped</button>':'<button class="pri" onclick="ordMark(\''+o.id+'\',\'picked_up\')">Mark picked up</button>')+'<button class="ghost" onclick="ORD.ask=\''+o.id+'\';ordersDraw()">Refund</button></div>';
+  else if(o.status=='refund_due')h+='<div class="row orda"><button class="pri" onclick="ORD.ask=\''+o.id+'\';ordersDraw()">Refund now</button></div>';
+  else if(o.status=='shipped'||o.status=='picked_up')h+='<div class="row orda"><button class="ghost" onclick="ordMark(\''+o.id+'\',\'paid\')">Move back to To send</button><button class="ghost" onclick="ORD.ask=\''+o.id+'\';ordersDraw()">Refund</button></div>';
+  return h+'<p class="note" id="om-'+o.id+'" role="status">'+esc(ORD.om&&ORD.om[o.id]||'')+'</p></div>'}
+async function ordMark(id,st){var tk=$('#tk-'+id),r;try{r=await sb.rpc('order_mark',{p_order:id,p_status:st,p_tracking:tk?tk.value:null})}catch(e){r={error:e}}
+  if(r.error||!r.data||r.data.status!='saved'){var m=$('#om-'+id);if(m)m.textContent='Couldn’t update the order. Please try again.';return}
+  ORD.list.forEach(function(o){if(o.id==id){o.status=st;if(st=='shipped'&&tk&&tk.value.trim())o.tracking=tk.value.trim()}});ordersDraw()}
+async function ordRefund(id){var rs=$('#rs-'+id),restock=rs?rs.checked:false,r;ORD.busy[id]=1;ordersDraw();
+  try{r=await sb.functions.invoke('shop-vendor',{body:{action:'refund',order:id,restock:restock}})}catch(e){r={error:e}}
+  delete ORD.busy[id];ORD.om=ORD.om||{};
+  if(r&&r.data&&r.data.ok){ORD.ask=null;ORD.list.forEach(function(o){if(o.id==id)o.status='refunded'});ORD.om[id]='Refunded. '+(restock?'The cards are back in their boxes.':'');if(restock)try{sync()}catch(e){}}
+  else{var e=(r&&r.data)||await fnErr(r)||{};ORD.om[id]=e.error=='stripe'?'Stripe couldn’t refund it: '+(e.message||'unknown error'):'Couldn’t refund. Please try again.'}
+  ordersDraw()}
+function shopSettings(){var s=ORD.shop,d=ORD.draft;if(!s||!d)return'<p class="note">Couldn’t load your shop settings. Reload the page to try again.</p>';
+  var mine=Object.keys(S.boxes).filter(function(i){return CODE.test(i)||isInv(i)});
+  var h='<div class="card vtool"><b>1. Connect Stripe</b><p class="note" style="margin:6px 0 10px">Customers pay you through your own Stripe account. Money goes straight to you; Deck Dex keeps a '+SHOPFEE+'% fee from each order, and Stripe charges its normal card fees.</p>'
+   +(s.ready?'<div class="vperk"><span class="odot on"></span><b>Stripe is connected and ready to take payments.</b></div><div class="row" style="margin-top:10px"><a class="btn ghost" href="https://dashboard.stripe.com" target="_blank" rel="noopener">Open your Stripe dashboard</a></div>'
+     :'<div class="row"><button class="pri" onclick="shopConnect(this)">'+(s.connected?'Finish setting up Stripe':'Connect Stripe')+'</button>'+(s.connected?'<button class="ghost" onclick="ordersStatus()">Check again</button>':'')+'</div>'+(s.connected?'<p class="note">Stripe still needs a few details before you can take payments.</p>':''))
+   +'<p class="note" id="scm" role="status"></p></div>';
+  h+='<div class="card vtool"><b>2. Choose What to Sell</b><p class="note" style="margin:6px 0 10px">Every card with a market price in the boxes you pick is for sale. Cards come out of their box when an order is paid, so your stock stays right everywhere.</p>'
+   +(mine.length?'<div class="bboxes">'+mine.map(function(i){var b=S.boxes[i];return'<label><input type="checkbox"'+(d.boxes.indexOf(i)>-1?' checked':'')+' onchange="shopBox(\''+i+'\',this.checked)"> '+esc(b.name)+' <small>('+totals(b).t+(b.cards.some(isItem)?' items':' cards')+')</small></label>'}).join('')+'</div>':'<p class="note">Register a box first.</p>')
+   +'<label class="btog" style="margin-top:12px">Price cards at <input type="number" min="1" max="300" value="'+d.pct+'" style="width:80px" onchange="ORD.draft.pct=parseFloat(this.value)||100">% of market</label><p class="note">Condition is taken into account (Lightly Played is 85% of the Near Mint price, and so on). Cards without a price aren’t listed.</p></div>';
+  h+='<div class="card vtool"><b>3. Delivery</b>'
+   +'<label class="btog" style="margin-top:10px"><input type="checkbox"'+(d.ship_on?' checked':'')+' onchange="ORD.draft.ship_on=this.checked;ordersDraw()"> <b>Ship orders</b></label>'
+   +(d.ship_on?'<div class="oship"><label>Flat shipping $<input type="number" min="0" step="0.01" value="'+d.ship_flat+'" style="width:90px" onchange="ORD.draft.ship_flat=parseFloat(this.value)||0"></label><label>Free shipping at $<input type="number" min="0" step="0.01" value="'+esc(d.ship_free_over)+'" placeholder="never" style="width:100px" onchange="ORD.draft.ship_free_over=this.value"> or more</label></div>':'')
+   +'<label class="btog" style="margin-top:12px"><input type="checkbox"'+(d.pickup_on?' checked':'')+' onchange="ORD.draft.pickup_on=this.checked;ordersDraw()"> <b>Local pickup</b></label>'
+   +(d.pickup_on?'<input style="margin-top:8px" maxlength="300" value="'+esc(d.pickup_note)+'" placeholder="Where and when, e.g. 12 Main St, Sat 10–4" oninput="ORD.draft.pickup_note=this.value">':'')+'</div>';
+  h+='<div class="card vtool"><b>4. Open Your Shop</b><label class="l" for="shnote" style="margin-top:10px">Note for customers (optional)</label><input id="shnote" maxlength="500" value="'+esc(d.note)+'" placeholder="e.g. Orders ship within 2 business days" oninput="ORD.draft.note=this.value">'
+   +'<label class="btog" style="margin-top:12px"><input type="checkbox"'+(d.on?' checked':'')+' onchange="ORD.draft.on=this.checked"> <b>My online shop is open</b></label>'
+   +'<div class="row" style="margin-top:12px"><button class="pri" onclick="shopSave(this)">Save shop settings</button>'+(s.slug?'<a class="btn sec" href="#shop/'+esc(s.slug)+'">View your shop</a>':'')+'</div><p class="note" id="ssm" role="status">'+esc(ORD.msg||'')+'</p></div>';
+  return h}
+function shopBox(i,on){var a=ORD.draft.boxes,k=a.indexOf(i);if(on&&k<0)a.push(i);if(!on&&k>-1)a.splice(k,1)}
+async function shopConnect(btn){var m=$('#scm'),r;if(btn)btn.disabled=true;if(m)m.textContent='Opening Stripe…';
+  try{r=await sb.functions.invoke('shop-vendor',{body:{action:'connect'}})}catch(e){r={error:e}}
+  if(r&&r.data&&r.data.url){location.href=r.data.url;return}var e=(r&&r.data)||await fnErr(r)||{};if(btn)btn.disabled=false;
+  if(m)m.textContent=e.error=='not_pro'?'The online shop is part of Deck Dex Pro.':e.error=='not_configured'?'Online payments aren’t set up on this site yet.':'Couldn’t open Stripe'+(e.message?': '+e.message:'')+'. Please try again.'}
+async function shopSave(btn){var d=ORD.draft,m=$('#ssm'),r;if(!d)return;if(btn)btn.disabled=true;if(m)m.textContent='Saving…';await doPush();
+  try{r=await sb.rpc('save_shop',{p:{on:d.on,boxes:d.boxes,pct:d.pct,ship_on:d.ship_on,ship_flat:d.ship_flat,ship_free_over:d.ship_free_over===''?'':String(d.ship_free_over),pickup_on:d.pickup_on,pickup_note:d.pickup_note,note:d.note}})}catch(e){r={error:e}}
+  var x=r&&r.data&&r.data.status;if(btn)btn.disabled=false;
+  if(r.error||x!='saved'){ORD.msg=x=='not_pro'?'The online shop is part of Deck Dex Pro.':x=='no_method'?'Turn on shipping, local pickup or both before opening your shop.':x=='bad_pct'?'Pick a price between 1% and 300% of market.':x=='bad_ship'?'Check the shipping amount.':'Couldn’t save. Please try again.';if(m)m.textContent=ORD.msg;return}
+  var n=0;try{var c=await sb.rpc('shop_catalog',{s:ORD.shop.slug});n=c.data&&c.data.cards?c.data.cards.length:0}catch(e){}
+  Object.assign(ORD.shop,{on:d.on,boxes:d.boxes.slice(),pct:d.pct,ship_on:d.ship_on,ship_flat:d.ship_flat,pickup_on:d.pickup_on});SHOP=null;
+  ORD.msg=!d.on?'Saved. Your shop is closed.':!ORD.shop.ready?'Saved. Connect Stripe above to open your shop.':n?'Saved. Your shop is open with '+n+' card'+(n==1?'':'s')+' for sale.':'Saved, but no cards are for sale yet. Pick boxes with priced cards (open a box and tap Update prices), then save again.';
+  ordersDraw()}
 /* vendor section on the Account tab */
 function vendorCard(){return'<div class="card" id="vend"><p class="note" style="margin:0">Loading…</p></div>'}
 async function vendorLoad(){
@@ -1767,7 +2005,7 @@ async function vendorLoad(){
   if(!v||!v.paid){
     var acc=location.hash.slice(1)=='account',ended=v&&v.plan&&v.plan.status&&!v.paid;
     if(acc&&!ended&&!VWAIT){el.hidden=true;el.innerHTML='';return}
-    el.hidden=false;el.innerHTML=acc?(ended?'<b class="vh">Your Deck Dex Pro plan has ended</b><p class="note" style="margin:6px 0 12px">Your branding and settings are still saved.</p><a class="btn pri" href="#pro">See plans</a>':'')+'<p class="note" id="vbm" role="status"'+(ended?'':' style="margin:0"')+'></p>':planPitch(v);
+    el.hidden=false;el.innerHTML=acc?(ended?'<b class="vh">Your Deck Dex Pro Plan Has Ended</b><p class="note" style="margin:6px 0 12px">Your branding and settings are still saved.</p><a class="btn pri" href="#pro">See plans</a>':'')+'<p class="note" id="vbm" role="status"'+(ended?'':' style="margin:0"')+'></p>':planPitch(v);
     if(location.hash.slice(1)=='account'&&VWAIT){el.querySelector('#vbm').textContent='Payment received? Your vendor account turns on within a minute. This page checks automatically.';setTimeout(function(){if(VWAIT-->0&&$('#vend'))vendorLoad()},4000)}
     return}
   VWAIT=0;if(location.hash.slice(1)!='vendor'){el.innerHTML=vendorLink();return}
@@ -1802,11 +2040,12 @@ function proView(app){
     var h='<div class="propage">'+(ended?'<div class="card acct" role="status">Your Deck Dex Pro plan has ended. Choose a plan below to turn your vendor tools back on. Your branding and settings are still saved.</div>':'')
      +'<h1 class="prohero">List EVERY Card,<br>Find ANY Card FAST!</h1>'
      +'<p class="sub"><b class="pg">Deck Dex Pro</b> is the ultimate card inventory tracking solution for people who sell cards. Bring in your whole inventory, know exactly which box every card is in, and sell it at your counter, your booth and online, without losing track of a single card.</p>'
+     +'<button class="btn provid" onclick="proVideo()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Watch the Overview Video</button>'
      +'<div class="profeat">'
-     +'<div><b>Sell everywhere</b><span>Turn tracked cards into ready-to-upload TCGplayer and eBay listings in one step, priced from market value.</span></div>'
-     +'<div><b>Find any card in seconds</b><span>Search every box at once. If you want, turn on Customer Search Mode so customers can search your stock on a tablet at your counter or booth.</span></div>'
-     +'<div><b>Ring it up live</b><span>The point of sale takes sold cards out of their boxes instantly, on every phone and tablet in your shop.</span></div>'
-     +'<div><b>Set up in an afternoon</b><span>Import your inventory from a CSV, sort it into boxes by set or value, and tag boxes you already own with QR codes.</span></div></div>'
+     +'<div><b>Sell Everywhere</b><span>Turn tracked cards into ready-to-upload TCGplayer and eBay listings in one step, priced from market value.</span></div>'
+     +'<div><b>Find Any Card in Seconds</b><span>Search every box at once. If you want, turn on Customer Search Mode so customers can search your stock on a tablet at your counter or booth.</span></div>'
+     +'<div><b>Ring It Up Live</b><span>The point of sale takes sold cards out of their boxes instantly, on every phone and tablet in your shop.</span></div>'
+     +'<div><b>Set Up in an Afternoon</b><span>Import your inventory from a CSV, sort it into boxes by set or value, and tag boxes you already own with QR codes.</span></div></div>'
      +'<div class="vint protog" role="group" aria-label="Billing"><button class="'+(i=='month'?'on':'')+'" onclick="VINT=\'month\';render()">Monthly</button><button class="'+(i=='year'?'on':'')+'" onclick="VINT=\'year\';render()">Yearly <small>save over 25%</small></button></div>'
      +'<div class="protbl"><table><thead><tr><th></th><th><span class="pn">Free</span><span class="pp"><b>$0</b><br>Needs a Deck Dex Box from Legendary Layers</span></th><th class="pc"><span class="pn">Deck Dex Pro</span><span class="pp"><b>$'+PLANP.pro[i]+'</b>/'+(i=='year'?'year':'month')+'</span></th></tr></thead><tbody>'
      +rows.map(function(r){return'<tr'+(r[2]?' class="hl"':'')+'><td>'+r[0]+'</td>'+r[1]+PY+'</tr>'}).join('')
@@ -1820,7 +2059,7 @@ function proView(app){
 function proNeedAcct(){pend('pro');location.hash='account';setTimeout(function(){var am=$('#am');if(am)am.textContent='Create a free account or sign in, and you’ll come straight back to finish starting Deck Dex Pro.'},300)}
 function proBuy(){if(!U)return proNeedAcct();vendorBuy('pro')}
 function proLife(){if(!U)return proNeedAcct();vendorLife()}
-function proLinkCard(){return'<b class="vh">Card vendors</b><p class="note" style="margin:6px 0 12px">Sell cards? Deck Dex Pro adds inventory import, a point of sale, TCGplayer and eBay listing, QR code tags and your own branding.</p><a class="btn pri" href="#pro">Card Vendors Click Here</a>'}
+function proLinkCard(){return'<b class="vh">Card Vendors</b><p class="note" style="margin:6px 0 12px">Sell cards? Deck Dex Pro adds inventory import, a point of sale, TCGplayer and eBay listing, QR code tags and your own branding.</p><a class="btn pri" href="#pro">Card Vendors Click Here</a>'}
 /* ---- card search that understands set names, set codes and card numbers ----
    "Charizard Base Set 4", "Charizard 4/102", "base1-4", "Pikachu ex sv1 25", "Sol Ring C21 263", "Elsa 1 42", "OP01-120" */
 function qParse(v){var w=String(v||'').trim().split(/\s+/).filter(Boolean),num='',tot='',id='';
@@ -1927,24 +2166,24 @@ function lineVal(l){var m=mkt(l.d,l.v);return m==null?null:m*COND[l.cond]}
 /* ---- trades (every account): cards you give leave their boxes, cards you get wait to be sorted ---- */
 var TR={give:[],get:[],q:'',note:'',pk:null,done:null,hist:null,busy:false,msg:''};
 function trView(app){
-  if(!U){app.innerHTML='<a class="back" href="#">← Collection</a><h1>Trade cards</h1><p class="sub">Sign in to trade. Deck Dex takes the cards you give out of their boxes and keeps the cards you get waiting until you sort them into a box.</p><a class="btn pri" href="#account">Sign in</a>';return}
+  if(!U){app.innerHTML='<a class="back" href="#">← Collection</a><h1>Trade Cards</h1><p class="sub">Sign in to trade. Deck Dex takes the cards you give out of their boxes and keeps the cards you get waiting until you sort them into a box.</p><a class="btn pri" href="#account">Sign in</a>';return}
   if(!TR.pk)TR.pk=pkNew();trDraw();trHist()}
 function trDraw(){var app=$('#app');if(!app||location.hash.slice(1)!='trade')return;
   var vend=VEND&&VEND.paid,d=TR.done;
-  var h='<a class="back" href="'+(vend?'#vendor/stock':'#')+'">← '+(vend?'Stock':'Collection')+'</a><h1>Trade cards</h1><p class="sub">Add the cards you’re giving and the cards you’re getting. When you complete the trade, the cards you give come out of their boxes and the new cards go into <b>'+waitName()+'</b>, ready to sort into a box.</p>';
-  if(d)h+='<div class="card posdone" role="status"><b>Trade complete</b><span class="note">'+(d.gn?d.gn+' card'+(d.gn==1?'':'s')+' out of your boxes':'')+(d.gn&&d.tn?', ':'')+(d.tn?d.tn+' new card'+(d.tn==1?'':'s')+' in '+waitName():'')+'.'+(d.saved?'':' The cards moved, but this trade couldn’t be added to your trade history.')+'</span><div class="row" style="margin:6px 0 0">'+(d.dest.length?'<a class="btn pri" href="#'+d.dest[0]+'">Sort the new cards</a>':'')+'<button class="ghost" onclick="trUndo()">Undo trade</button><button onclick="TR.done=null;trDraw()">Close</button></div></div>';
-  h+='<div class="trgrid"><section class="card trside"><h2>You give</h2><input id="trq" type="search" placeholder="Search your boxes for a card…" autocomplete="off" aria-label="Search your boxes" value="'+esc(TR.q)+'" oninput="TR.q=this.value;trFind()"><div id="trr" class="pkres"></div><div id="trg"></div></section>'
-   +'<section class="card trside"><h2>You get</h2>'+pkHtml('TR')+'<div id="trt"></div></section></div>'
+  var h='<a class="back" href="'+(vend?'#vendor/stock':'#')+'">← '+(vend?'Stock':'Collection')+'</a><h1>Trade Cards</h1><p class="sub">Add the cards you’re giving and the cards you’re getting. When you complete the trade, the cards you give come out of their boxes and the new cards go into <b>'+waitName()+'</b>, ready to sort into a box.</p>';
+  if(d)h+='<div class="card posdone" role="status"><b>Trade Complete</b><span class="note">'+(d.gn?d.gn+' card'+(d.gn==1?'':'s')+' out of your boxes':'')+(d.gn&&d.tn?', ':'')+(d.tn?d.tn+' new card'+(d.tn==1?'':'s')+' in '+waitName():'')+'.'+(d.saved?'':' The cards moved, but this trade couldn’t be added to your trade history.')+'</span><div class="row" style="margin:6px 0 0">'+(d.dest.length?'<a class="btn pri" href="#'+d.dest[0]+'">Sort the new cards</a>':'')+'<button class="ghost" onclick="trUndo()">Undo trade</button><button onclick="TR.done=null;trDraw()">Close</button></div></div>';
+  h+='<div class="trgrid"><section class="card trside"><h2>You Give</h2><input id="trq" type="search" placeholder="Search your boxes for a card…" autocomplete="off" aria-label="Search your boxes" value="'+esc(TR.q)+'" oninput="TR.q=this.value;trFind()"><div id="trr" class="pkres"></div><div id="trg"></div></section>'
+   +'<section class="card trside"><h2>You Get</h2>'+pkHtml('TR')+'<div id="trt"></div></section></div>'
    +'<div class="card trsum" id="trsum"></div>'
-   +'<section class="vds"><h2>Past trades</h2><div id="trh"><p class="note">Loading…</p></div></section>';
+   +'<section class="vds"><h2>Past Trades</h2><div id="trh"><p class="note">Loading…</p></div></section>';
   app.innerHTML=h;trFind();pkRes('TR');trLines();trSum();trHistDraw()}
 function trUsed(box,id){var n=0;TR.give.forEach(function(l){if(l.box==box&&l.card==id)n+=l.qty});return n}
 function trFind(){var el=$('#trr');if(!el)return;var ws=bnorm(TR.q).split(' ').filter(Boolean);
   if(!ws.length){el.innerHTML='';return}
-  var out=[];posBoxes().forEach(function(bid){var b=S.boxes[bid];b.cards.forEach(function(c){var t=' '+bnorm([c.name,c.set,c.num,b.name].join(' '))+' ';if(ws.every(function(w){return t.indexOf(w)>-1}))out.push({b:bid,c:c})})});
+  var out=[];posBoxes().forEach(function(bid){var b=S.boxes[bid];b.cards.forEach(function(c){var t=' '+bnorm([c.name,c.set,c.num,b.name,c.upc||''].join(' '))+' ';if(ws.every(function(w){return t.indexOf(w)>-1}))out.push({b:bid,c:c})})});
   out.sort(function(x,y){return(cv(y.c)||0)-(cv(x.c)||0)||cmpName(x.c,y.c)});
   el.innerHTML=out.length?out.slice(0,30).map(function(o){var c=o.c,left=c.qty-trUsed(o.b,c.id),v=cv(c);
-    return'<div class="item">'+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small> <span class="chip">'+esc(c.cond)+'</span><small class="posbox">'+esc(S.boxes[o.b].name)+' · '+left+' left'+(v!=null?' · ~'+fmt(v)+' each':'')+'</small></div><button class="pri" onclick="trGive(\''+o.b+'\',\''+c.id+'\')"'+(left>0?'':' disabled')+'>Add</button></div>'}).join('')
+    return'<div class="item">'+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small> <span class="chip">'+esc(kindChip(c))+'</span><small class="posbox">'+esc(S.boxes[o.b].name)+' · '+left+' left'+(v!=null?' · ~'+fmt(v)+' each':'')+'</small></div><button class="pri" onclick="trGive(\''+o.b+'\',\''+c.id+'\')"'+(left>0?'':' disabled')+'>Add</button></div>'}).join('')
      +(out.length>30?'<p class="note">Showing 30 of '+out.length+'. Add more words to narrow it down.</p>':'')
    :'<p class="note">None of your boxes has a card matching that.</p>'}
 function trGive(box,id){var c=posCard(box,id);if(!c||trUsed(box,id)>=c.qty)return;var l=TR.give.filter(function(x){return x.box==box&&x.card==id})[0];if(l)l.qty++;else TR.give.push({box:box,card:id,qty:1});TR.msg='';trFind();trLines();trSum()}
@@ -1955,7 +2194,7 @@ function trQ(side,i,dlt){var L=side?TR.get:TR.give,l=L[i];if(!l)return;
 function qtyHtml(call,q){return'<div class="qty"><button onclick="'+call+'-1)" aria-label="Fewer">−</button><b>'+q+'</b><button onclick="'+call+'1)" aria-label="More">+</button></div>'}
 function trLines(){var g=$('#trg'),t=$('#trt');
   if(g)g.innerHTML=TR.give.length?'<div class="trl">'+TR.give.map(function(l,i){var c=posCard(l.box,l.card)||{name:'(no longer in the box)'},v=cv(c);
-      return'<div class="cline"><div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,c.cond].filter(Boolean).join(' · '))+'</small><small class="posbox">From '+esc((S.boxes[l.box]||{}).name||'')+(v!=null?' · ~'+fmt(v*l.qty):'')+'</small></div>'+qtyHtml('trQ(0,'+i+',',l.qty)+'</div>'}).join('')+'</div>'
+      return'<div class="cline"><div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,kindChip(c)].filter(Boolean).join(' · '))+'</small><small class="posbox">From '+esc((S.boxes[l.box]||{}).name||'')+(v!=null?' · ~'+fmt(v*l.qty):'')+'</small></div>'+qtyHtml('trQ(0,'+i+',',l.qty)+'</div>'}).join('')+'</div>'
     :'<p class="note trempty">Search above and add the cards you’re trading away.</p>';
   if(t)t.innerHTML=TR.get.length?'<div class="trl">'+TR.get.map(function(l,i){var v=lineVal(l);
       return'<div class="cline"><div class="t"><b>'+esc(l.d.name)+'</b><small>'+esc([l.d.set,l.d.num&&'#'+l.d.num,l.cond,l.v&&l.v!='market'?prName(l.v):''].filter(Boolean).join(' · '))+'</small><small class="posbox">'+GSHORT[l.g]+(v!=null?' · ~'+fmt(v*l.qty):' · no price')+'</small></div>'+qtyHtml('trQ(1,'+i+',',l.qty)+'</div>'}).join('')+'</div>'
@@ -2034,13 +2273,13 @@ function proGate(app,id,title,blurb){
   return myVendor().then(function(v){if(location.hash.slice(1).split('/')[0]!=id)return null;
     if(!v||!v.pro){app.innerHTML='<h1>'+title+'</h1><p class="sub">'+blurb+'</p>'+proUp(title,!!(v&&v.paid))+(v&&v.paid?'':'<p class="note" style="margin-top:12px"><a href="#pro">See Deck Dex Pro</a></p>');return null}
     return v})}
-function buyView(app){proGate(app,'buy','Buy cards','Look up what any card is worth and buy cards from customers for cash or store credit, at your own rates.').then(function(v){if(!v)return;
+function buyView(app){proGate(app,'buy','Buy Cards','Look up what any card is worth and buy cards from customers for cash or store credit, at your own rates.').then(function(v){if(!v)return;
   if(!BUY.pk)BUY.pk=pkNew();var h=location.hash.slice(1);
   if(h.indexOf('buy/scan/')==0){var tok=h.slice(9).replace(/[^0-9a-f]/g,'');if(tok&&(LINK.role!='phone'||LINK.tok!=tok)){linkStop();LINK.tok=tok;LINK.role='phone';linkSub()}return buyPhoneDraw(app)}
   if(LINK.role=='phone')linkStop();
   Promise.all([ratesLoad(),custLoad()]).then(buyDraw)})}
 function buyDraw(){var app=$('#app');if(!app)return;if(LINK.role=='phone'&&location.hash.slice(1).indexOf('buy/scan/')==0){var e=$('#linkst');if(e)e.innerHTML=linkPhoneSt();else buyPhoneDraw(app);return}if(location.hash.slice(1)!='buy')return;
-  var h='<a class="back" href="#vendor/buy">← Buy</a><div class="buypg"><div class="postop"><h1>Buy cards</h1><div class="vint" role="tablist"><button class="'+(BUY.tab=='buy'?'on':'')+'" onclick="BUY.tab=\'buy\';buyDraw()">Buy</button><button class="'+(BUY.tab=='hist'?'on':'')+'" onclick="BUY.tab=\'hist\';buyDraw();buyHist()">History</button></div></div>';
+  var h='<a class="back" href="#vendor/buy">← Buy</a><div class="buypg"><div class="postop"><h1>Buy Cards</h1><div class="vint" role="tablist"><button class="'+(BUY.tab=='buy'?'on':'')+'" onclick="BUY.tab=\'buy\';buyDraw()">Buy</button><button class="'+(BUY.tab=='hist'?'on':'')+'" onclick="BUY.tab=\'hist\';buyDraw();buyHist()">History</button></div></div>';
   if(BUY.tab=='hist'){app.innerHTML=h+'<div id="byh"><p class="note">Loading…</p></div></div>';if(BUY.hist)buyHistDraw();return}
   h+='<p class="sub">Look up what a card is worth and what you’d pay for it. Add the cards you’re buying, then pay in cash or store credit. Bought cards go into your unsorted inventory.</p><div class="card rates" id="rates"></div>';
   var d=BUY.done;
@@ -2076,7 +2315,7 @@ function bPrice(i,v){var l=BUY.lines[i];if(!l)return;l.ovr=Math.max(0,Math.round
 function buyTotDraw(){var e=$('#btot'),t=buyTot(),alt=buyTot(BUY.payout=='cash'?'credit':'cash');if(e)e.innerHTML='<div class="ctotal"><span>'+(BUY.payout=='credit'?'Store credit':'Cash')+' total</span><span>'+fmt(t)+'</span></div>'+(Math.abs(alt-t)>0.004?'<div><span>'+(BUY.payout=='credit'?'In cash it would be':'In store credit it would be')+'</span><span>'+fmt(alt)+'</span></div>':'');
   var b=$('#bgo');if(b)b.textContent=BUY.busy?'Saving…':BUY.payout=='credit'?'Give '+fmt(t)+' store credit':'Pay '+fmt(t)+' cash'}
 function buyCart(){var el=$('#bcart');if(!el)return;var n=0;BUY.lines.forEach(function(l){n+=l.qty});
-  if(!BUY.lines.length){el.innerHTML='<b class="vh">Cards you’re buying</b><p class="note" style="margin:8px 0 0">Search for a card and tap <b>Add</b>. Each card shows the market value and your cash and store credit offer.</p>'+(BUY.msg?'<p class="note err">'+esc(BUY.msg)+'</p>':'');return}
+  if(!BUY.lines.length){el.innerHTML='<b class="vh">Cards You’re Buying</b><p class="note" style="margin:8px 0 0">Search for a card and tap <b>Add</b>. Each card shows the market value and your cash and store credit offer.</p>'+(BUY.msg?'<p class="note err">'+esc(BUY.msg)+'</p>':'');return}
   var h='<div class="row" style="justify-content:space-between;align-items:center;margin:0 0 6px"><b class="vh">Buying · '+n+' card'+(n==1?'':'s')+'</b><button class="ghost" onclick="BUY.lines=[];BUY.msg=\'\';buyCart()">Clear</button></div>';
   h+=BUY.lines.map(function(l,i){var a=lineVal(l);return'<div class="cline"><div class="t"><b>'+esc(l.d.name)+'</b><small>'+esc([l.d.set,l.d.num&&'#'+l.d.num,l.cond,l.v&&l.v!='market'?prName(l.v):''].filter(Boolean).join(' · '))+'</small><small class="posbox">'+(a!=null?'Market '+fmt(a)+' each':'No market price')+(l.ovr!=null?' · your price':'')+'</small></div>'
     +qtyHtml('bQ('+i+',',l.qty)+'<label class="cprice">$<input type="number" min="0" step="0.01" value="'+bEach(l).toFixed(2)+'" aria-label="Price each" oninput="bPrice('+i+',this.value)"></label></div>'}).join('');
@@ -2108,9 +2347,9 @@ function buyHistDraw(){var el=$('#byh');if(!el||!BUY.hist)return;
 
 /* ---- store credit page (Deck Dex Pro) ---- */
 var CR={q:'',open:null,log:{},msg:'',newc:false};
-function creditView(app){proGate(app,'credit','Store credit','Keep track of store credit for each customer. It goes up when you buy their cards for credit and down when they spend it at your point of sale.').then(function(v){if(!v)return;custLoad(true).then(crDraw)})}
+function creditView(app){proGate(app,'credit','Store Credit','Keep track of store credit for each customer. It goes up when you buy their cards for credit and down when they spend it at your point of sale.').then(function(v){if(!v)return;custLoad(true).then(crDraw)})}
 function crDraw(){var app=$('#app');setTimeout(function(){CR.done=''},0);if(!app||location.hash.slice(1)!='credit')return;
-  var h='<a class="back" href="#vendor/buy">← Buy</a><div class="creditpg"><h1>Store credit</h1><p class="sub">Each customer’s store credit balance. It goes up when you buy cards for credit, and down when they spend it at the point of sale.</p>';
+  var h='<a class="back" href="#vendor/buy">← Buy</a><div class="creditpg"><h1>Store Credit</h1><p class="sub">Each customer’s store credit balance. It goes up when you buy cards for credit, and down when they spend it at the point of sale.</p>';
   if(CUST===false){app.innerHTML=h+'<p class="note err">Store credit isn’t available right now. Check your connection and try again.</p></div>';return}
   var tot=0;CUST.forEach(function(c){tot+=+c.balance});
   h+='<div class="stats"><div class="stat"><b>'+fmt(tot)+'</b><span>credit owed to customers</span></div><div class="stat"><b>'+CUST.length+'</b><span>customer'+(CUST.length==1?'':'s')+'</span></div></div>';
@@ -2193,7 +2432,7 @@ function linkDraw(){var el=$('#linkp');if(!el)return;
   var u=linkUrl();qrLib().then(function(ok){var e=$('#linkqr');if(e)e.innerHTML=ok?qrSvg(u):'<p class="note">Open this on your phone:<br>'+esc(u)+'</p>'})}
 function linkPhoneSt(){return LINK.st=='ERR'||LINK.st=='CHANNEL_ERROR'||LINK.st=='TIMED_OUT'?'Couldn’t connect to your computer. Check your connection and reload this page.':LINK.st!='SUBSCRIBED'?'Connecting to your computer…':LINK.phone?'Connected to your computer'+(LINK.sent?' · '+LINK.sent+' sent':''):'Connected. Keep the Buy screen open on your computer.'}
 function buyPhoneDraw(app){var P=BUY.pk;
-  app.innerHTML='<div class="buypg linkphone"><h1>Scan cards</h1><p class="sub">Cards you scan here show up on the Buy screen on your computer.</p>'
+  app.innerHTML='<div class="buypg linkphone"><h1>Scan Cards</h1><p class="sub">Cards you scan here show up on the Buy screen on your computer.</p>'
    +'<div class="card"><p class="note linkst" id="linkst" role="status">'+linkPhoneSt()+'</p>'
    +'<div class="row gp pkg" id="pkg-BUY" role="radiogroup" aria-label="Card game">'+Object.keys(GAMES).map(function(k){return'<button type="button" class="opt grow" role="radio" data-g="'+k+'" aria-checked="'+(P.g==k)+'" onclick="pkGame(\'BUY\',\''+k+'\')">'+GSHORT[k]+'</button>'}).join('')+'</div>'
    +'<div class="row pkrow"><label class="note" style="margin:0;align-self:center">Condition</label><select aria-label="Condition" onchange="BUY.pk.cond=this.value">'+['NM','LP','MP','HP','DMG'].map(function(c){return'<option'+(P.cond==c?' selected':'')+'>'+c+'</option>'}).join('')+'</select><label class="note" style="margin:0;align-self:center">Qty</label><input class="sm" type="number" min="1" value="'+P.qty+'" aria-label="Quantity" oninput="BUY.pk.qty=Math.max(1,parseInt(this.value)||1)"></div>'
@@ -2222,10 +2461,10 @@ function ciRows(){var I=CR.imp,m=I.map,g=function(r,f){return m[f]>-1?String(r[m
     return{name:nm.replace(/\s+/g,' ').slice(0,80),contact:ct.slice(0,120),balance:a}}).filter(function(x){return x.name})}
 function ciSet(f,v){CR.imp.map[f]=parseInt(v);crDraw()}
 function ciHtml(){var I=CR.imp;if(!I)return'';
-  if(I.err)return'<div class="card ciimp"><b class="vh">Import customers</b><p class="note err">'+esc(I.err)+'</p><div class="row" style="margin:0"><button onclick="ciPick()">Choose another file</button><button onclick="ciTemplate()">Download a template</button><button class="ghost" onclick="CR.imp=null;crDraw()">Cancel</button></div></div>';
+  if(I.err)return'<div class="card ciimp"><b class="vh">Import Customers</b><p class="note err">'+esc(I.err)+'</p><div class="row" style="margin:0"><button onclick="ciPick()">Choose another file</button><button onclick="ciTemplate()">Download a template</button><button class="ghost" onclick="CR.imp=null;crDraw()">Cancel</button></div></div>';
   var rows=ciRows(),bad=rows.filter(function(r){return r.balance==null||r.balance<0}).length,good=rows.length-bad,tot=0;rows.forEach(function(r){if(r.balance>0)tot+=r.balance});
   var opt=function(f){return'<select aria-label="'+f+' column" onchange="ciSet(\''+f+'\',this.value)"><option value="-1">(none)</option>'+I.head.map(function(h,i){return'<option value="'+i+'"'+(I.map[f]==i?' selected':'')+'>'+esc(h||'Column '+(i+1))+'</option>'}).join('')+'</select>'};
-  var h='<div class="card ciimp"><b class="vh">Import customers</b><p class="note" style="margin:4px 0 10px">Found <b>'+rows.length+'</b> customer'+(rows.length==1?'':'s')+' with <b>'+fmt(tot)+'</b> in store credit. Check that each column is matched correctly. <button class="linkish" onclick="ciTemplate()">Download a template</button></p>'
+  var h='<div class="card ciimp"><b class="vh">Import Customers</b><p class="note" style="margin:4px 0 10px">Found <b>'+rows.length+'</b> customer'+(rows.length==1?'':'s')+' with <b>'+fmt(tot)+'</b> in store credit. Check that each column is matched correctly. <button class="linkish" onclick="ciTemplate()">Download a template</button></p>'
    +'<div class="cimap"><label>Name '+opt('name')+'</label><label>Or first name '+opt('first')+'</label><label>and last name '+opt('last')+'</label><label>Email '+opt('email')+'</label><label>Phone '+opt('phone')+'</label><label>Store credit '+opt('balance')+'</label></div>';
   if(I.map.balance<0)h+='<p class="note err">Choose the column with each customer’s store credit, or they’ll be added with $0.00.</p>';
   h+='<div class="ciprev">'+rows.slice(0,5).map(function(r){return'<div><span>'+esc(r.name)+(r.contact?' <small>'+esc(r.contact)+'</small>':'')+'</span>'+(r.balance==null||r.balance<0?'<small>Skipped</small>':'<b>'+fmt(r.balance)+'</b>')+'</div>'}).join('')+(rows.length>5?'<p class="note" style="margin:6px 0 0">and '+(rows.length-5)+' more</p>':'')+'</div>';
@@ -2245,9 +2484,9 @@ function ciTemplate(){var a=document.createElement('a');a.href=URL.createObjectU
 function howTo(steps){return'<details class="how"><summary>How it works</summary><ol>'+steps.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol></details>'}
 function vtool(o){return'<div class="card vtool"'+(o.id?' id="'+o.id+'"':'')+'><div class="vthead"><div><b>'+o.t+'</b><p class="note">'+o.d+'</p></div>'+(o.btn||'')+'</div>'+(o.body||'')+(o.how?howTo(o.how):'')+'</div>'}
 var VSECS=[['','Overview'],['sell','Sell'],['buy','Buy'],['stock','Stock']];
-function vSec(){var id=location.hash.slice(1);if(id.indexOf('vendor/')==0)return id.slice(7);if(id=='pos')return'sell';if(id=='buy'||id.indexOf('buy/')==0||id=='credit')return'buy';if(id=='inventory'||isInv(id)||id=='trade')return'stock';return''}
+function vSec(){var id=location.hash.slice(1);if(id.indexOf('vendor/')==0)return id.slice(7);if(id=='pos'||id=='orders'||id.indexOf('orders/')==0||id=='salesimport')return'sell';if(id=='buy'||id.indexOf('buy/')==0||id=='credit')return'buy';if(id=='inventory'||isInv(id)||id=='trade')return'stock';return''}
 function vendorDash(app,sec){
-  var title=sec?{sell:'Sell',buy:'Buy',stock:'Stock',qr:'QR code tags'}[sec]:'Vendor Dashboard';if(!title){location.replace('#vendor');return}
+  var title=sec?{sell:'Sell',buy:'Buy',stock:'Stock',qr:'QR Code Tags'}[sec]:'Vendor Dashboard';if(!title){location.replace('#vendor');return}
   if(!U){app.innerHTML='<h1>Vendor Dashboard</h1><p class="sub">Sign in to your vendor account to use your vendor tools.</p><a class="btn pri" href="#account">Sign in</a>';return}
   app.innerHTML='<h1>'+title+'</h1><p class="note">Loading…</p>';
   try{if(sessionStorage.getItem('pkbox:vpay')){sessionStorage.removeItem('pkbox:vpay');VWAIT=8}}catch(e){}
@@ -2256,29 +2495,33 @@ function vendorDash(app,sec){
     var h;
     if(!sec){
       h='<h1>Vendor Dashboard</h1><p class="sub">Everything for running '+esc(v.name||'your card business')+'. Your tools are on the <a href="#vendor/sell">Sell</a>, <a href="#vendor/buy">Buy</a>, <a href="#vendor/stock">Stock</a> and <a href="#vendor/qr">QR tags</a> pages. Tap <b>How it works</b> on any tool for step-by-step help.</p><div id="vdtop"></div>';
-      h+='<section class="vds vshop"><h2>Your shop</h2><div class="card" id="vend"></div></section>';
-      h+='<section class="vds"><h2>Your tools</h2><div class="vsecs">'
-        +'<a class="card boxlink" href="#vendor/sell"><span><b>Sell</b><br><small>Point of sale, online listings and Customer Search Mode</small></span></a>'
+      h+='<section class="vds vshop"><h2>Your Shop</h2><div class="card" id="vend"></div></section>';
+      h+='<section class="vds"><h2>Your Tools</h2><div class="vsecs">'
+        +'<a class="card boxlink" href="#vendor/sell"><span><b>Sell</b><br><small>Point of sale, your online shop, listing files, sales imports and Customer Search Mode</small></span></a>'
         +'<a class="card boxlink" href="#vendor/buy"><span><b>Buy</b><br><small>Look up card values, buy cards and manage store credit</small></span></a>'
         +'<a class="card boxlink" href="#vendor/stock"><span><b>Stock</b><br><small>Inventory and trades</small></span></a>'
-        +'<a class="card boxlink" href="#vendor/qr"><span><b>QR tags</b><br><small>Tags for boxes and binders you already own</small></span></a></div></section>';
+        +'<a class="card boxlink" href="#vendor/qr"><span><b>QR Tags</b><br><small>Tags for boxes and binders you already own</small></span></a></div></section>';
       app.innerHTML=h;vendorLoad();vdTop(v);return}
     h='<h1>'+title+'</h1>';
-    if(sec=='sell')h+='<p class="sub">Sell cards at your counter or booth, list them online, and optionally let customers search your stock.</p>'
-     +vtool({t:'Point of sale',d:'Ring up sales at your counter or booth. Sold cards come out of their boxes right away, on every device signed in to your shop.',btn:'<a class="btn pri" href="#pos">Open point of sale</a>',
-        how:['Tap <b>Open point of sale</b>.','Search for a card. Results come from every box and your unsorted inventory, with how many are left.','Tap <b>Add</b>. Change the price in the cart if you like, and add a discount in $ or %.','Choose <b>Cash</b>, <b>Card</b>, <b>Other</b> or <b>Store credit</b> and tap <b>Complete sale</b>. Take payment the way you normally do.','Open the <b>Sales</b> tab for daily totals, refunds (cards go back in their box) and a CSV download.']})
-     +vtool({t:'List cards for sale online',d:'Turn a whole box of tracked cards into a file you can upload to TCGplayer or eBay, priced from market value.',btn:'<a class="btn sec" href="#">Choose a box</a>',
+    if(sec=='sell')h+='<p class="sub">Sell cards at your counter or booth, in your own online shop, and optionally let customers search your stock.</p>'
+     +vtool({t:'Point of Sale',d:'Ring up sales at your counter or booth. Sold cards come out of their boxes right away, on every device signed in to your shop.',btn:'<a class="btn pri" href="#pos">Open point of sale</a>',
+        how:['Tap <b>Open point of sale</b>.','Search for a card. Results come from every box and your unsorted inventory, with how many are left.','Tap <b>Add</b>. Change the price in the cart if you like, and add a discount in $ or %.','Choose <b>Cash</b>, <b>Card</b>, <b>Other</b> or <b>Store credit</b> and tap <b>Complete sale</b>. Take payment the way you normally do.','Or choose <b>QR pay</b>: the customer scans a QR code and pays on their own phone. The sale completes by itself when they’ve paid. Connect Stripe first under <b>Online shop</b> → Settings.','Open the <b>Sales</b> tab for daily totals, refunds (cards go back in their box) and a CSV download.']})
+     +vtool({t:'Online Shop',d:'Your own shop page where customers order cards from the boxes you choose and pay online. Paid cards come out of their boxes automatically.',btn:'<a class="btn pri" href="#orders">Open online shop</a>',
+        how:['Tap <b>Open online shop</b>, then <b>Settings</b>.','Tap <b>Connect Stripe</b> and follow Stripe’s steps. Payments go straight to your Stripe account, less a '+SHOPFEE+'% Deck Dex fee and Stripe’s card fees.','Tick the boxes to sell from, set your price (% of market), and choose shipping, local pickup or both.','Tick <b>My online shop is open</b> and tap <b>Save shop settings</b>. Share your shop link.','When an order comes in it shows under <b>Orders</b>. Pack it, add a tracking number and tap <b>Mark shipped</b> (or <b>Mark picked up</b>).']})
+     +vtool({t:'List Cards for Sale Online',d:'Turn a whole box of tracked cards into a file you can upload to TCGplayer or eBay, priced from market value.',btn:'<a class="btn sec" href="#">Choose a box</a>',
         how:['Open any of your boxes from <b>Collection</b> (or your unsorted inventory).','Tap <b>List for sale</b>.','Pick <b>TCGplayer</b> or <b>eBay</b>, set your price (% of market) and shipping, then download the file.','Upload it: on TCGplayer use the Seller Portal’s inventory import; on eBay use Seller Hub → Reports → Upload.']})
+     +vtool({t:'Import Sales From eBay or TCGplayer',d:'Sold cards somewhere else? Upload the sales report and Deck Dex takes those cards out of their boxes, with a pick list showing which box each card is in.',btn:'<a class="btn sec" href="#salesimport">Import a sales report</a>',
+        how:['Download your orders report: on eBay, Seller Hub → Orders → <b>Download report</b>; on TCGplayer, Orders → <b>Export Pull Sheet</b> or <b>Export Order List</b>.','Tap <b>Import a sales report</b> and choose the file.','Check each match. Cards listed with Deck Dex’s eBay file match exactly; others match by name, set, number and condition, and you can change any match.','Tap <b>Take cards out of boxes</b>, then <b>Print pick list</b> to pull the cards box by box and pack each order.']})
      +'<div class="card vtool"><div id="vbooth"></div>'+howTo(['This is optional. Tick <b>Customer Search Mode is on</b> and pick the boxes customers may search. Only boxes with cards in them show anything.','Choose whether to show prices, and at what % of market, then tap <b>Save Customer Search Mode</b>. It tells you how many cards customers can search.','Put <b>Open booth screen</b> on a tablet, print the <b>booth sign</b> QR code, or share the booth link.','When a customer finds a card, the screen tells your staff which box it’s in.','Untick it and save when you’re done.'])+'</div>';
     if(sec=='buy')h+='<p class="sub">Look up what cards are worth, buy cards from customers, and keep track of store credit.</p>'
-     +vtool({t:'Buy cards from customers',d:'Look up what any card is worth and see your cash and store credit offer, using your own buy rates. Bought cards go into your unsorted inventory.',btn:'<a class="btn pri" href="#buy">Buy cards</a>',
+     +vtool({t:'Buy Cards From Customers',d:'Look up what any card is worth and see your cash and store credit offer, using your own buy rates. Bought cards go into your unsorted inventory.',btn:'<a class="btn pri" href="#buy">Buy cards</a>',
         how:['Tap <b>Buy cards</b>. The first time, tap <b>Change rates</b> and set what you pay: one % for every card, or different rates by card value.','Pick the card game, choose the condition and search for a card. Each result shows its market value and what you’d pay in cash or store credit.','Tap <b>Add</b> for each card you’re buying. You can change any price.','Choose <b>Cash</b> (pay from your till) or <b>Store credit</b> (pick or add the customer), then tap the pay button.','The cards go into your unsorted inventory, ready to sort into boxes. The <b>History</b> tab lists every buy.']})
-     +vtool({t:'Store credit',d:'See what each customer has in store credit, add or take off credit, and check their history. Customers spend it at the point of sale.',btn:'<a class="btn sec" href="#credit">Open store credit</a>',
+     +vtool({t:'Store Credit',d:'See what each customer has in store credit, add or take off credit, and check their history. Customers spend it at the point of sale.',btn:'<a class="btn sec" href="#credit">Open store credit</a>',
         how:['Credit is added when you buy cards for store credit, or by hand here with <b>Add credit</b>.','To spend it, choose <b>Store credit</b> as the payment at the point of sale and pick the customer. If their credit doesn’t cover everything, choose how they pay the rest.','Refunding a sale puts the credit back on their balance.','Tap a customer to see every change to their balance.']});
     if(sec=='stock')h+='<p class="sub">Bring in your inventory, sort it into boxes, and record trades.</p>'
      +vtool({t:'Inventory',d:'Import your whole inventory from a CSV, then sort it into your boxes by set, by value or card by card.',btn:'<a class="btn pri" href="#inventory">Open inventory</a>',
-        how:['Tap <b>Open inventory</b> and pick a card game.','Tap <b>Import CSV</b> and choose your file (from TCGplayer, a store system or another app). Deck Dex matches each card and adds pictures.','Tap <b>Update prices</b> if you want to sort by value.','Under <b>Sort into boxes</b>, tick cards and choose a box, select everything worth more than an amount, or use <b>Sort by set</b> to send whole sets to boxes at once.','Made a mistake? Tap <b>Undo</b> right after a move.']})
-     +vtool({t:'Trade cards',d:'Trading with a customer? The cards you give come out of their boxes and the cards you get go into your unsorted inventory, in one step.',btn:'<a class="btn sec" href="#trade">Start a trade</a>',
+        how:['Tap <b>Open inventory</b> and pick a card game.','Tap <b>Import CSV</b> and choose your file (from TCGplayer, a store system or another app). Deck Dex matches each card and adds pictures.','Tap <b>Update prices</b> if you want to sort by value.','Under <b>Sort Into Boxes</b>, tick cards and choose a box, select everything worth more than an amount, or use <b>Sort by set</b> to send whole sets to boxes at once.','Made a mistake? Tap <b>Undo</b> right after a move.']})
+     +vtool({t:'Trade Cards',d:'Trading with a customer? The cards you give come out of their boxes and the cards you get go into your unsorted inventory, in one step.',btn:'<a class="btn sec" href="#trade">Start a trade</a>',
         how:['Tap <b>Start a trade</b>.','Under <b>You give</b>, search your boxes and add the cards going out.','Under <b>You get</b>, pick the game, search for each card coming in and add it. Both sides show market values, so you can see if the trade is fair.','Tap <b>Complete trade</b>. Changed your mind? Tap <b>Undo trade</b> right after.']})
     ;
     if(sec=='qr')h+='<p class="sub">Turn the boxes, binders and storage you already own into tracked boxes.</p>'+qrCard();
@@ -2292,7 +2535,7 @@ function vdTop(v){var el=$('#vdtop');if(!el)return;if(!v||!v.paid){el.innerHTML=
       [sold,'Make your first sale','Try the point of sale with any card.','<a class="btn" href="#pos">Sell</a>']];
     var left=steps.filter(function(s){return!s[0]}).length,N=steps.length;
     el.innerHTML='<div class="stats vdstats"><div class="stat"><b id="vdsales">—</b><span>sales today</span></div><div class="stat"><b>'+inBox+'</b><span>cards in boxes</span></div><div class="stat"><b>'+uns+'</b><span>unsorted</span></div></div>'
-     +(left?'<div class="card vstart"><b class="vh">Getting started</b><p class="note" style="margin:4px 0 8px">'+(N-left)+' of '+N+' done</p>'+steps.map(function(s,i){return'<div class="vstep'+(s[0]?' done':'')+'"><span class="vnum">'+(s[0]?'✓':i+1)+'</span><div class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small></div>'+(s[0]?'':s[3])+'</div>'}).join('')
+     +(left?'<div class="card vstart"><b class="vh">Getting Started</b><p class="note" style="margin:4px 0 8px">'+(N-left)+' of '+N+' done</p>'+steps.map(function(s,i){return'<div class="vstep'+(s[0]?' done':'')+'"><span class="vnum">'+(s[0]?'✓':i+1)+'</span><div class="t"><b>'+s[1]+'</b><small>'+s[2]+'</small></div>'+(s[0]?'':s[3])+'</div>'}).join('')
        +(v.name?'':'<div class="vstep vopt"><span class="vnum">+</span><div class="t"><b>Brand your shop <span class="chip">Optional</span></b><small>Add your shop name, logo and colors to make Deck Dex look like your shop.</small></div><button onclick="vbOpen()">Set up</button></div>')+'</div>':'')}
   paint(false);
   var d=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate());
@@ -2301,7 +2544,7 @@ function vdTop(v){var el=$('#vdtop');if(!el)return;if(!v||!v.paid){el.innerHTML=
 function vendorLink(){return'<b class="vh">Deck Dex Pro</b><p class="note" style="margin:6px 0 12px">Your point of sale, inventory, Customer Search Mode, QR code tags, branding and billing are all in the Vendor Dashboard.</p><a class="btn pri" href="#vendor">Open Vendor Dashboard</a>'}
 
 /* ---- vendor plans (Stripe subscriptions) ---- */
-var PLANP={pro:{month:8,year:70}},PLIFE=299,PTRIAL=7,VINT='year',VCHG=null;
+var PLANP={pro:{month:4.99,year:43.99}},PLIFE=186.99,PTRIAL=7,VINT='month',VCHG=null;
 function pname(t){return'Deck Dex Pro'}
 function planPrice(t,i){return'$'+PLANP[t][i]+(i=='year'?'/year':'/month')}
 function vInt(i){VINT=i;vendorLoad()}
@@ -2396,7 +2639,7 @@ var GFR={pokemon:'Pokémon',mtg:'Magic: The Gathering',onepiece:'One Piece',lorc
 var GTT={pokemon:'Pokemon TCG',mtg:'MTG',onepiece:'One Piece TCG',lorcana:'Disney Lorcana'},GTL={pokemon:'Pokemon',mtg:'Magic',onepiece:'One Piece Card Game',lorcana:'Lorcana TCG'};
 var CNAME={NM:'Near Mint',LP:'Lightly Played',MP:'Moderately Played',HP:'Heavily Played',DMG:'Damaged'},EBC={NM:'400010',LP:'400011',MP:'400012',HP:'400013',DMG:'400013'};
 function lstGame(c){return c.g||gameOf(cur())}
-function lstAuto(c){var v=cv(c),s=lsetGet();if(v==null)return null;var p=v*(parseFloat(s.pct)||100)/100,mn=parseFloat(s.min)||0;return Math.max(mn,Math.round(p*100)/100)}
+function lstAuto(c){if(hasVp(c))return c.vp;var v=cv(c),s=lsetGet();if(v==null)return null;var p=v*(parseFloat(s.pct)||100)/100,mn=parseFloat(s.min)||0;return Math.max(mn,Math.round(p*100)/100)}
 function lstPrice(c){var t=LSTP[c.id];if(t!=null&&t!=='')return parseFloat(t);return lstAuto(c)}
 function lstRows(){var b=cur();if(!b)return[];return sortRows(fltRows(b.cards))}
 function lstPrint(c){var v=String(c.v||'').toLowerCase(),g=lstGame(c);
@@ -2404,14 +2647,14 @@ function lstPrint(c){var v=String(c.v||'').toLowerCase(),g=lstGame(c);
 function lstToggle(){LSTOPEN=!LSTOPEN;lstDraw();if(LSTOPEN){var e=$('#lst');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'})}}
 function lstDraw(){
   var el=$('#lst');if(!el)return;if(!LSTOPEN){el.innerHTML='';return}
-  if(!(VEND&&VEND.pro)){el.innerHTML='<div class="card lst"><b class="vh">List cards for sale</b><p class="note" style="margin:6px 0 12px">Download a file of this box\u2019s cards, priced and ready to upload to eBay or TCGplayer.</p>'+proUp('List for sale')+'</div>';return}
+  if(!(VEND&&VEND.pro)){el.innerHTML='<div class="card lst"><b class="vh">List Cards for Sale</b><p class="note" style="margin:6px 0 12px">Download a file of this box\u2019s cards, priced and ready to upload to eBay or TCGplayer.</p>'+proUp('List for sale')+'</div>';return}
   var s=lsetGet(),rows=lstRows();
-  var h='<div class="card lst"><b class="vh">List cards for sale</b><p class="note" style="margin:6px 0 12px">Pick the cards and prices, then download a file to upload to eBay or TCGplayer. Your settings are remembered on this device.</p>'
+  var h='<div class="card lst"><b class="vh">List Cards for Sale</b><p class="note" style="margin:6px 0 12px">Pick the cards and prices, then download a file to upload to eBay or TCGplayer. Your settings are remembered on this device.</p>'
    +'<div class="lgrid"><label>Price at <span class="lin"><input id="lpct" type="number" min="1" max="500" value="'+esc(s.pct)+'" onchange="lsetPut(\'pct\',this.value);lstDraw()">% of market</span></label>'
    +'<label>Lowest price <span class="lin">$<input id="lmin" type="number" min="0" step="0.01" value="'+esc(s.min)+'" onchange="lsetPut(\'min\',this.value);lstDraw()"></span></label></div>'
    +'<div class="lsel"><button class="ghost" onclick="lstAll(1)">Select all</button><button class="ghost" onclick="lstAll(0)">Select none</button></div><div class="ltab">';
   rows.forEach(function(c){var on=LSTSEL[c.id]!==false,p=lstPrice(c),q=LSTQ[c.id]||c.qty;
-    h+='<label class="lrow'+(on?'':' off')+'"><input type="checkbox"'+(on?' checked':'')+' onchange="LSTSEL[\''+c.id+'\']=this.checked;lstDraw()"><span class="lnm"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,c.cond].filter(Boolean).join(' · '))+(cv(c)!=null?' · market ~'+fmt(cv(c)):'')+'</small></span>'
+    h+='<label class="lrow'+(on?'':' off')+'"><input type="checkbox"'+(on?' checked':'')+' onchange="LSTSEL[\''+c.id+'\']=this.checked;lstDraw()"><span class="lnm"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,kindChip(c)].filter(Boolean).join(' · '))+(cv(c)!=null?' · market ~'+fmt(cv(c)):'')+'</small></span>'
       +'<span class="lq">×<input type="number" min="1" max="'+c.qty+'" value="'+q+'" onchange="LSTQ[\''+c.id+'\']=Math.max(1,Math.min('+c.qty+',parseInt(this.value)||1))"></span>'
       +'<span class="lp">$<input type="number" min="0" step="0.01" placeholder="price" value="'+(p!=null?p.toFixed(2):'')+'" onchange="LSTP[\''+c.id+'\']=this.value"></span></label>'});
   h+='</div><details class="lebay"><summary>eBay settings</summary><div class="lgrid">'
@@ -2437,7 +2680,7 @@ function lstEbay(){
   var s=lsetGet(),pk=lstPicked(),b=cur(),hdr=EBAY_HDR.split(','),out=[],skipG=0,skipP=0;
   if(!s.loc){lstSay('Add your item location under eBay settings first.');var d=document.querySelector('.lebay');if(d)d.open=true;return}
   pk.forEach(function(c){
-    if(c.cond=='Graded'||!EBC[c.cond]){skipG++;return}var p=lstPrice(c);if(!(p>0)){skipP++;return}
+    if(isItem(c)||c.cond=='Graded'||!EBC[c.cond]){skipG++;return}var p=lstPrice(c);if(!(p>0)){skipP++;return}
     var g=lstGame(c),pr=lstPrint(c).trim(),r={};
     r[hdr[0]]='Add';r.CustomLabel='DD-'+location.hash.slice(1)+'-'+c.id;r['*Category']='183050';r['*Title']=lstTitle(c);r['*ConditionID']='4000';
     r['CD:Card Condition - (ID: 40001)']=EBC[c.cond];r['*C:Franchise']=GFR[g]||'';r['C:Manufacturer']=GMF[g]||'';r['C:Set']=c.set||'';r['C:Card Number']=c.num||'';r['C:Card Name']=c.name;
@@ -2450,7 +2693,7 @@ function lstEbay(){
     out.push(hdr.map(function(k){return csvCell(r[k]==null?'':r[k])}).join(','))});
   if(!out.length){lstSay('Nothing to list. Select cards and give each one a price.');return}
   lstFile((slug(b.name)||'deck-dex')+'-ebay.csv','﻿Info,Version=1.0.0,Template=fx_category_template_EBAY_US\r\n'+EBAY_HDR+'\r\n'+out.join('\r\n')+'\r\n');
-  lstSay('Downloaded '+out.length+' listing'+(out.length==1?'':'s')+' for eBay.'+(skipG?' Skipped '+skipG+' graded card'+(skipG==1?'':'s')+' (list those by hand with the grader and grade).':'')+(skipP?' Skipped '+skipP+' without a price.':''));
+  lstSay('Downloaded '+out.length+' listing'+(out.length==1?'':'s')+' for eBay.'+(skipG?' Skipped '+skipG+' sealed, graded or other item'+(skipG==1?'':'s')+'. List those on eBay by hand.':'')+(skipP?' Skipped '+skipP+' without a price.':''));
 }
 // TCGplayer matches each row by its TCGplayer product id, looked up from the card databases when missing
 async function lstTp(c){
@@ -2466,7 +2709,7 @@ async function lstTcg(){
   var pk=lstPicked(),b=cur(),out=[['TCGplayer Id','Product Line','Set Name','Product Name','Number','Rarity','Condition','Quantity','Add to Quantity','TCG Market Price','Your Price']],noId=[],skipP=0,ch=false;
   lstSay('Looking up TCGplayer product numbers…');
   for(var i=0;i<pk.length;i++){var c=pk[i];
-    if(c.cond=='Graded'||!CNAME[c.cond]){continue}var p=lstPrice(c);if(!(p>0)){skipP++;continue}
+    if(isItem(c)||c.cond=='Graded'||!CNAME[c.cond]){continue}var p=lstPrice(c);if(!(p>0)){skipP++;continue}
     var had=c.tp>0,id=await lstTp(c);if(id&&!had)ch=true;if(!id){noId.push(c.name);continue}
     out.push([id,GTL[lstGame(c)]||'',c.set||'',c.name,c.num||'','',CNAME[c.cond]+lstPrint(c),LSTQ[c.id]||c.qty,0,cv(c)!=null?'$'+(c.p).toFixed(2):'','$'+p.toFixed(2)]);
   }
@@ -2480,7 +2723,7 @@ function bnorm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[
 /* ---- Customer Search Mode: a searchable booth catalog of a vendor's chosen boxes ---- */
 var BOOTH=null,BIDLE=null,BTICK=null,BDRAFT=null;
 function boothUrl(slug,kiosk){return'https://deckdex.io/#booth/'+slug+(kiosk?'/kiosk':'')}
-function boothPrice(c,d){if(!d.prices)return null;var p=parseFloat(c.p),f=COND[c.cond];if(isNaN(p)||f==null)return null;return Math.round(p*f*(+d.pct||100))/100}
+function boothPrice(c,d){if(!d.prices)return null;if(parseFloat(c.vp)>0)return Math.round(parseFloat(c.vp)*100)/100;var p=parseFloat(c.p),f=COND[c.cond];if(isNaN(p)||f==null)return null;return Math.round(p*f*(+d.pct||100))/100}
 async function boothView(app,slug,kiosk){
   document.documentElement.classList.toggle('kiosk',!!kiosk);
   var fresh=!BOOTH||BOOTH.slug!==slug||!BOOTH.at||Date.now()-BOOTH.at>5000;
@@ -2489,9 +2732,9 @@ async function boothView(app,slug,kiosk){
   boothTick(slug);
   if(location.hash.slice(1).indexOf('booth/'+slug)!==0)return;
   var d=BOOTH.d;applyBrand(d&&d.name?{name:d.name,slug:d.slug,brand:d.brand}:null);
-  if(!d){app.innerHTML='<h1>Booth not found</h1><p class="sub">Check the link and try again.</p>';return}
+  if(!d){app.innerHTML='<h1>Booth Not Found</h1><p class="sub">Check the link and try again.</p>';return}
   if(!d.on){app.innerHTML='<div class="bclosed"><h1>'+esc(d.name)+'</h1><p class="sub">The booth catalog isn’t open right now. Ask a staff member for help finding a card.</p></div>'+(kiosk?boothExit():'');return}
-  app.innerHTML='<div class="booth"><div class="bhead"><h1>Looking for a card?</h1><p class="sub">Search everything '+esc(d.name)+' has in stock, including cards that aren’t on display.</p>'
+  app.innerHTML='<div class="booth"><div class="bhead"><h1>Looking for a Card?</h1><p class="sub">Search everything '+esc(d.name)+' has in stock, including cards that aren’t on display.</p>'
     +'<div class="bsearch"><input id="bq" type="search" placeholder="Search by card name or set" autocomplete="off" value="'+esc(BOOTH.q)+'" oninput="BOOTH.q=this.value;boothList()">'
     +'<select id="bso" onchange="BOOTH.sort=this.value;boothList()" aria-label="Sort">'+[['pd','Price: high to low'],['pa','Price: low to high'],['na','Name A–Z']].filter(function(o){return d.prices||o[0]=='na'}).map(function(o){return'<option value="'+o[0]+'"'+(BOOTH.sort==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'
     +'<p class="note" id="bn"></p></div><div class="bgrid" id="bgrid"></div><div id="bmod"></div>'+(kiosk?boothExit():'')+'</div>';
@@ -2516,12 +2759,12 @@ function boothList(){var g=$('#bgrid');if(!g)return;var l=boothCards(),n=$('#bn'
   if(n)n.textContent=BOOTH.q?(l.length?l.length+' match'+(l.length==1?'':'es'):'No matches. Try fewer words, or ask a staff member.'):tot?tot+' card'+(tot==1?'':'s')+' to browse':'No cards to browse yet.';
   if(!tot&&!BOOTH.q){g.innerHTML='<div class="empty">'+(U&&VEND&&VEND.slug===BOOTH.slug?'Customers can\u2019t see any cards yet. On the Account tab, under Customer Search Mode, tick boxes that have cards in them and tap Save. Cards you add to those boxes later show up here within a minute.':'This shop hasn\u2019t added any cards yet. Ask a staff member for help finding a card.')+'</div>';return}
   g.innerHTML=l.slice(0,240).map(function(c){return'<button class="btile" onclick="boothOpen('+c.i+')">'+(boothImg(c)?'<img src="'+esc(boothImg(c))+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="bnoimg"></span>')
-    +'<b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small><span class="bmeta"><span class="chip">'+esc(c.cond||'')+'</span>'+(+c.qty>1?'<span>×'+esc(c.qty)+'</span>':'')+(c.bp!=null?'<span class="bpr">'+fmt(c.bp)+'</span>':'')+'</span></button>'}).join('')
+    +'<b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small><span class="bmeta"><span class="chip">'+esc(kindChip(c)||'')+'</span>'+(+c.qty>1?'<span>×'+esc(c.qty)+'</span>':'')+(c.bp!=null?'<span class="bpr">'+fmt(c.bp)+'</span>':'')+'</span></button>'}).join('')
     +(l.length>240?'<p class="note">Showing the first 240. Search to narrow it down.</p>':'');
 }
 function boothOpen(i){var c=(BOOTH.d.cards||[])[i],m=$('#bmod');if(!c||!m)return;var big=+c.tp>0?TCGI+c.tp+'_in_1000x1000.jpg':(c.imh||hiImg(c.img)||c.img||'');
   m.innerHTML='<div class="bmodal" onclick="if(event.target==this)boothClose()"><div class="bcard" role="dialog" aria-label="'+esc(c.name)+'">'+(big?'<img src="'+esc(big)+'" alt="'+esc(c.name)+'" onerror="this.src=\''+esc(c.img||'')+'\'">':'')
-    +'<div><h2>'+esc(c.name)+'</h2><p class="sub">'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</p><p><span class="chip">'+esc(CNAME[c.cond]||c.cond||'')+'</span> '+(+c.qty>1?'×'+esc(c.qty)+' available':'1 available')+'</p>'
+    +'<div><h2>'+esc(c.name)+'</h2><p class="sub">'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</p><p><span class="chip">'+esc(CNAME[c.cond]||kindChip(c)||'')+'</span> '+(+c.qty>1?'×'+esc(c.qty)+' available':'1 available')+'</p>'
     +(c.bp!=null?'<p class="bbig">'+fmt(c.bp)+'</p>':'')+'<div class="bask"><b>Want this card?</b><span>Show this screen to a staff member. It’s in the box <b>'+esc(c.box||'')+'</b>.</span></div><button class="pri" onclick="boothClose()">Back to search</button></div></div></div>'}
 function boothClose(){var m=$('#bmod');if(m)m.innerHTML=''}
 // on the booth screen, go back to a fresh search after 90 seconds without a touch
@@ -2535,7 +2778,7 @@ function boothCtl(v){var el=$('#vbooth');if(!el)return;var bo=(v&&v.booth)||{};
   var mine=Object.keys(S.boxes).filter(function(i){return CODE.test(i)||isInv(i)});
   el.innerHTML='<b>Customer Search Mode</b><p class="note" style="margin:6px 0 10px">Keep your inventory boxes behind the counter or booth table and let customers search them. Pick the boxes to share, then put the booth screen on a tablet or let customers open the link on their own phones.</p>'
    +'<label class="btog"><input type="checkbox"'+(d.on?' checked':'')+' onchange="BDRAFT.on=this.checked"> <b>Customer Search Mode is on</b></label>'
-   +'<p class="note" style="margin:10px 0 6px">Boxes to share</p>'+(mine.length?'<div class="bboxes">'+mine.map(function(i){var b=S.boxes[i];return'<label><input type="checkbox"'+(d.boxes.indexOf(i)>-1?' checked':'')+' onchange="boothBox(\''+i+'\',this.checked)"> '+esc(b.name)+' <small>('+totals(b).t+' cards)</small></label>'}).join('')+'</div>':'<p class="note">Register a box first.</p>')
+   +'<p class="note" style="margin:10px 0 6px">Boxes to share</p>'+(mine.length?'<div class="bboxes">'+mine.map(function(i){var b=S.boxes[i];return'<label><input type="checkbox"'+(d.boxes.indexOf(i)>-1?' checked':'')+' onchange="boothBox(\''+i+'\',this.checked)"> '+esc(b.name)+' <small>('+totals(b).t+(b.cards.some(isItem)?' items':' cards')+')</small></label>'}).join('')+'</div>':'<p class="note">Register a box first.</p>')
    +'<label class="btog" style="margin-top:10px"><input type="checkbox"'+(d.prices?' checked':'')+' onchange="BDRAFT.prices=this.checked"> Show prices at <input type="number" min="1" max="500" value="'+d.pct+'" style="width:76px" onchange="BDRAFT.pct=parseFloat(this.value)||100">% of market</label>'
    +'<div class="row" style="margin-top:12px"><button class="pri" onclick="boothSave()">Save Customer Search Mode</button></div><p class="note" id="bsm" role="status"></p>'
    +(v.slug?'<div class="blinks"><p class="note" style="margin:0 0 6px">Booth link</p><div class="vperk"><code>deckdex.io/#booth/'+esc(v.slug)+'</code><button class="ghost" onclick="cp(\''+boothUrl(v.slug)+'\',this)">Copy</button></div>'
@@ -2561,7 +2804,7 @@ async function boothSave(){var m=$('#bsm'),d=BDRAFT,r;if(!d)return;if(m)m.textCo
 function boothSign(slug,name){
   var w=window.open('','_blank');if(!w)return;var url=boothUrl(slug);
   function write(svg){w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(name)+' booth sign</title><style>body{font-family:system-ui,sans-serif;text-align:center;margin:40px;color:#111}h1{font-size:44px;margin:0 0 10px}p{font-size:22px;margin:6px 0}.qr svg{width:340px;height:340px;margin:26px auto 14px;display:block}.u{font-size:18px;color:#444}.pw{margin-top:30px;font-size:14px;color:#666}@media print{button{display:none}}</style></head><body>'
-    +'<h1>Looking for a card?</h1><p>Scan to search everything '+esc(name)+' has in stock.</p><div class="qr">'+(svg||'')+'</div><p class="u">'+esc(url.replace('https://',''))+'</p><p class="pw">Powered by Deck Dex</p><button onclick="print()" style="margin-top:20px;font-size:18px;padding:10px 22px">Print</button></body></html>');w.document.close()}
+    +'<h1>Looking for a Card?</h1><p>Scan to search everything '+esc(name)+' has in stock.</p><div class="qr">'+(svg||'')+'</div><p class="u">'+esc(url.replace('https://',''))+'</p><p class="pw">Powered by Deck Dex</p><button onclick="print()" style="margin-top:20px;font-size:18px;padding:10px 22px">Print</button></body></html>');w.document.close()}
   function go(){try{var q=qrcode(0,'M');q.addData(url);q.make();write(q.createSvgTag({cellSize:8,margin:2,scalable:true}))}catch(e){write('')}}
   qrLib().then(function(ok){ok?go():write('')});
 }
@@ -2659,7 +2902,7 @@ var SETOPEN=false;
 function sortBar(){var el=$('#sortp'),b=cur(),id=location.hash.slice(1);if(!el||!b)return;
   var g=gameOf(b),opts=boxOpts(g,($('#mvto')||{}).value),sc=selCount();
   if(!b.cards.length){el.innerHTML=LASTMV&&LASTMV.src==id?'<div class="card sortp"><p class="note" style="margin:0">'+LASTMV.msg+' <button class="linkish" onclick="undoMove()">Undo</button></p><p class="note" style="margin:8px 0 0">Everything is sorted. Import more cards above when you need to.</p></div>':'';return}
-  var h='<div class="card sortp"><b class="vh">Sort into boxes</b>';
+  var h='<div class="card sortp"><b class="vh">Sort Into Boxes</b>';
   if(LASTMV&&LASTMV.src==id)h+='<p class="note sdone">'+LASTMV.msg+' <button class="linkish" onclick="undoMove()">Undo</button></p>';
   if(!opts){h+='<p class="note" style="margin:8px 0 0">You don’t have a '+GSHORT[g]+' box to sort into yet. '+(VEND&&VEND.paid?'Register a Deck Dex Box, or make a QR code tag in the Vendor Dashboard.':'Register a Deck Dex Box first.')+'</p></div>';el.innerHTML=h;return}
   h+='<p class="note" style="margin:6px 0 10px">Tick cards in the list, or use search, filters and the quick picks, then move them into a box.</p>'
@@ -2680,7 +2923,7 @@ function moveBar(){var el=$('#movep'),id=location.hash.slice(1),b=cur();if(!el||
   var g=gameOf(b),sc=selCount();
   var others=Object.keys(S.boxes).filter(function(i){var x=S.boxes[i];return i!==id&&CODE.test(i)&&(!x.cards.length||gameOf(x)==g)});
   var opts='<option value="__inv">Unsorted '+GSHORT[g]+' inventory</option>'+others.map(function(i){var x=S.boxes[i];return'<option value="'+i+'">'+esc(x.name)+' ('+totals(x).t+')</option>'}).join('');
-  var h='<div class="card sortp"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b class="vh">Move cards</b>'+(MVOPEN?'':'<button onclick="MVOPEN=true;list();moveBar()">Choose cards</button>')+'</div>';
+  var h='<div class="card sortp"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b class="vh">Move Cards</b>'+(MVOPEN?'':'<button onclick="MVOPEN=true;list();moveBar()">Choose cards</button>')+'</div>';
   if(LASTMV&&LASTMV.src==id)h+='<p class="note sdone">'+LASTMV.msg+' <button class="linkish" onclick="undoMove()">Undo</button></p>';
   if(!MVOPEN){el.innerHTML=h+'<p class="note" style="margin:6px 0 0">Send cards back to your unsorted inventory, or straight to another box.</p></div>';return}
   h+='<p class="note" style="margin:6px 0 10px">Tick the cards in the list below (or use <b>Select all shown</b> with search and filters), choose where they go, then tap <b>Move</b>.</p>'
@@ -2695,32 +2938,34 @@ function posCardAcct(v){return'<div class="vhow"><b>Point of sale</b><p class="n
 function invCard(){return'<div class="vhow"><b>Your inventory</b><p class="note" style="margin:6px 0 10px">Import your whole inventory from a CSV, then sort it into your Deck Dex Boxes by set, value or card by card.</p><a class="btn sec" href="#inventory">Import and sort inventory</a></div>'}
 /* ---- Point of sale (Deck Dex Pro): sells straight out of the boxes, live across devices ---- */
 var POS={cart:[],q:'',tab:'sell',dt:'$',dv:'',method:'cash',note:'',busy:false,done:null,msg:'',day:null,sales:null,cust:null,cq:'',newc:false,rest:'cash'};
-var PMN={cash:'Cash',card:'Card',other:'Other',credit:'Store credit'};
+var PMN={cash:'Cash',card:'Card',other:'Other',credit:'Store credit',stripe:'QR code (Stripe)',ebay:'eBay',tcgplayer:'TCGplayer',online:'Online sale'};
 var POSPCT=100;try{POSPCT=parseFloat(localStorage.getItem('pkbox:pospct'))||100}catch(e){}
 function posBoxes(){return Object.keys(S.boxes).filter(function(i){return CODE.test(i)||isInv(i)})}
 function posInCart(box,id){var n=0;POS.cart.forEach(function(l){if(l.box==box&&l.card==id)n+=l.qty});return n}
 function posCard(box,id){var b=S.boxes[box];return b&&b.cards.filter(function(c){return c.id==id})[0]}
-function posPrice(c){var v=cv(c);return v==null?0:Math.round(v*POSPCT)/100}
+function posPrice(c){if(hasVp(c))return c.vp;var v=cv(c);return v==null?0:Math.round(v*POSPCT)/100}
 function posView(app){
-  if(!U){app.innerHTML='<h1>Point of sale</h1><p class="sub">Sign in to your vendor account to sell from your boxes.</p><a class="btn pri" href="#account">Sign in</a>';return}
+  if(!U){app.innerHTML='<h1>Point of Sale</h1><p class="sub">Sign in to your vendor account to sell from your boxes.</p><a class="btn pri" href="#account">Sign in</a>';return}
   if(!app.querySelector('.pos'))app.innerHTML='<p class="note">Loading…</p>';
   myVendor().then(function(v){if(location.hash.slice(1)!='pos')return;
-    if(!v||!v.pro){app.innerHTML='<h1>Point of sale</h1><p class="sub">Sell straight from your boxes. Every sale takes the cards out of their box right away, on every phone and tablet signed in to your shop.</p>'+proUp('The point of sale',!!(v&&v.paid))+(v&&v.paid?'':'<p class="note" style="margin-top:12px"><a href="#account">See vendor plans</a></p>');return}
-    liveOn();posDraw();custLoad().then(function(){if(POS.method=='credit')cartDraw()})})}
+    if(!v||!v.pro){app.innerHTML='<h1>Point of Sale</h1><p class="sub">Sell straight from your boxes. Every sale takes the cards out of their box right away, on every phone and tablet signed in to your shop.</p>'+proUp('The point of sale',!!(v&&v.paid))+(v&&v.paid?'':'<p class="note" style="margin-top:12px"><a href="#account">See vendor plans</a></p>');return}
+    liveOn();posDraw();custLoad().then(function(){if(POS.method=='credit')cartDraw()});posStripe()})}
+function posStripe(){sb.rpc('my_shop').then(function(r){POS.sready=!!(r&&r.data&&r.data.ready);POS.slink=true;if(POS.method=='stripe')cartDraw()},function(){})}
 function posDraw(){var app=$('#app');if(!app||location.hash.slice(1)!='pos')return;
   var keepQ=document.activeElement&&document.activeElement.id=='posq';
-  var h='<a class="back" href="#vendor/sell">← Sell</a><div class="pos"><div class="postop"><h1>Point of sale</h1><div class="vint" role="tablist"><button class="'+(POS.tab=='sell'?'on':'')+'" onclick="POS.tab=\'sell\';posDraw()">Sell</button><button class="'+(POS.tab=='sales'?'on':'')+'" onclick="POS.tab=\'sales\';posDraw();salesLoad()">Sales</button></div></div>';
+  var h='<a class="back" href="#vendor/sell">← Sell</a><div class="pos"><div class="postop"><h1>Point of Sale</h1><div class="vint" role="tablist"><button class="'+(POS.tab=='sell'?'on':'')+'" onclick="POS.tab=\'sell\';posDraw()">Sell</button><button class="'+(POS.tab=='sales'?'on':'')+'" onclick="POS.tab=\'sales\';posDraw();salesLoad()">Sales</button></div></div>';
+  if(POS.qr)h+=qrModal();
   if(POS.tab=='sales'){h+='<div id="sales"><p class="note">Loading sales…</p></div></div>';app.innerHTML=h;if(POS.sales)salesDraw();return}
-  if(POS.done){var d=POS.done;h+='<div class="card posdone" role="status"><b>Sale complete · '+fmt(d.total)+'</b><span class="note">'+d.n+' card'+(d.n==1?'':'s')+' · '+(d.credit?'Store credit '+fmt(d.credit)+(d.total-d.credit>0.004?' + '+PMN[d.rest]+' '+fmt(d.total-d.credit):'')+'. '+esc(d.cname)+' has '+fmt(d.bal)+' store credit left':PMN[d.method])+'. The cards are out of their boxes on every device.</span><div class="row" style="margin:6px 0 0"><button class="ghost" onclick="posRefund(\''+d.id+'\',1)">Refund this sale</button><button onclick="POS.done=null;posDraw()">Close</button></div></div>'}
-  h+='<div class="posgrid"><div class="posl"><input id="posq" class="posq" type="search" placeholder="Search your boxes for a card…" autocomplete="off" value="'+esc(POS.q)+'" oninput="POS.q=this.value;posRes()"><div id="posr"></div></div>'
+  if(POS.done){var d=POS.done;h+='<div class="card posdone" role="status"><b>Sale Complete · '+fmt(d.total)+'</b><span class="note">'+d.n+' card'+(d.n==1?'':'s')+' · '+(d.credit?'Store credit '+fmt(d.credit)+(d.total-d.credit>0.004?' + '+PMN[d.rest]+' '+fmt(d.total-d.credit):'')+'. '+esc(d.cname)+' has '+fmt(d.bal)+' store credit left':PMN[d.method])+'. The cards are out of their boxes on every device.</span><div class="row" style="margin:6px 0 0"><button class="ghost" onclick="posRefund(\''+d.id+'\',1)">Refund this sale</button><button onclick="POS.done=null;posDraw()">Close</button></div></div>'}
+  h+='<div class="posgrid"><div class="posl"><div class="posqr"><input id="posq" class="posq" type="search" placeholder="Search your boxes for a card…" autocomplete="off" value="'+esc(POS.q)+'" oninput="POS.q=this.value;posRes()"><button class="posupc" onclick="posScan()" title="Scan a UPC barcode">Scan UPC</button></div><div id="posr"></div></div>'
    +'<div class="posr"><div class="card cart" id="cart"></div></div></div></div>';
   app.innerHTML=h;posRes();cartDraw();if(keepQ||!POS.cart.length){var qi=$('#posq');if(qi&&!('ontouchstart' in window))qi.focus()}}
 function posRes(){var el=$('#posr');if(!el)return;var ws=bnorm(POS.q).split(' ').filter(Boolean);
   if(!ws.length){el.innerHTML='<p class="note">Type a card name, set or number. Results come from every box and your unsorted inventory.</p>';return}
-  var out=[];posBoxes().forEach(function(bid){var b=S.boxes[bid];b.cards.forEach(function(c){var t=' '+bnorm([c.name,c.set,c.num,b.name].join(' '))+' ';if(ws.every(function(w){return t.indexOf(w)>-1}))out.push({b:bid,c:c})})});
+  var out=[];posBoxes().forEach(function(bid){var b=S.boxes[bid];b.cards.forEach(function(c){var t=' '+bnorm([c.name,c.set,c.num,b.name,c.upc||''].join(' '))+' ';if(ws.every(function(w){return t.indexOf(w)>-1}))out.push({b:bid,c:c})})});
   out.sort(function(x,y){return(cv(y.c)||0)-(cv(x.c)||0)||cmpName(x.c,y.c)});
   el.innerHTML=out.length?out.slice(0,60).map(function(o){var c=o.c,left=c.qty-posInCart(o.b,c.id),pr=posPrice(c);
-    return'<div class="item posi">'+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small> <span class="chip">'+esc(c.cond)+'</span><small class="posbox">'+esc(S.boxes[o.b].name)+' · '+left+' left</small></div>'
+    return'<div class="item posi">'+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small> <span class="chip">'+esc(kindChip(c))+'</span><small class="posbox">'+esc(S.boxes[o.b].name)+' · '+left+' left</small></div>'
      +'<div class="posadd"><b>'+(pr?fmt(pr):'No price')+'</b><button class="pri" onclick="posAdd(\''+o.b+'\',\''+c.id+'\')"'+(left>0?'':' disabled')+'>Add</button></div></div>'}).join('')+(out.length>60?'<p class="note">Showing 60 of '+out.length+'. Add more words to narrow it down.</p>':'')
    :'<p class="note">No cards match. Check the spelling, or try the set name.</p>'}
 function posAdd(box,id){var c=posCard(box,id);if(!c)return;if(posInCart(box,id)>=c.qty)return;
@@ -2728,23 +2973,24 @@ function posAdd(box,id){var c=posCard(box,id);if(!c)return;if(posInCart(box,id)>
 function cartQty(i,d){var l=POS.cart[i];if(!l)return;var c=posCard(l.box,l.card),max=c?c.qty:0;l.qty=Math.max(0,Math.min(max,l.qty+d));if(!l.qty)POS.cart.splice(i,1);posRes();cartDraw()}
 function cartPrice(i,v){var l=POS.cart[i];if(!l)return;l.price=Math.max(0,Math.round((parseFloat(v)||0)*100)/100);cartTot()}
 function posTotals(){var sub=0;POS.cart.forEach(function(l){sub+=l.price*l.qty});sub=Math.round(sub*100)/100;var dv=parseFloat(POS.dv)||0,disc=POS.dt=='%'?sub*Math.min(100,dv)/100:dv;disc=Math.round(Math.min(sub,Math.max(0,disc))*100)/100;return{sub:sub,disc:disc,tot:Math.round((sub-disc)*100)/100}}
-function cartTot(){var t=posTotals(),e=$('#ctot');if(e)e.innerHTML='<div><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div>'+(t.disc?'<div><span>Discount</span><span>−'+fmt(t.disc)+'</span></div>':'')+'<div class="ctotal"><span>Total</span><span>'+fmt(t.tot)+'</span></div>';var b=$('#cgo');if(b)b.textContent='Complete sale – '+fmt(t.tot);crestDraw(t)}
+function cartTot(){var t=posTotals(),e=$('#ctot');if(e)e.innerHTML='<div><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div>'+(t.disc?'<div><span>Discount</span><span>−'+fmt(t.disc)+'</span></div>':'')+'<div class="ctotal"><span>Total</span><span>'+fmt(t.tot)+'</span></div>';var b=$('#cgo');if(b){b.textContent=POS.method=='stripe'?'Show QR code – '+fmt(t.tot):'Complete sale – '+fmt(t.tot);if(POS.method=='stripe')b.disabled=POS.busy||!POS.sready}crestDraw(t)}
 function crestDraw(t){var el=$('#crest');if(!el)return;var cu=custGet(POS.cust);if(!cu){el.innerHTML='';return}var use=Math.min(+cu.balance,t.tot),rest=Math.round((t.tot-use)*100)/100;
   el.innerHTML='<p class="note" style="margin:8px 0 6px">Uses '+fmt(use)+' of their store credit.'+(rest>0?' They pay the remaining '+fmt(rest)+' with:':'')+'</p>'+(rest>0?'<div class="vint" role="radiogroup" aria-label="Pay the rest with">'+[['cash','Cash'],['card','Card'],['other','Other']].map(function(m){return'<button role="radio" aria-checked="'+(POS.rest==m[0])+'" class="'+(POS.rest==m[0]?'on':'')+'" onclick="POS.rest=\''+m[0]+'\';crestDraw(posTotals())">'+m[1]+'</button>'}).join('')+'</div>':'')}
 function cartDraw(){var el=$('#cart');if(!el)return;var n=0;POS.cart.forEach(function(l){n+=l.qty});
   if(!POS.cart.length){el.innerHTML='<b class="vh">Cart</b><p class="note" style="margin:8px 0 0">Add cards from the search to start a sale.</p>'+(POS.msg?'<p class="note err">'+esc(POS.msg)+'</p>':'')+'<p class="note" style="margin:14px 0 0">Prices start at <input type="number" min="1" max="500" value="'+POSPCT+'" style="width:70px" onchange="POSPCT=parseFloat(this.value)||100;try{localStorage.setItem(\'pkbox:pospct\',POSPCT)}catch(e){};posRes()">% of market. You can change any price in the cart.</p>';return}
   var h='<div class="row" style="justify-content:space-between;align-items:center;margin:0 0 6px"><b class="vh">Cart · '+n+' card'+(n==1?'':'s')+'</b><button class="ghost" onclick="POS.cart=[];POS.msg=\'\';posRes();cartDraw()">Clear</button></div>';
-  h+=POS.cart.map(function(l,i){var c=posCard(l.box,l.card)||{name:'(gone)'};return'<div class="cline"><div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,c.cond].filter(Boolean).join(' · '))+'</small><small class="posbox">'+esc((S.boxes[l.box]||{}).name||'')+'</small></div>'
+  h+=POS.cart.map(function(l,i){var c=posCard(l.box,l.card)||{name:'(gone)'};return'<div class="cline"><div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,kindChip(c)].filter(Boolean).join(' · '))+'</small><small class="posbox">'+esc((S.boxes[l.box]||{}).name||'')+'</small></div>'
     +'<div class="qty"><button onclick="cartQty('+i+',-1)" aria-label="Fewer">−</button><b>'+l.qty+'</b><button onclick="cartQty('+i+',1)" aria-label="More">+</button></div>'
     +'<label class="cprice">$<input type="number" min="0" step="0.01" value="'+l.price.toFixed(2)+'" aria-label="Price each" oninput="cartPrice('+i+',this.value)"></label></div>'}).join('');
   h+='<div class="cdisc"><span>Discount</span><input type="number" min="0" step="0.01" value="'+esc(POS.dv)+'" placeholder="0" oninput="POS.dv=this.value;cartTot()"><select onchange="POS.dt=this.value;cartTot()"><option'+(POS.dt=='$'?' selected':'')+'>$</option><option'+(POS.dt=='%'?' selected':'')+'>%</option></select></div>'
    +'<div class="ctot" id="ctot"></div>'
-   +'<div class="vint pm" role="radiogroup" aria-label="Payment">'+[['cash','Cash'],['card','Card'],['other','Other'],['credit','Store credit']].map(function(m){return'<button role="radio" aria-checked="'+(POS.method==m[0])+'" class="'+(POS.method==m[0]?'on':'')+'" onclick="POS.method=\''+m[0]+'\';cartDraw()">'+m[1]+'</button>'}).join('')+'</div>'
+   +'<div class="vint pm" role="radiogroup" aria-label="Payment">'+[['cash','Cash'],['card','Card'],['stripe','QR pay'],['other','Other'],['credit','Credit']].map(function(m){return'<button role="radio" aria-checked="'+(POS.method==m[0])+'" class="'+(POS.method==m[0]?'on':'')+'" onclick="POS.method=\''+m[0]+'\';cartDraw()">'+m[1]+'</button>'}).join('')+'</div>'
    +(POS.method=='credit'?'<div class="custbox"><b class="vh">Customer</b>'+custPick('POS')+'<div id="crest"></div></div>':'')
+   +(POS.method=='stripe'?'<p class="note qrhint">'+(POS.sready?'The customer scans a QR code and pays on their own phone with Apple Pay, Google Pay or a card. The money goes to your Stripe account.':POS.slink?'Connect Stripe first: <a href="#orders">Online shop</a> → Settings → <b>Connect Stripe</b>.':'Checking your Stripe connection…')+'</p>':'')
    +'<input class="cnote" placeholder="Note (optional)" maxlength="200" value="'+esc(POS.note)+'" oninput="POS.note=this.value">'
    +'<button class="pri cgo" id="cgo" onclick="posSell()"'+(POS.busy?' disabled':'')+'></button><p class="note'+(POS.msg?' err':'')+'" role="status" id="cmsg">'+esc(POS.msg)+'</p>';
   el.innerHTML=h;cartTot();if(POS.method=='credit')custList('POS');if(POS.busy){var b=$('#cgo');if(b)b.textContent='Saving the sale…'}}
-async function posSell(){if(POS.busy||!POS.cart.length)return;POS.busy=true;POS.msg='';cartDraw();
+async function posSell(){if(POS.busy||!POS.cart.length)return;if(POS.method=='stripe')return posQR();POS.busy=true;POS.msg='';cartDraw();
   var t=posTotals(),items=POS.cart.map(function(l){return{box:l.box,card:l.card,qty:l.qty,price:l.price}}),n=0;POS.cart.forEach(function(l){n+=l.qty});
   var cu=POS.method=='credit'?custGet(POS.cust):null,use=cu?Math.min(+cu.balance,t.tot):0;
   if(POS.method=='credit'&&!cu){POS.busy=false;POS.msg='Choose the customer paying with store credit.';cartDraw();return}
@@ -2761,12 +3007,198 @@ async function posSell(){if(POS.busy||!POS.cart.length)return;POS.busy=true;POS.
   if(cu&&x.balance!=null)cu.balance=x.balance;
   POS.done={id:x.id,total:+x.total,n:n,method:POS.method=='credit'?POS.rest:POS.method,credit:x.credit?+x.credit:0,bal:x.balance!=null?+x.balance:0,cname:cu?cu.name:'',rest:POS.rest};POS.cart=[];POS.dv='';POS.note='';POS.q='';POS.sales=null;POS.cust=null;POS.cq='';
   await liveFetch(Object.keys(used));posDraw()}
-async function posRefund(id,fromDone){if(!confirm('Refund this sale? The cards go back into the boxes they came from.'))return;var r;
+async function posRefund(id,fromDone){var sale=(POS.sales&&POS.sales.rows||[]).find(function(x){return x.id==id})||(POS.done&&POS.done.id==id?POS.done:null),qr=sale&&sale.method=='stripe',r;
+  if(!confirm(qr?'Refund this sale? The money goes back to the customer\u2019s card or phone, and the cards go back into the boxes they came from.':'Refund this sale? The cards go back into the boxes they came from.'))return;
+  if(qr){try{r=await sb.functions.invoke('shop-vendor',{body:{action:'pos_refund',sale:id}})}catch(e){r={error:e}}
+    if(!(r&&r.data&&r.data.ok)){var e=(r&&r.data)||await fnErr(r)||{};alert(e.error=='stripe'?'Stripe couldn\u2019t refund it: '+(e.message||'unknown error'):'The refund didn\u2019t go through. Please try again.');return}}
   try{r=await sb.rpc('pos_refund_credit',{p_sale:id});if(r.error&&/pos_refund_credit|PGRST202|not find/i.test((r.error.code||'')+' '+(r.error.message||'')))r=await sb.rpc('pos_refund',{p_sale:id})}catch(e){r={error:e}}var x=r&&r.data;
   if(x&&x.credit)custLoad(true);
   if(r.error||!x||(x.status!='refunded'&&x.status!='already')){alert('The refund didn’t go through. Please try again.');return}
   if(fromDone)POS.done=null;POS.sales=null;await sync();if(POS.tab=='sales')salesLoad();else posDraw();
   if(x.missing&&x.missing.length)alert('Refunded. These cards couldn’t go back because their box is no longer in your account: '+x.missing.join(', '))}
+/* ---- point of sale: QR code payments (the customer pays on their own phone through the vendor's Stripe) ---- */
+var QRT=null;
+function qrModal(){var q=POS.qr;
+  var body=q.st=='start'?'<p class="note">Getting the payment ready…</p>'
+   :q.st=='short'?'<p><b>A card sold out before the payment finished.</b></p><p class="note">The customer’s payment was refunded automatically. Check the cart and try again.</p><button class="pri" onclick="qrClose()">Back to the cart</button>'
+   :q.st=='expired'?'<p><b>This QR code expired.</b></p><p class="note">The customer wasn’t charged. Tap Show QR code to make a new one.</p><button class="pri" onclick="qrClose()">Back to the cart</button>'
+   :q.st=='err'?'<p><b>'+esc(q.msg)+'</b></p><button class="pri" onclick="qrClose()">Back to the cart</button>'
+   :'<div class="qrbox" id="qrsvg">'+(q.svg||'<p class="note">Loading the QR code…</p>')+'</div><p class="note">Scan with a phone camera to pay with Apple Pay, Google Pay or a card.</p>'
+     +'<p class="qrwait" role="status"><span class="odot on"></span>'+(q.paying?'The customer is finishing their payment…':'Waiting for payment')+'</p>'
+     +'<div class="row qrbtns"><a class="qrl" href="sms:?&body='+encodeURIComponent('Pay '+fmt(q.total)+': '+q.url)+'">Text link</a><button class="ghost" onclick="cp(\''+esc(q.url)+'\',this)">Copy link</button><a class="qrl" href="'+esc(q.url)+'" target="_blank" rel="noopener">Type card here</a></div>'
+     +'<button class="danger" onclick="qrCancel()"'+(q.busy?' disabled':'')+'>Cancel payment</button>';
+  return'<div class="bmodal qrmod"><div class="card qrcard" role="dialog" aria-label="QR code payment"><b class="qrtot">'+fmt(q.total||0)+'</b><small class="note">'+(q.n||0)+' card'+(q.n==1?'':'s')+'</small>'+body+'</div></div>'}
+async function posQR(){if(POS.busy||!POS.cart.length||!POS.sready)return;var t=posTotals(),n=0;POS.cart.forEach(function(l){n+=l.qty});
+  if(t.tot<0.5){POS.msg='QR payments need a total of at least $0.50.';cartDraw();return}
+  POS.busy=true;POS.msg='';POS.qr={st:'start',total:t.tot,n:n};posDraw();await doPush();
+  var items=POS.cart.map(function(l){return{box:l.box,card:l.card,qty:l.qty,price:l.price}}),r;
+  try{r=await sb.functions.invoke('shop-vendor',{body:{action:'pos_start',items:items,discount:t.disc,note:POS.note}})}catch(e){r={error:e}}
+  POS.busy=false;var x=r&&r.data&&r.data.url?r.data:null;
+  if(!x){var e=(r&&r.data)||await fnErr(r)||{};
+    if(e.error=='short'){POS.qr=null;var c=posCard(e.box,e.card);POS.msg='Only '+e.have+' '+(c?c.name:'of that card')+' left. It may have just been sold on another device. The cart was updated.';await liveFetch([e.box]);POS.cart.forEach(function(l){var cc=posCard(l.box,l.card);l.qty=Math.min(l.qty,cc?cc.qty:0)});POS.cart=POS.cart.filter(function(l){return l.qty>0});posDraw();return}
+    POS.qr={st:'err',total:t.tot,n:n,msg:e.error=='no_stripe'?'Connect Stripe first: Online shop → Settings → Connect Stripe.':e.error=='not_pro'?'QR payments are part of Deck Dex Pro.':e.error=='too_small'?'QR payments need a total of at least $0.50.':e.error=='not_configured'?'Card payments aren’t set up on this site yet.':'Couldn’t start the payment'+(e.message?' ('+e.message+')':'')+'. Check your connection and try again.'};posDraw();return}
+  POS.qr={st:'wait',id:x.id,url:x.url,total:+x.total,n:n,used:items.map(function(i){return i.box})};posDraw();
+  qrLib().then(function(ok){if(!POS.qr||POS.qr.id!==x.id)return;POS.qr.svg=ok?qrSvg(x.url):'<p class="note">Couldn’t draw the QR code. Use Text link or Copy link instead.</p>';var el=$('#qrsvg');if(el)el.innerHTML=POS.qr.svg});
+  qrPoll(x.id)}
+function qrPoll(id){clearTimeout(QRT);QRT=setTimeout(async function(){if(!POS.qr||POS.qr.id!==id)return;var r;
+  try{r=await sb.rpc('pos_pay_status',{p_id:id})}catch(e){r={error:e}}var x=r&&r.data;if(!POS.qr||POS.qr.id!==id)return;
+  if(x&&x.status=='paid'){var q=POS.qr;POS.qr=null;POS.done={id:x.sale,total:+x.total,n:q.n,method:'stripe',credit:0,bal:0,cname:'',rest:POS.rest};POS.cart=[];POS.dv='';POS.note='';POS.q='';POS.sales=null;var u={};(q.used||[]).forEach(function(b){u[b]=1});await liveFetch(Object.keys(u));posDraw();return}
+  if(x&&(x.status=='short'||x.status=='expired')){POS.qr.st=x.status;if(x.status=='short'){var u2={};(POS.qr.used||[]).forEach(function(b){u2[b]=1});await liveFetch(Object.keys(u2));POS.cart.forEach(function(l){var cc=posCard(l.box,l.card);l.qty=Math.min(l.qty,cc?cc.qty:0)});POS.cart=POS.cart.filter(function(l){return l.qty>0})}posDraw();return}
+  if(x&&x.status=='canceled'&&!POS.qr.paying){POS.qr=null;posDraw();return}
+  qrPoll(id)},2000)}
+async function qrCancel(){var q=POS.qr;if(!q||!q.id){POS.qr=null;posDraw();return}q.busy=true;posDraw();var r;
+  try{r=await sb.functions.invoke('shop-vendor',{body:{action:'pos_cancel',id:q.id}})}catch(e){r={error:e}}
+  if(!POS.qr||POS.qr.id!==q.id)return;q.busy=false;var x=r&&r.data;
+  if(x&&x.status=='paying'){q.paying=true;posDraw();return}
+  if(x&&x.status=='paid'){qrPoll(q.id);return}
+  clearTimeout(QRT);POS.qr=null;posDraw()}
+function qrClose(){clearTimeout(QRT);POS.qr=null;posDraw()}
+// the customer's phone, after paying: deckdex.io/#paid/<id>/<token>
+async function paidView(app,id,tok){app.innerHTML='<p class="note">Checking your payment…</p>';var p=null,tries=0;
+  while(tries++<8){try{var r=await sb.rpc('pos_pay_public',{p_id:id,p_token:tok});p=r.error?null:r.data}catch(e){p=null}if(!p||p.status!='pending')break;await new Promise(function(ok){setTimeout(ok,1500)})}
+  if(location.hash.slice(1).indexOf('paid/'+id)!==0)return;
+  if(p&&p.slug){try{var br=await sb.rpc('shop_brand',{s:p.slug});applyBrand(br.error?null:br.data)}catch(e){}}else applyBrand(null);
+  if(!p){app.innerHTML='<div class="shdone"><h1>Payment Not Found</h1><p class="sub">Check with the shop. Your receipt from Stripe is in your email if you paid.</p></div>';return}
+  var m={paid:['Payment Received. Thank You!','You paid '+fmt(+p.total)+' to '+p.shop+'. Show this screen to the seller. Your receipt is in your email.'],
+    pending:['Finishing Your Payment…','This page will update in a moment.'],
+    short:['A Card Sold Out','Your payment was refunded. Please ask the seller. Refunds can take 5 to 10 days to show.'],
+    canceled:['This Payment Was Canceled','The seller canceled it. If you were charged, it will be refunded.'],
+    expired:['This Payment Link Expired','You weren’t charged. Ask the seller for a new QR code.']}[p.status]||['Payment',''];
+  app.innerHTML='<div class="shdone paidv"><span class="odot'+(p.status=='paid'?' on':'')+'"></span><h1>'+esc(m[0])+'</h1><p class="sub">'+esc(m[1])+'</p>'+(p.status=='paid'?'<p class="bbig">'+fmt(+p.total)+'</p>':'')+(p.slug?'<a class="btn" href="#shop/'+esc(p.slug)+'">Visit '+esc(p.shop)+'</a>':'')+'</div>';
+  if(p.status=='pending')setTimeout(function(){if(location.hash.slice(1).indexOf('paid/'+id)===0)paidView(app,id,tok)},4000)}
+/* ---- import a sales report from eBay, TCGplayer or another app: take the sold cards out of their boxes ---- */
+var SI=null;
+var SICOL={label:['custom label','custom label (sku)','custom label sku','sku','custom sku'],tp:['tcgplayer id','tcgplayer product id','product id'],
+  name:['product name','card name','name','item name'],title:['item title','title','listing title'],set:['set','set name','expansion','edition'],num:['number','card number','collector number'],
+  cond:['condition','item condition'],qty:['order quantity','quantity sold','qty sold','sold quantity','item quantity','quantity','qty'],each:['sold for','price','item price','sale price','sold price','unit price'],total:['total price','item total','item subtotal','total'],
+  order:['order number','order #','order id','order no','sales record number','order'],buyer:['ship to name','buyer name','recipient name','recipient','buyer','buyer username','buyer user id'],
+  a1:['ship to address 1','address 1','address1','shipping address 1','street 1','ship to street'],a2:['ship to address 2','address 2','address2','shipping address 2','street 2'],city:['ship to city','city','shipping city'],
+  st:['ship to state','state','shipping state','ship to province','province'],zip:['ship to zip','ship to postal code','postal code','zip','zip code','shipping zip']};
+function siCond(t){t=String(t||'').toLowerCase();if(!t)return'';if(/^nm\b|near mint|mint/.test(t))return'NM';if(/^lp\b|lightly|excellent/.test(t))return'LP';if(/^mp\b|moderately|good/.test(t))return'MP';if(/^hp\b|heavily|played|poor/.test(t))return/heav/.test(t)||/^hp/.test(t)?'HP':'MP';if(/damag|^dmg/.test(t))return'DMG';return''}
+function siNum(x){x=String(x||'').split('/')[0].trim().toLowerCase().replace(/^#/,'');return x.replace(/^0+(?=\w)/,'')}
+function siMoney(x){var n=parseFloat(String(x||'').replace(/[^0-9.\-]/g,''));return isNaN(n)?null:n}
+function siView(app){proGate(app,'salesimport','Import Sales','Take cards sold on eBay, TCGplayer or another app out of your boxes in one go, with a pick list by box.').then(function(v){if(!v)return;SI=SI||{step:'pick'};siDraw()})}
+function siDraw(){var app=$('#app');if(!app||location.hash.slice(1)!='salesimport')return;
+  var h='<a class="back" href="#vendor/sell">← Sell</a><div class="salesimportpg"><h1>Import Sales</h1>';
+  if(SI.step=='pick')h+='<p class="sub">Sold cards on eBay, TCGplayer or another app? Upload the sales or orders report. Deck Dex finds each card in your boxes, takes it out, and gives you a pick list showing which box every card is in.</p>'
+    +'<div class="card vtool"><div class="row"><button class="pri" onclick="siPick()">Choose a sales report (CSV)</button></div><input type="file" id="sif" accept=".csv,.txt,text/csv" hidden onchange="siFile(this)">'
+    +'<p class="note" id="sim" role="status">'+esc(SI.msg||'')+'</p>'+howTo(['<b>eBay:</b> Seller Hub → Orders → <b>Download report</b> (Orders report). Cards you listed with Deck Dex’s <b>List for sale</b> file match exactly, box and all.','<b>TCGplayer:</b> Seller Portal → Orders → select the orders → <b>Export Pull Sheet</b> or <b>Export Order List</b>.','Other apps: any CSV with the card name (or listing title) and quantity works. Set, number, condition, price and order number help.','Check the matches, change any that are wrong, and tap <b>Take cards out of boxes</b>. Each order is saved as a sale you can refund from the point of sale.'])+'</div>';
+  else if(SI.step=='review')h+=siReview();
+  else if(SI.step=='done')h+=siDone();
+  app.innerHTML=h+'</div>'}
+function siPick(){var f=$('#sif');if(f){f.value='';f.click()}}
+function siFile(inp){var file=inp.files&&inp.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){siLoad(String(rd.result),file.name)};rd.readAsText(file)}
+async function siLoad(text,fname){var rows=parseCSV(text).filter(function(r){return r.some(function(x){return String(x).trim()})}),hi=-1,map={};
+  for(var i=0;i<Math.min(rows.length,8)&&hi<0;i++){var hd=rows[i].map(function(x){return String(x).trim().toLowerCase().replace(/\s+/g,' ')});
+    if(SICOL.name.concat(SICOL.title,SICOL.label).some(function(k){return hd.indexOf(k)>-1})){hi=i;Object.keys(SICOL).forEach(function(k){for(var j=0;j<SICOL[k].length;j++){var x=hd.indexOf(SICOL[k][j]);if(x>-1){map[k]=x;break}}})}}
+  if(hi<0){SI={step:'pick',msg:'Couldn’t find a card name, listing title or Custom label column in that file. Check it’s a sales or orders report.'};siDraw();return}
+  var src=/ebay/i.test(fname)||map.label!=null&&map.title!=null?'ebay':/tcg/i.test(fname)||map.tp!=null||rows[hi].join(' ').toLowerCase().indexOf('product line')>-1?'tcgplayer':'online';
+  var g=function(r,k){return map[k]!=null?String(r[map[k]]==null?'':r[map[k]]).trim():''},lines=[],ord='';
+  rows.slice(hi+1).forEach(function(r){var nm=g(r,'name'),ti=g(r,'title'),lb=g(r,'label');if(!nm&&!ti&&!lb)return;
+    var q=parseInt(g(r,'qty'))||1,each=siMoney(g(r,'each')),tot=siMoney(g(r,'total'));if(each==null&&tot!=null)each=Math.round(tot/q*100)/100;
+    var o=g(r,'order')||ord;if(g(r,'order'))ord=g(r,'order');
+    lines.push({name:nm,title:ti,label:lb,tp:g(r,'tp'),set:g(r,'set'),num:g(r,'num'),cond:siCond(g(r,'cond'))||siCond((ti.match(/\b(NM|LP|MP|HP|DMG)\b/)||[])[0]),qty:q,price:each,order:o,
+      buyer:g(r,'buyer'),addr:[g(r,'a1'),g(r,'a2'),[g(r,'city'),g(r,'st'),g(r,'zip')].filter(Boolean).join(' ')].filter(Boolean)})});
+  if(!lines.length){SI={step:'pick',msg:'No sold cards found in that file.'};siDraw();return}
+  // which orders were already imported (sale notes say "eBay order 12-345")
+  var seen={};try{var since=new Date(Date.now()-120*864e5).toISOString(),r=await sb.from('sales').select('*').gte('created_at',since);(r.data||[]).forEach(function(s){if(!s.refunded_at&&s.note)seen[s.note]=1})}catch(e){}
+  var left={};siCands().forEach(function(c){left[c.box+'|'+c.id]=c.qty});
+  lines.forEach(function(l){l.cands=siMatch(l).slice(0,8);var best=l.cands[0];
+    l.dup=!!(l.order&&seen[(src=='ebay'?'eBay':src=='tcgplayer'?'TCGplayer':'Online')+' order '+l.order]);
+    l.pick=best&&(best.s>=40||l.cands.length==1&&best.s>=30)?siFree(l.cands,left,l.qty):'';l.on=!!l.pick&&!l.dup;if(l.pick&&l.on)left[l.pick]-=l.qty});
+  SI={step:'review',src:src,file:fname,lines:lines};siDraw()}
+function siCands(){var out=[];Object.keys(S.boxes).forEach(function(id){if(!CODE.test(id)&&!isInv(id))return;(S.boxes[id].cards||[]).forEach(function(c){if(+c.qty>0)out.push({box:id,id:c.id,c:c,qty:+c.qty})})});return out}
+function siFree(cands,left,q){for(var i=0;i<cands.length;i++){var k=cands[i].box+'|'+cands[i].id;if(cands[i].s>=cands[0].s-5&&left[k]>=q)return k}return cands[0].box+'|'+cands[0].id}
+function siMatch(l){var nm=bnorm(l.name),ti=' '+bnorm(l.title)+' ',st=bnorm(l.set),nu=siNum(l.num),out=[];
+  var lb=/^DD-/i.test(l.label)?l.label.slice(3):'';
+  siCands().forEach(function(x){var c=x.c,s=0;
+    if(lb&&lb==x.box+'-'+c.id)s=100;
+    else{if(l.tp&&+c.tp>0&&String(+c.tp)==String(+l.tp))s=70;
+      var cn=bnorm(c.name);if(!s){if(nm){if(cn==nm)s=40;else if(nm.indexOf(cn)>-1||cn.indexOf(nm)>-1)s=30;else return}else if(l.title){if(cn.split(' ').every(function(w){return ti.indexOf(' '+w+' ')>-1}))s=30;else return}else return}
+      var cnu=siNum(c.num);if(nu&&cnu){s+=nu==cnu?20:-30}else if(!nu&&cnu&&l.title&&(ti.indexOf(' '+cnu+' ')>-1||ti.indexOf(' '+String(c.num||'').toLowerCase()+' ')>-1))s+=12;
+      var cs=bnorm(c.set);if(cs&&(st?cs==st:ti.indexOf(' '+cs+' ')>-1))s+=10;
+      if(l.cond)s+=(c.cond||'NM')==l.cond?8:-6}
+    out.push({box:x.box,id:c.id,c:c,qty:x.qty,s:s})});
+  return out.sort(function(a,b){return b.s-a.s||b.qty-a.qty})}
+function siLabel(x){var c=x.c;return c.name+' · '+[c.set,c.num&&'#'+c.num,kindChip(c)].filter(Boolean).join(' · ')+' — '+ordBox(x.box)+' ('+x.qty+' left)'}
+function siReview(){var L=SI.lines,on=L.filter(function(l){return l.on&&l.pick}),n=0,miss=L.filter(function(l){return!l.pick}).length,dup=L.filter(function(l){return l.dup}).length;on.forEach(function(l){n+=l.qty});
+  var h='<p class="sub">'+esc(SI.file)+' · '+L.length+' line'+(L.length==1?'':'s')+' from '+({ebay:'eBay',tcgplayer:'TCGplayer',online:'another app'})[SI.src]+'. Check each match, then take the cards out of their boxes.</p>'
+   +(miss?'<p class="note err">'+miss+' line'+(miss==1?'':'s')+' couldn’t be matched for sure. Pick the card or leave it skipped.</p>':'')+(dup?'<p class="note err">'+dup+' line'+(dup==1?' is':'s are')+' from orders you already imported, so '+(dup==1?'it’s':'they’re')+' unticked.</p>':'');
+  h+='<div class="silist">'+L.map(function(l,i){var who=[l.order&&'Order '+l.order,l.buyer].filter(Boolean).join(' · ');
+    return'<div class="card siline'+(l.on&&l.pick?'':' off')+'"><label class="sion"><input type="checkbox"'+(l.on&&l.pick?' checked':'')+(l.pick?'':' disabled')+' onchange="SI.lines['+i+'].on=this.checked;siDraw()"></label><div class="sit"><b>'+l.qty+'× '+esc(l.name||l.title||l.label)+'</b><small>'+esc([l.set,l.num&&'#'+l.num,l.cond,l.price!=null?fmt(l.price)+' each':'',who].filter(Boolean).join(' · '))+(l.dup?' · <b>already imported</b>':'')+'</small>'
+      +'<select onchange="SI.lines['+i+'].pick=this.value;SI.lines['+i+'].on=!!this.value;siDraw()" aria-label="Card in your boxes"><option value="">Skip this line</option>'+l.cands.map(function(x){var k=x.box+'|'+x.id;return'<option value="'+esc(k)+'"'+(l.pick==k?' selected':'')+'>'+esc(siLabel(x))+'</option>'}).join('')+'</select>'
+      +(!l.cands.length?'<small class="err">No card like this in your boxes.</small>':'')+'</div></div>'}).join('')+'</div>';
+  return h+'<div class="row sigo"><button class="pri" onclick="siGo(this)"'+(n?'':' disabled')+'>Take '+n+' card'+(n==1?'':'s')+' out of boxes</button><button class="ghost" onclick="SI={step:\'pick\'};siDraw()">Choose another file</button></div><p class="note" id="sim" role="status">'+esc(SI.msg||'')+'</p>'}
+async function siGo(btn){var L=SI.lines.filter(function(l){return l.on&&l.pick});if(!L.length)return;if(btn)btn.disabled=true;var m=$('#sim');if(m)m.textContent='Taking cards out of boxes…';await doPush();
+  var groups={},keys=[];L.forEach(function(l){var k=l.order||'(no order number)';if(!groups[k]){groups[k]={order:l.order,buyer:l.buyer,addr:l.addr,lines:[]};keys.push(k)}groups[k].lines.push(l)});
+  var res=[],used={};
+  for(var i=0;i<keys.length;i++){var g=groups[keys[i]],snaps=[],items=g.lines.map(function(l){var p=l.pick.split('|'),c=(S.boxes[p[0]].cards||[]).find(function(x){return x.id==p.slice(1).join('|')})||{};used[p[0]]=1;
+      snaps.push({name:c.name,set:c.set,num:c.num,cond:c.cond,boxname:ordBox(p[0])});
+      return{box:p[0],card:p.slice(1).join('|'),qty:l.qty,price:l.price!=null?l.price:(+c.p>0?Math.round(c.p*(COND[c.cond]||1)*100)/100:0)}}),r;
+    try{r=await sb.rpc('pos_sell_import',{p_items:items,p_source:SI.src,p_ref:g.order||''})}catch(e){r={error:e}}var x=r&&r.data;
+    res.push({g:g,items:items,snaps:snaps,ok:!!(x&&x.status=='sold'),st:x?x.status:'error',x:x,sale:x&&x.id})}
+  await liveFetch(Object.keys(used));try{await sync()}catch(e){}POS.sales=null;
+  SI={step:'done',src:SI.src,res:res};siDraw()}
+function siDone(){var ok=SI.res.filter(function(r){return r.ok}),bad=SI.res.filter(function(r){return!r.ok}),n=0;ok.forEach(function(r){r.items.forEach(function(i){n+=i.qty})});
+  var h='<p class="sub">Took '+n+' card'+(n==1?'':'s')+' out of your boxes for '+ok.length+' order'+(ok.length==1?'':'s')+'. Each order is saved as a sale; refund it from <a href="#pos">Point of sale</a> → Sales if it falls through.</p>';
+  if(bad.length)h+='<div class="card"><b>'+bad.length+' order'+(bad.length==1?'':'s')+' couldn’t be taken out</b>'+bad.map(function(r){return'<p class="note">'+esc(r.g.order||'Order')+': '+(r.st=='short'?'not enough of a card left in its box (it may have sold somewhere else).':r.st=='not_pro'?'needs Deck Dex Pro.':'something went wrong. Try importing it again.')+'</p>'}).join('')+'</div>';
+  if(ok.length)h+='<div class="row"><button class="pri" onclick="siPrint()">Print pick list</button></div>'+siPickHtml(false);
+  return h+'<div class="row" style="margin-top:14px"><button class="ghost" onclick="SI={step:\'pick\'};siDraw()">Import another report</button></div>'}
+// pick list: every card grouped by the box it came from (to pull them), then each order to pack
+function siPickHtml(print){var by={},names=[];SI.res.filter(function(r){return r.ok}).forEach(function(r){r.items.forEach(function(it,j){var c=r.snaps[j],b=c.boxname;if(!by[b]){by[b]=[];names.push(b)}by[b].push({c:c,q:it.qty,o:r.g.order})})});names.sort();
+  var h=(print?'<h2>Pull From Boxes</h2>':'<h2 class="sih">Pull From Boxes</h2>')+names.map(function(b){return'<div class="'+(print?'':'card ')+'sibox"><b>Box: '+esc(b)+'</b>'+by[b].map(function(x){return'<div class="sipk">'+(print?'<span class="cb"></span>':'')+'<b>'+x.q+'×</b> '+esc(x.c.name||'Card')+' <small>'+esc([x.c.set,x.c.num&&'#'+x.c.num,kindChip(x.c)].filter(Boolean).join(' · '))+'</small>'+(x.o?' <small>→ order '+esc(x.o)+'</small>':'')+'</div>'}).join('')+'</div>'}).join('');
+  h+=(print?'<h2>Pack Each Order</h2>':'<h2 class="sih">Pack Each Order</h2>')+SI.res.filter(function(r){return r.ok}).map(function(r){return'<div class="'+(print?'':'card ')+'siord"><b>'+esc(r.g.order?'Order '+r.g.order:'Order')+'</b>'+(r.g.buyer||r.g.addr.length?'<div class="note">'+[r.g.buyer].concat(r.g.addr).filter(Boolean).map(esc).join('<br>')+'</div>':'')+r.items.map(function(it,j){var c=r.snaps[j];return'<div class="sipk"><b>'+it.qty+'×</b> '+esc(c.name||'Card')+' <small>from '+esc(c.boxname)+'</small></div>'}).join('')+'</div>'}).join('');
+  return h}
+function siPrint(){var w=window.open('','_blank');if(!w)return;w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Pick list</title><style>body{font-family:system-ui,sans-serif;margin:32px;color:#111}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px;border-bottom:2px solid #111;padding-bottom:4px}.sibox,.siord{margin:0 0 14px;break-inside:avoid}.sibox>b,.siord>b{display:block;margin-bottom:4px}.sipk{padding:4px 0;border-bottom:1px solid #ddd}small{color:#555}.note{color:#333;margin:2px 0 6px;font-size:14px}.cb{display:inline-block;width:14px;height:14px;border:2px solid #111;border-radius:3px;margin-right:8px;vertical-align:-2px}@media print{button{display:none}}</style></head><body><h1>Pick List</h1><p class="note">'+new Date().toLocaleString()+'</p>'+siPickHtml(true)+'<button onclick="print()" style="margin-top:16px;font-size:16px;padding:8px 18px">Print</button></body></html>');w.document.close()}
+/* ---- UPC barcodes for sealed products: scan with the camera or a photo, look up the product name ---- */
+var ZXLIB='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js',UPCSCAN=null,ITUPC='',ITIMG='';
+function upcNorm(x){x=String(x||'').replace(/\D/g,'');if(x.length==13&&x[0]=='0')x=x.slice(1);return x}
+function upcOk(x){return/^\d{8}$|^\d{12,14}$/.test(x)}
+function zxLib(){return new Promise(function(ok){if(window.ZXing)return ok(true);var s=document.createElement('script');s.src=ZXLIB;s.onload=function(){ok(!!window.ZXing)};s.onerror=function(){ok(false)};document.head.appendChild(s)})}
+function bdOk(){return'BarcodeDetector' in window}
+var BDF=['upc_a','upc_e','ean_13','ean_8'];
+// open the scanner; done(code) gets a cleaned-up UPC
+function upcScan(done,title){upcClose();UPCSCAN={done:done,on:true};var m=document.createElement('div');m.id='upcm';m.className='bmodal upcmod';
+  m.innerHTML='<div class="card upccard" role="dialog" aria-label="Scan a UPC"><b>'+esc(title||'Scan the UPC Barcode')+'</b><div class="upcv"><video id="upcvid" playsinline muted></video><span class="upcaim"></span></div><p class="note" id="upcmsg">Hold the barcode inside the box. It scans by itself.</p>'
+   +'<div class="row upcbtn"><button class="ghost" onclick="upcPhoto()">Take a photo instead</button><button class="ghost" onclick="upcType()">Type the number</button><button onclick="upcClose()">Cancel</button></div><input type="file" id="upcf" accept="image/*" capture="environment" hidden onchange="upcFile(this)"></div>';
+  document.body.appendChild(m);upcLive()}
+async function upcLive(){var v=$('#upcvid'),msg=$('#upcmsg');if(!v)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){if(msg)msg.textContent='This browser can’t use the camera here. Take a photo of the barcode or type the number.';return}
+  try{
+    if(bdOk()){var st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if(!UPCSCAN){st.getTracks().forEach(function(t){t.stop()});return}UPCSCAN.stream=st;v.srcObject=st;await v.play();
+      var bd=new BarcodeDetector({formats:BDF});var tick=async function(){if(!UPCSCAN||!UPCSCAN.on)return;try{var r=await bd.detect(v);if(r&&r[0]&&upcFound(r[0].rawValue))return}catch(e){}UPCSCAN.t=setTimeout(tick,180)};tick();return}
+    if(!(await zxLib())){if(msg)msg.textContent='Couldn’t load the barcode reader. Take a photo of the barcode or type the number.';return}
+    var rd=new ZXing.BrowserMultiFormatReader();UPCSCAN.reader=rd;
+    rd.decodeFromVideoDevice(null,'upcvid',function(res){if(res&&UPCSCAN&&UPCSCAN.on)upcFound(res.getText())})}
+  catch(e){if(msg)msg.textContent='The camera isn’t available. Allow camera access, or take a photo of the barcode or type the number.'}}
+function upcFound(raw){var c=upcNorm(raw);if(!upcOk(c))return false;var d=UPCSCAN&&UPCSCAN.done;if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}upcClose();if(d)d(c);return true}
+function upcClose(){var s=UPCSCAN;UPCSCAN=null;if(s){s.on=false;clearTimeout(s.t);if(s.stream)s.stream.getTracks().forEach(function(t){t.stop()});if(s.reader)try{s.reader.reset()}catch(e){}}var m=$('#upcm');if(m)m.remove()}
+function upcPhoto(){var f=$('#upcf');if(f){f.value='';f.click()}}
+async function upcFile(inp){var file=inp.files&&inp.files[0],msg=$('#upcmsg');if(!file)return;if(msg)msg.textContent='Reading the barcode…';var code=null;
+  try{if(bdOk()){var bm=await createImageBitmap(file),r=await new BarcodeDetector({formats:BDF}).detect(bm);if(r&&r[0])code=r[0].rawValue}}catch(e){}
+  if(!code&&(await zxLib())){var u=URL.createObjectURL(file);try{var res=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u);code=res&&res.getText()}catch(e){}URL.revokeObjectURL(u)}
+  if(code&&upcFound(code))return;if(msg)msg.textContent='Couldn’t find a barcode in that photo. Try again closer, with the barcode flat and in focus, or type the number.'}
+function upcType(){var m=$('#upcmsg');if(!m)return;m.innerHTML='<span class="row" style="margin:0"><input id="upct" inputmode="numeric" placeholder="UPC number" style="flex:1"><button class="pri" onclick="var c=upcNorm($(\'#upct\').value);if(upcOk(c))upcFound(c);else $(\'#upct\').focus()">Use</button></span>';var t=$('#upct');if(t)t.focus()}
+// look a UPC up: your saved products first, then the shared UPC database
+async function upcLookup(code){var r;try{r=await sb.functions.invoke('upc-lookup',{body:{upc:code}})}catch(e){r={error:e}}
+  if(r&&r.data&&r.data.upc)return r.data;return{upc:code,found:false,err:!!(r&&r.error)}}
+// in the "Add a sealed product" form
+function itemScan(){upcScan(async function(code){ITUPC=code;ITIMG='';ITK=ITK=='graded'?'sealed':ITK;itemRedraw();var m=$('#iupm');if(m)m.textContent='UPC '+code+'. Looking it up…';
+  var p=await upcLookup(code);m=$('#iupm');var b=cur(),have=b&&b.cards.filter(function(x){return x.upc==code})[0];
+  if(p.found){var n=$('#in');if(n&&!n.value)n.value=p.name;ITIMG=p.image||'';if(m)m.textContent='Found: '+p.name+'. Check the name, add a price and tap Add item.'}
+  else if(m)m.textContent=p.err?'Couldn’t look up UPC '+code+' right now. Type the product name; Deck Dex remembers it for this UPC.':'UPC '+code+' isn’t in the database yet. Type the product name; Deck Dex remembers it for this UPC.';
+  if(have&&m)m.textContent+=' You already have '+have.qty+' in this box; adding more adds to that count.';
+  if(have){var n2=$('#in');if(n2)n2.value=have.name;var pp=$('#ip');if(pp&&have.vp)pp.value=have.vp}
+  var f=$('#iq');if(f)f.focus()},'Scan the Product’s UPC')}
+// point of sale: scan a sealed product to add it to the cart
+function posScan(){upcScan(function(code){var hit=null;posBoxes().forEach(function(bid){(S.boxes[bid].cards||[]).forEach(function(c){if(!hit&&c.upc==code&&c.qty-posInCart(bid,c.id)>0)hit={b:bid,c:c}})});
+  if(hit){posAdd(hit.b,hit.c.id);POS.msg='';cartDraw()}else{POS.msg='No item with UPC '+code+' is left in your boxes. Add it from a box’s “Add a sealed product” section first.';cartDraw()}},'Scan to Add to the Sale')}
+// Card Vendors page: the Deck Dex Pro overview video in a player on the page
+function proVideo(){var m=document.createElement('div');m.className='bmodal vidmod';m.id='vidm';
+  m.innerHTML='<div class="vidbox" role="dialog" aria-label="Deck Dex Pro overview video"><button class="vidx" onclick="proVideoClose()" aria-label="Close video">×</button><video src="deck-dex-pro-overview.mp4" poster="deck-dex-pro-overview.jpg" controls autoplay playsinline preload="metadata"></video></div>';
+  m.addEventListener('click',function(e){if(e.target===m)proVideoClose()});document.body.appendChild(m);document.addEventListener('keydown',proVideoKey)}
+function proVideoKey(e){if(e.key==='Escape')proVideoClose()}
+function proVideoClose(){var m=$('#vidm');if(m){var v=m.querySelector('video');if(v)v.pause();m.remove()}document.removeEventListener('keydown',proVideoKey)}
 /* sales history */
 function dayStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 async function salesLoad(){if(!POS.day)POS.day=dayStr(new Date());var p=POS.day.split('-'),a=new Date(+p[0],p[1]-1,+p[2]),b=new Date(+p[0],p[1]-1,+p[2]+1),r;
@@ -2805,7 +3237,7 @@ async function setLock(id,lock){var m=$('#lkm'),r;if(m)m.textContent=lock?'Locki
   try{r=await sb.rpc(lock?'lock_tag':'activate_tag',{c:id})}catch(e){r={error:e}}
   var d=r&&r.data;if(r.error||(d!='activated'&&d!='locked')){if(m)m.textContent=d=='not_admin'?'Only the seller account can do this.':d=='not_unclaimed'?'This box is already registered to someone.':'That didn\u2019t work. Please try again.';return}
   var app=$('#app'),back='<a class="back" href="#">← Collection</a>';
-  app.innerHTML=back+(lock?'<h1>Box locked</h1><p class="sub">Nobody can register this box until you activate it again.</p>':'<h1>Box activated</h1><p class="sub">The buyer can now tap this box with their phone to register it to their account. Don\u2019t register it yourself.</p>');
+  app.innerHTML=back+(lock?'<h1>Box Locked</h1><p class="sub">Nobody can register this box until you activate it again.</p>':'<h1>Box Activated</h1><p class="sub">The buyer can now tap this box with their phone to register it to their account. Don\u2019t register it yourself.</p>');
 }
 async function claim(id){
   var n=($('#bn').value||'').trim()||'My Deck Box',cm=$('#cm'),r;
