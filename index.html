@@ -2898,7 +2898,7 @@ var SUPPORT_EMAIL='support@deckdex.io';
 function supportMail(topic){var em=U&&U.email?U.email:'',vn=VEND&&VEND.name?VEND.name:'';
   var body='\n\n\n---\nPlease keep this so we can help faster:\n'+(em?'Account: '+em+'\n':'')+(vn?'Shop: '+vn+'\n':'')+'Topic: '+topic+'\nDevice: '+navigator.userAgent.replace(/\s+/g,' ').slice(0,180)+'\n';
   return'mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('Deck Dex Support: '+topic)+'&body='+encodeURIComponent(body)}
-function supportView(app){var topics=['Account or sign in','Deck Dex Box or QR tags','Cards, prices or scanning','Deck Dex Pro or billing','Online shop or payments','Something else'];
+function supportView(app){var topics=['Account or Sign In','Deck Dex Box or QR Tags','Cards, Prices or Scanning','Deck Dex Pro or Billing','Online Shop or Payments','Something Else'];
   app.innerHTML='<h1>Contact Support</h1><p class="sub">Questions, problems or ideas? Pick a topic and we’ll open an email to our support team. We’ll get back to you as soon as we&nbsp;can.</p>'
    +'<div class="card"><label class="l">What do you need help with?</label><div class="suptop">'+topics.map(function(t){return'<a class="btn sec" href="'+esc(supportMail(t))+'">'+esc(t)+'</a>'}).join('')+'</div>'
    +'<p class="note" style="margin:14px 0 0">Or email us directly at <a href="'+esc(supportMail('General'))+'">'+SUPPORT_EMAIL+'</a>.</p></div>'
