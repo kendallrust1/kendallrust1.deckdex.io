@@ -626,15 +626,17 @@ function fmt(n){return '$'+n.toFixed(2)}
 function totals(b){var n=0,v=0,pc=0;b.cards.forEach(function(c){n+=c.qty;var x=cv(c);if(x!=null){v+=x*c.qty;pc++}});return{u:b.cards.length,t:n,v:v,pc:pc}}
 
 // ---- card games ----
-var GAMES={pokemon:'Pok\u00e9mon',mtg:'Magic: The Gathering',onepiece:'One Piece',lorcana:'Disney Lorcana'},GSHORT={pokemon:'Pok\u00e9mon',mtg:'Magic',onepiece:'One Piece',lorcana:'Lorcana'},GCOL;
+var GAMES={pokemon:'Pok\u00e9mon',mtg:'Magic: The Gathering',onepiece:'One Piece',lorcana:'Disney Lorcana',ygo:'Yu-Gi-Oh!'},GSHORT={pokemon:'Pok\u00e9mon',mtg:'Magic',onepiece:'One Piece',lorcana:'Lorcana',ygo:'Yu-Gi-Oh!'},GCOL;
 function gameOf(b){if(b&&GAMES[b.game])return b.game;var c=b&&b.cards&&b.cards.filter(function(x){return GAMES[x.g]})[0];return c?c.g:'pokemon'}
 function isM(){return gameOf(cur())!='pokemon'}  // any game other than Pokémon (they share the same card model)
-var LCATS=['Character','Action','Item','Location','Other'],OCATS=['Leader','Character','Event','Stage','Other'];
+var LCATS=['Character','Action','Item','Location','Other'],OCATS=['Leader','Character','Event','Stage','Other'],YCATS=['Monster','Extra Deck','Spell','Trap','Other'];
 var GCFG={
   mtg:{cats:null,sortCat:'Card type (Creature, Instant, Land\u2026)',sortTy:'Color',labCat:'All card types',labTy:'All colors',setEx:'Bloomburrow',
     note:'Estimate uses the TCGplayer price (USD) reported by Scryfall for the finish chosen on each card (non-foil by default; pick foil or etched where it exists)'},
   lorcana:{cats:LCATS,sortCat:'Card type (Character, Action, Item\u2026)',sortTy:'Ink color',labCat:'All card types',labTy:'All inks',setEx:'The First Chapter',
     note:'Estimate uses the TCGplayer price (USD) reported by Lorcast for the finish chosen on each card (non-foil by default; pick foil where it exists)'},
+  ygo:{cats:YCATS,sortCat:'Card type (Monster, Spell, Trap\u2026)',sortTy:'Rarity',labCat:'All card types',labTy:'All rarities',setEx:'Legend of Blue Eyes White Dragon',
+    note:'Estimate uses the TCGplayer price (USD) reported by YGOPRODeck for each printing (every set and rarity is a separate printing)'},
   onepiece:{cats:OCATS,sortCat:'Card type (Leader, Character, Event\u2026)',sortTy:'Color',labCat:'All card types',labTy:'All colors',setEx:'Romance Dawn',
     note:'Estimate uses the market price (USD) reported by OPTCG API for each printing (parallel and alternate-art printings are separate cards)'}
 };
@@ -838,7 +840,7 @@ function list(){
   var cmds=mtg?rows.filter(function(c){return c.cmd}):[];if(cmds.length)rows=rows.filter(function(c){return !c.cmd});
   function row(c){
     var cb=mtg&&!isItem(c)?'<button class="ghost phbtn cmdbtn" onclick="setCmd(\''+c.id+'\')">'+(c.cmd?'Remove as Commander':'Set as Commander')+'</button> ':'';
-    return '<div class="item">'+(inv?'<input type="checkbox" class="selbox" aria-label="Select '+esc(c.name)+'"'+(SEL[c.id]?' checked':'')+' onchange="selTog(\''+c.id+'\',this.checked)">':'')+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num].filter(Boolean).join(' · '))+'</small>'+(isItem(c)?'':priced(c)?' <small>· ~'+fmt(cv(c))+' each</small>':'')+' <span class="chip'+(isItem(c)?' kchip':'')+'">'+esc(kindChip(c))+'</span> '+(canPhoto(c)?'<button class="ghost phbtn" onclick="photoPick(\''+c.id+'\')">'+(c.own?'Change photo':'Add photo')+'</button> ':'')+(isItem(c)?'<label class="vpin">Price $<input type="number" min="0" step="0.01" value="'+(hasVp(c)?c.vp.toFixed(2):'')+'" placeholder="0.00" aria-label="Your price for '+esc(c.name)+'" onchange="setVp(\''+c.id+'\',this.value)"></label> ':'')+(c.cat?'<span class="chip">'+esc(c.cat)+'</span> ':'')+(c.ty?'<span class="chip">'+esc(c.ty)+'</span> ':'')+prSel(c)+(cb?' '+cb:'')+'</div>'
+    return '<div class="item">'+(inv?'<input type="checkbox" class="selbox" aria-label="Select '+esc(c.name)+'"'+(SEL[c.id]?' checked':'')+' onchange="selTog(\''+c.id+'\',this.checked)">':'')+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&(c.g=='ygo'?c.num:'#'+c.num)].filter(Boolean).join(' · '))+'</small>'+(isItem(c)?'':priced(c)?' <small>· ~'+fmt(cv(c))+' each</small>':'')+' <span class="chip'+(isItem(c)?' kchip':'')+'">'+esc(kindChip(c))+'</span> '+(canPhoto(c)?'<button class="ghost phbtn" onclick="photoPick(\''+c.id+'\')">'+(c.own?'Change photo':'Add photo')+'</button> ':'')+(isItem(c)?'<label class="vpin">Price $<input type="number" min="0" step="0.01" value="'+(hasVp(c)?c.vp.toFixed(2):'')+'" placeholder="0.00" aria-label="Your price for '+esc(c.name)+'" onchange="setVp(\''+c.id+'\',this.value)"></label> ':'')+(c.cat?'<span class="chip">'+esc(c.cat)+'</span> ':'')+(c.ty?'<span class="chip">'+esc(c.ty)+'</span> ':'')+prSel(c)+(cb?' '+cb:'')+'</div>'
     +'<div class="qty"><button onclick="chg(\''+c.id+'\',-1)" aria-label="Fewer">−</button><b>'+c.qty+'</b><button onclick="chg(\''+c.id+'\',1)" aria-label="More">+</button></div>'
     +'<button class="ghost" onclick="rm(\''+c.id+'\')" aria-label="Remove">✕</button></div>'}
   el.innerHTML=fc+hint+(cmds.length?'<div class="cmdsec"><h3 class="cmdh">'+(cmds.length>1?'Commanders':'Commander')+'</h3>'+cmds.map(row).join('')+'</div>'+(rows.length?'<h3 class="cmdh deckh">The Deck</h3>':''):'')+rows.map(row).join('');
@@ -1054,7 +1056,7 @@ var IMA={
 };
 function hk(h){h=String(h||'').trim();return h=='#'?'number':h.toLowerCase().replace(/[^a-z0-9]+/g,'')}
 function impDetect(head){
-  var gm=gameOf(cur());IMF=gm=='mtg'?IMFM:gm=='pokemon'?IMF0:IMFX;
+  var gm=location.hash.slice(1)=='import'&&typeof IMPG!='undefined'&&GAMES[IMPG]?IMPG:gameOf(cur());IMF=gm=='mtg'?IMFM:gm=='pokemon'?IMF0:IMFX;
   var ks=head.map(hk),used={},m={};
   if(IMF!==IMF0)(IMF===IMFM?[['sid'],['code']]:[['code']]).forEach(function(f){IMA[f[0]].some(function(a){for(var i=0;i<ks.length;i++)if(ks[i]==a){m[f[0]]=i;used[i]=1;return true}return false})});
   IMF.forEach(function(f){if(m[f[0]]==null)m[f[0]]=-1});
@@ -1066,6 +1068,8 @@ function impDetect(head){
       return false;
     });
   })});
+  // Yu-Gi-Oh!: the rarity column picks the printing
+  if(gm=='ygo'&&m.pr<0){var ri=ks.indexOf('rarity');if(ri>-1&&!used[ri])m.pr=ri}
   return m;
 }
 function parseCSV(t){
@@ -1118,7 +1122,7 @@ function impItems(){
     var cs=g('cond');
     var pr=impPr(g('pr'))||impPrFromCond(cs);
     var ps=(g('pr')+' '+cs).toLowerCase();
-    if(IMP.g=='onepiece')pr='';
+    if(IMP.g=='onepiece'||IMP.g=='ygo')pr='';
     else if(IMP.mtg){pr=/etched/.test(ps)&&IMP.g=='mtg'?'etched':pr=='holo'||pr=='reverse'?'foil':pr=='normal'?'nonfoil':''}
     out.push({name:name,set:g('set'),num:num,qty:qty,cond:impCond(cs,IMP.def),pr:pr,code:g('code'),sid:g('sid'),prRaw:ps});
   });
@@ -1259,7 +1263,7 @@ function srchX(v,el){
     smartSearch(gm,v).then(function(l){return{list:l,total:l.length}}).then(function(r){
       if(n!=SQN)return;
       RES=r.list.slice(0,30).map(function(d){return{id:d.api,name:d.name,number:d.num,set:d.set,img:d.img,det:d}});
-      el.innerHTML=RES.length?RES.map(function(c,i){var d=c.det,pk=Object.keys(d.pv).sort(function(a,b){return PR_ORDER.indexOf(a)-PR_ORDER.indexOf(b)});return '<div class="item">'+(c.img?'<img class="th" src="'+esc(c.img)+'" data-hi="'+esc(d.imh||c.img)+'" data-hi2="'+esc(c.img)+'" alt="'+esc(c.name)+'" loading="lazy">':'')+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc(c.set)+(d.sc&&gm!='onepiece'?' ('+esc(String(d.sc).toUpperCase())+')':'')+' · #'+esc(c.number)+(pk.length?' · ~'+fmt(d.pv[pk[0]]):'')+'</small></div><button class="pri" onclick="pick('+i+')">Add</button></div>'}).join('')
+      el.innerHTML=RES.length?RES.map(function(c,i){var d=c.det,pk=Object.keys(d.pv).sort(function(a,b){return PR_ORDER.indexOf(a)-PR_ORDER.indexOf(b)});return '<div class="item">'+(c.img?'<img class="th" src="'+esc(c.img)+'" data-hi="'+esc(d.imh||c.img)+'" data-hi2="'+esc(c.img)+'" alt="'+esc(c.name)+'" loading="lazy">':'')+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc(c.set)+(d.sc&&gm!='onepiece'&&gm!='ygo'?' ('+esc(String(d.sc).toUpperCase())+')':'')+' · '+(gm=='ygo'?'':'#')+esc(c.number)+(pk.length?' · ~'+fmt(d.pv[pk[0]]):'')+'</small>'+(gm=='ygo'&&d.ty?' <span class="chip">'+esc(d.ty)+'</span>':'')+'</div><button class="pri" onclick="pick('+i+')">Add</button></div>'}).join('')
         +((r.total||0)>RES.length&&r.hint?'<div class="note">Showing '+RES.length+' of '+r.total+' printings. '+r.hint+'</div>':'')
         :'<div class="note">No matches. You can add it by hand instead.</div>';
     }).catch(function(){if(n==SQN)el.innerHTML='<div class="note">Search is unavailable right now. You can still add cards by hand.</div>'});
@@ -1403,6 +1407,35 @@ var PROV={
       return hit})}
   }
 };
+// Yu-Gi-Oh!: YGOPRODeck (https://ygoprodeck.com/api-guide/), reached through our own "ygo" edge function.
+// The function keeps a copy of each card picture in Supabase storage, because YGOPRODeck asks sites not to link its pictures directly.
+var YGF=SUPABASE_URL+'/functions/v1/ygo',YCODE=/^[A-Z0-9]{2,5}-[A-Z]{0,2}\d{2,3}[A-Z]?$/i;
+function yg(qs){return lim('yg',80).then(function(){return fetch(YGF+'?'+qs)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return Array.isArray(j.data)?j.data:[]})}
+function ygCat(t){t=String(t||'');if(/fusion|synchro|xyz|link/i.test(t))return'Extra Deck';if(/spell/i.test(t))return'Spell';if(/trap/i.test(t))return'Trap';if(/monster|token/i.test(t))return'Monster';return'Other'}
+// one card from YGOPRODeck becomes one entry per printing (set code + rarity)
+function ygDets(j){var id=String(j.id||''),img=YGF+'?img='+id,imh=YGF+'?img='+id+'&size=large',cat=ygCat(j.type),sets=Array.isArray(j.card_sets)&&j.card_sets.length?j.card_sets:[null];
+  return sets.map(function(x){var pv={},p=x?parseFloat(x.set_price):NaN;if(!(p>0)){var cp=(j.card_prices||[])[0]||{};if(!x)p=parseFloat(cp.tcgplayer_price)}if(p>0)pv.market=p;
+    var code=x?String(x.set_code||''):'',rar=x?String(x.set_rarity||''):'';
+    return{api:id+'|'+code+'|'+rar,name:j.name||'',base:j.name||'',set:x?String(x.set_name||''):'',sc:code.split('-')[0],num:code,img:img,imh:imh,cat:cat,ty:rar||'Common',pv:pv}})}
+function ygList(a){var l=[];a.forEach(function(j){l=l.concat(ygDets(j))});return l}
+PROV.ygo={
+  search:function(v){v=String(v||'').trim();var q=YCODE.test(v)?'code='+encodeURIComponent(v.toUpperCase()):'q='+encodeURIComponent(v);
+    return yg(q).then(function(a){var l=ygList(a);if(YCODE.test(v)){var f=l.filter(function(d){return d.num.toUpperCase()==v.toUpperCase()});if(f.length)l=f}
+      return{list:l,total:l.length,hint:'To narrow it down, type the set code printed under the picture, e.g. <i>LOB-EN001</i>.'}})},
+  price:async function(list,prog){var ids=[],got={},done=0;list.forEach(function(x){var id=String(x.api||'').split('|')[0];if(/^\d+$/.test(id)&&ids.indexOf(id)<0)ids.push(id)});
+    for(var i=0;i<ids.length;i+=40){var part=ids.slice(i,i+40);try{ygList(await yg('ids='+part.join(','))).forEach(function(d){got[d.api]=d})}catch(e){}done+=part.length;prog(Math.min(done,ids.length),ids.length)}
+    if(ids.length&&!Object.keys(got).length)throw new Error('YGOPRODeck unavailable');return got},
+  match:async function(items,prog){var jobs={},keys=[],hit=0,done=0;
+    items.forEach(function(it){var code=[it.num,it.code].map(function(x){return String(x||'').trim().toUpperCase()}).filter(function(x){return YCODE.test(x)})[0]||'';
+      var k=code?'code='+encodeURIComponent(code):'name='+encodeURIComponent(baseName(it.name));it.yk=k;it.ycode=code;if(!(k in jobs)){jobs[k]=null;keys.push(k)}});
+    for(var i=0;i<keys.length;i+=4){await Promise.all(keys.slice(i,i+4).map(async function(k){try{jobs[k]=ygList(await yg(k))}catch(e){jobs[k]=[]}prog(++done,keys.length)}))}
+    items.forEach(function(it){var l=jobs[it.yk]||[],raw=String(it.prRaw||'')+' '+String(it.name||'');
+      if(it.ycode)l=l.filter(function(d){return d.num.toUpperCase()==it.ycode});
+      else if(it.set){var f=l.filter(function(d){return setHit(d.set,it.set)});if(f.length)l=f}
+      if(l.length>1){var r=l.filter(function(d){return d.ty&&raw.toLowerCase().indexOf(d.ty.toLowerCase())>-1});if(r.length)l=r}
+      if(l.length==1||(it.ycode&&l.length)){it.det=l[0];hit++}});
+    return hit}
+};
 // ---- scan cards from photos ----
 // Text is read on the device with Tesseract.js (loaded only when someone scans). The app looks for the card
 // number / card ID and the largest text (usually the name), then looks those up in the game's card database
@@ -1469,6 +1502,7 @@ function clues(lines,band){
     .filter(function(l){return l.t.replace(/[^a-z]/gi,'').length>=3&&!NJUNK.test(l.t)}).sort(function(a,b){return b.h-a.h})
     .forEach(function(l){if(c.names.indexOf(l.t)<0&&c.names.length<5)c.names.push(l.t)});
   var fix=function(s){return String(s).replace(/[Oo]/g,'0').replace(/[Il|!]/g,'1').replace(/[S]/g,'5').replace(/[B]/g,'8')};
+  if((m=all.match(/\b([A-Z0-9]{3,4})\s*[-–—]\s*(EN|E|SP|DE|FR|IT|PT)?\s*([0-9OIlS]{3})\b/i)))c.ycode=(m[1]+'-'+(m[2]||'')+fix(m[3])).toUpperCase();
   if((m=all.match(/\b([A-Z]{1,3})\s?([0-9OIl]{2})\s*[-–—]\s*([0-9OIlS]{3})\b/)))c.id=(m[1].toUpperCase()+fix(m[2])+'-'+fix(m[3]));
   else if((m=all.match(/\bP\s*[-–—]\s*([0-9OIl]{3})\b/)))c.id='P-'+fix(m[1]);
   if((m=all.match(/\b([0-9OIl]{1,3})\s*\/\s*([0-9OIl]{2,3})\s*[^\w\n]{0,4}\s*EN\s*[^\w\n]{0,4}\s*([0-9]{1,2})\b/i))){c.num=fix(m[1]);c.tot=fix(m[2]);c.lset=m[3]}
@@ -1540,6 +1574,13 @@ async function scanFind(s,c){
     for(var i5=0;i5<tries.length&&i5<4;i5++){
       try{var r5=await lc('/cards/search?unique=prints&q='+encodeURIComponent(tries[i5]));if(!r5.ok)continue;lcList(await r5.json()).slice(0,60).forEach(function(k){var d=lcDet(k);put(d.api,d,c.num&&nnum(d.num)==nnum(c.num)?.6:0)})}catch(e){}
       if(Object.keys(out).length>=3&&i5>=1)break;
+    }
+  }else if(g=='ygo'){
+    var yc=[c.ycode,c.code,c.num,c.id].map(function(x){return String(x||'').toUpperCase()}).filter(function(x){return YCODE.test(x)})[0];
+    if(yc){try{ygList(await yg('code='+encodeURIComponent(yc))).forEach(function(d){put(d.api,d,d.num.toUpperCase()==yc?1:0)})}catch(e){}}
+    for(var i6=0;i6<tries.length&&i6<3;i6++){
+      try{ygList(await yg('q='+encodeURIComponent(tries[i6]))).slice(0,60).forEach(function(d){put(d.api,d,yc&&d.num.toUpperCase()==yc?1:0)})}catch(e){}
+      if(Object.keys(out).length>=3&&i6>=1)break;
     }
   }else if(g=='onepiece'){
     var db=await opLoad();
@@ -2162,6 +2203,7 @@ async function smartSearch(g,v,upd){var P=qParse(v);
     if(lset){var f4=l4.filter(function(d){return String(d.sc)==String(lset)});if(f4.length)l4=f4}
     if(P.num){var f5=l4.filter(function(d){return nnum(d.num)==nnum(P.num)});if(f5.length)l4=f5}
     return l4.slice(0,20)}
+  if(g=='ygo')return(await PROV.ygo.search(v)).list.slice(0,40);
   // One Piece: card IDs (OP01-120), set names and names are all matched on the device
   return(await PROV.onepiece.search(v)).list.slice(0,30)}
 /* ---- card lookup with market prices (trades and buying) ---- */
@@ -2207,7 +2249,7 @@ function pkRes(ctx){var P=pkObj(ctx),el=$('#pkr-'+ctx);if(!el)return;
     var price=d.loading?'<small>Getting price…</small>':a==null?'<small>No price found</small>':'<small><b>'+fmt(a)+'</b> market'+(P.cond!='NM'?' in '+P.cond:'')+'</small>';
     var off=ctx=='BUY'&&a!=null?'<small class="offer">You pay '+fmt(offer(a,'cash'))+' cash or '+fmt(offer(a,'credit'))+' credit</small>':'';
     var hi=d.imh||(P.g=='pokemon'?hiImg(d.img):d.img);
-    return'<div class="item">'+(d.img?'<img class="th" src="'+esc(d.img)+'" data-hi="'+esc(hi)+'" alt="'+esc(d.name)+'" loading="lazy">':'')+'<div class="t"><b>'+esc(d.name)+'</b><small>'+esc([d.set,d.num&&'#'+d.num].filter(Boolean).join(' · '))+'</small> '+sel+'<div class="pkp">'+price+off+'</div></div><button class="pri" onclick="pkAdd(\''+ctx+'\','+i+')">Add</button></div>'}).join('')}
+    return'<div class="item">'+(d.img?'<img class="th" src="'+esc(d.img)+'" data-hi="'+esc(hi)+'" alt="'+esc(d.name)+'" loading="lazy">':'')+'<div class="t"><b>'+esc(d.name)+'</b><small>'+esc([d.set,d.num&&(P.g=='ygo'?d.num:'#'+d.num)].filter(Boolean).join(' · '))+'</small> '+sel+(P.g=='ygo'&&d.ty?'<span class="chip">'+esc(d.ty)+'</span>':'')+'<div class="pkp">'+price+off+'</div></div><button class="pri" onclick="pkAdd(\''+ctx+'\','+i+')">Add</button></div>'}).join('')}
 function pkAdd(ctx,i){var P=pkObj(ctx),d=P.res[i];if(!d)return;var ks=prKeys(d),v=P.v[d.api]&&ks.indexOf(P.v[d.api])>-1?P.v[d.api]:(ks[0]||'');
   var L=ctx=='TR'?TR.get:BUY.lines,m=L.filter(function(x){return x.d.api==d.api&&x.v==v&&x.cond==P.cond&&x.ovr==null})[0];
   if(m)m.qty+=P.qty;else L.push({g:P.g,d:d,v:v,cond:P.cond,qty:P.qty,ovr:null});
@@ -2686,8 +2728,8 @@ var EBAY_HDR="*Action(SiteID=US|Country=US|Currency=USD|Version=1193|CC=UTF-8),C
 function lsetGet(){var d={loc:'',ship:'US_eBayStandardEnvelope',shipc:'1.00',days:'2',ret:'ReturnsNotAccepted',foot:'',pct:'100',min:'0.99'};
   try{var s=JSON.parse(localStorage.getItem('pkbox:lset')||'{}');for(var k in s)if(k in d)d[k]=String(s[k])}catch(e){}return d}
 function lsetPut(k,v){var d=lsetGet();d[k]=v;try{localStorage.setItem('pkbox:lset',JSON.stringify(d))}catch(e){}}
-var GFR={pokemon:'Pokémon',mtg:'Magic: The Gathering',onepiece:'One Piece',lorcana:'Disney'},GMF={pokemon:'The Pokémon Company',mtg:'Wizards of the Coast',onepiece:'Bandai',lorcana:'Ravensburger'};
-var GTT={pokemon:'Pokemon TCG',mtg:'MTG',onepiece:'One Piece TCG',lorcana:'Disney Lorcana'},GTL={pokemon:'Pokemon',mtg:'Magic',onepiece:'One Piece Card Game',lorcana:'Lorcana TCG'};
+var GFR={pokemon:'Pokémon',mtg:'Magic: The Gathering',onepiece:'One Piece',lorcana:'Disney',ygo:'Yu-Gi-Oh!'},GMF={pokemon:'The Pokémon Company',mtg:'Wizards of the Coast',onepiece:'Bandai',lorcana:'Ravensburger',ygo:'Konami'};
+var GTT={pokemon:'Pokemon TCG',mtg:'MTG',onepiece:'One Piece TCG',lorcana:'Disney Lorcana',ygo:'YuGiOh'},GTL={pokemon:'Pokemon',mtg:'Magic',onepiece:'One Piece Card Game',lorcana:'Lorcana TCG',ygo:'YuGiOh'};
 var CNAME={NM:'Near Mint',LP:'Lightly Played',MP:'Moderately Played',HP:'Heavily Played',DMG:'Damaged'},EBC={NM:'400010',LP:'400011',MP:'400012',HP:'400013',DMG:'400013'};
 function lstGame(c){return c.g||gameOf(cur())}
 function lstAuto(c){if(hasVp(c))return c.vp;var v=cv(c),s=lsetGet();if(v==null)return null;var p=v*(parseFloat(s.pct)||100)/100,mn=parseFloat(s.min)||0;return Math.max(mn,Math.round(p*100)/100)}
