@@ -837,16 +837,21 @@ function list(){
   var fc=fltOn()?'<div class="note" style="margin:0 0 8px">Showing '+rows.length+' of '+b.cards.length+' cards (filters on)</div>':'';
   var inv=isInv(id)||(MOVEON===id&&MVOPEN),mtg=gameOf(b)=='mtg'&&!isInv(id);
   // Magic: the Commander card(s) sit at the top, apart from the rest of the deck
+  if(mtg)ceFill(id);
   var cmds=mtg?rows.filter(function(c){return c.cmd}):[];if(cmds.length)rows=rows.filter(function(c){return !c.cmd});
   function row(c){
-    var cb=mtg&&!isItem(c)?'<button class="ghost phbtn cmdbtn" onclick="setCmd(\''+c.id+'\')">'+(c.cmd?'Remove as Commander':'Set as Commander')+'</button> ':'';
+    var cb=mtg&&!isItem(c)&&(c.cmd||c.ce)?'<button class="ghost phbtn cmdbtn" onclick="setCmd(\''+c.id+'\')">'+(c.cmd?'Remove as Commander':'Set as Commander')+'</button> ':'';
     return '<div class="item">'+(inv?'<input type="checkbox" class="selbox" aria-label="Select '+esc(c.name)+'"'+(SEL[c.id]?' checked':'')+' onchange="selTog(\''+c.id+'\',this.checked)">':'')+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&(c.g=='ygo'?c.num:'#'+c.num)].filter(Boolean).join(' · '))+'</small>'+(isItem(c)?'':priced(c)?' <small>· ~'+fmt(cv(c))+' each</small>':'')+' <span class="chip'+(isItem(c)?' kchip':'')+'">'+esc(kindChip(c))+'</span> '+(canPhoto(c)?'<button class="ghost phbtn" onclick="photoPick(\''+c.id+'\')">'+(c.own?'Change photo':'Add photo')+'</button> ':'')+(isItem(c)?'<label class="vpin">Price $<input type="number" min="0" step="0.01" value="'+(hasVp(c)?c.vp.toFixed(2):'')+'" placeholder="0.00" aria-label="Your price for '+esc(c.name)+'" onchange="setVp(\''+c.id+'\',this.value)"></label> ':'')+(c.cat?'<span class="chip">'+esc(c.cat)+'</span> ':'')+(c.ty?'<span class="chip">'+esc(c.ty)+'</span> ':'')+prSel(c)+(cb?' '+cb:'')+'</div>'
     +'<div class="qty"><button onclick="chg(\''+c.id+'\',-1)" aria-label="Fewer">−</button><b>'+c.qty+'</b><button onclick="chg(\''+c.id+'\',1)" aria-label="More">+</button></div>'
     +'<button class="ghost" onclick="rm(\''+c.id+'\')" aria-label="Remove">✕</button></div>'}
   el.innerHTML=fc+hint+(cmds.length?'<div class="cmdsec"><h3 class="cmdh">'+(cmds.length>1?'Commanders':'Commander')+'</h3>'+cmds.map(row).join('')+'</div>'+(rows.length?'<h3 class="cmdh deckh">The Deck</h3>':''):'')+rows.map(row).join('');
 }
+var CEDONE={};
+function ceFill(id){var b=S.boxes[id];if(!b||CEDONE[id])return;var need=b.cards.filter(function(c){return c.api&&c.ce==null&&/^[0-9a-f-]{36}$/i.test(c.api)});if(!need.length)return;CEDONE[id]=1;
+  sfCollection(need.map(function(c){return{id:c.api}}),function(){}).then(function(a){var by={};a.forEach(function(j){by[j.id]=sfCE(j)?1:0});var ch=0;
+    var bb=S.boxes[id];if(!bb)return;bb.cards.forEach(function(c){if(c.ce==null&&c.api in by){c.ce=by[c.api];ch=1}});if(ch){persist();if(location.hash.slice(1)==id)list()}}).catch(function(){CEDONE[id]=0})}
 // Magic Commander: up to two (for partners or a background). Picking a third replaces the earliest one.
-function setCmd(i){var b=cur();if(!b)return;var c=b.cards.filter(function(x){return x.id==i})[0];if(!c)return;
+function setCmd(i){var b=cur();if(!b)return;var c=b.cards.filter(function(x){return x.id==i})[0];if(!c||(!c.cmd&&!c.ce))return;
   if(c.cmd){delete c.cmd}else{var on=b.cards.filter(function(x){return x.cmd}).sort(function(x,y){return(x.cmd||0)-(y.cmd||0)});while(on.length>=2){delete on.shift().cmd}c.cmd=Date.now()}
   save();list()}
 function cur(){return S.boxes[location.hash.slice(1)]}
@@ -1240,19 +1245,23 @@ function sf(path,opt,slow,retry){
     if(r.status==429&&!retry){SFT[k]=Date.now()+1500;return sf(path,opt,slow,1)}return r});
 }
 var MCN={W:'White',U:'Blue',B:'Black',R:'Red',G:'Green'};
+// Magic: can this card be a Commander? Legendary creatures, Backgrounds, cards that say "can be your commander",
+// and Partner / Friends forever / Doctor's companion cards.
+function sfCE(j){var f=j.card_faces||[],tl=String(j.type_line||(f[0]&&f[0].type_line)||'').split('//')[0],ot=[j.oracle_text||''].concat(f.map(function(x){return x.oracle_text||''})).join(' '),kw=(j.keywords||[]).join('|');
+  return(/\bLegendary\b/.test(tl)&&/\b(Creature|Background)\b/.test(tl))||/can be your commander/i.test(ot)||/\b(Partner|Friends forever|Doctor's companion)\b/i.test(kw)||/^(Partner|Friends forever)\b/im.test(ot)}
 function sfDet(j){
   var f0=(j.card_faces&&j.card_faces[0])||{},u=j.image_uris||f0.image_uris||{};
   var tl=String(j.type_line||f0.type_line||'').split('//')[0];
   var cat=MCATS.filter(function(t){return tl.indexOf(t)>-1})[0]||'Other';
   var cols=j.colors||f0.colors||[],ty=cols.length>1?'Multicolor':cols.length?(MCN[cols[0]]||cols[0]):'Colorless';
   var pr=j.prices||{},pv={};[['usd','nonfoil'],['usd_foil','foil'],['usd_etched','etched']].forEach(function(a){if(pr[a[0]]!=null){var n=parseFloat(pr[a[0]]);if(!isNaN(n))pv[a[1]]=n}});
-  return{api:j.id,name:j.name,set:j.set_name||'',sc:j.set||'',num:j.collector_number||'',img:u.small||u.normal||'',imh:u.png||u.large||u.normal||'',cat:cat,ty:ty,pv:pv,tp:j.tcgplayer_id||0,faces:(j.card_faces||[]).map(function(x){return x.name})};
+  return{api:j.id,name:j.name,set:j.set_name||'',sc:j.set||'',num:j.collector_number||'',img:u.small||u.normal||'',imh:u.png||u.large||u.normal||'',cat:cat,ty:ty,pv:pv,tp:j.tcgplayer_id||0,ce:sfCE(j)?1:0,faces:(j.card_faces||[]).map(function(x){return x.name})};
 }
 function addM(b,d,qty,cond,want,push){
   var ks=Object.keys(d.pv).sort(function(a,c){return PR_ORDER.indexOf(a)-PR_ORDER.indexOf(c)}),v=want||ks[0]||'';
   var m=b.cards.filter(function(x){return x.api==d.api&&x.cond==cond&&(x.v||'')==v})[0];
   if(m){m.qty+=qty;return}
-  var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),g:gameOf(b),api:d.api,name:d.name,set:d.set,sc:d.sc,num:d.num,qty:qty,cond:cond,img:d.img,imh:d.imh,cat:d.cat,ty:d.ty};if(d.tp>0)c.tp=d.tp;
+  var c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),g:gameOf(b),api:d.api,name:d.name,set:d.set,sc:d.sc,num:d.num,qty:qty,cond:cond,img:d.img,imh:d.imh,cat:d.cat,ty:d.ty};if(d.tp>0)c.tp=d.tp;if(d.ce!=null)c.ce=d.ce;
   if(ks.length){c.pv=d.pv;c.v=v;if(d.pv[v]!=null)c.p=d.pv[v];c.pt=Date.now()}else if(v)c.v=v;
   b.cards.unshift(c);
 }
@@ -1287,7 +1296,7 @@ async function pricePro(id){
   catch(e){var p=$('#pst');if(p)p.textContent='Prices are unavailable right now. Please try again later.';return}
   b=S.boxes[id];if(!b)return;
   b.cards.forEach(function(c){var d=c.api&&got[c.api];if(!d)return;
-    if(d.cat)c.cat=d.cat;if(d.ty)c.ty=d.ty;c.img=d.img||c.img;c.imh=d.imh||c.imh;
+    if(d.cat)c.cat=d.cat;if(d.ty)c.ty=d.ty;if(d.ce!=null)c.ce=d.ce;c.img=d.img||c.img;c.imh=d.imh||c.imh;
     if(Object.keys(d.pv).length){c.pv=d.pv;var ks=prKeys(c);if(!c.v||(c.v=='market')!=(ks[0]=='market'))c.v=ks[0];if(d.pv[c.v]!=null)c.p=d.pv[c.v];else delete c.p;c.pt=Date.now()}});
   save();render();
 }
