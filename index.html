@@ -493,15 +493,6 @@ body[data-w=wide] main{max-width:1200px}
 .nav .navl a.on{background:var(--bg);color:var(--ink)}
 .nav .navl a.ext{background:var(--acc);color:var(--acc-ink);justify-content:center;margin-top:6px}
 .nav .navl a.ext:hover{background:var(--acc-hi)}
-@media (min-width:1100px){
-  .navbtn{display:none}
-  .top .navl{position:static;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;max-height:none;overflow:visible;padding:0;gap:2px;background:none;box-shadow:none}
-  .nav .navl a{padding:9px 12px;font-size:.93rem;font-weight:500;white-space:nowrap;color:var(--ink2)}
-  .nav .navl a:hover{background:var(--panel);color:var(--ink)}
-  .nav .navl a.on{background:var(--panel);color:var(--ink);font-weight:600}
-  .nav .navl a.ext{margin:0 0 0 8px;padding:10px 18px;font-weight:600;color:var(--acc-ink)}
-  .nav .navl a.ext:hover{background:var(--acc-hi);color:var(--acc-ink)}
-}
 .posr,.shcart{top:calc(var(--hh) + 16px)}
 
 /* surfaces */
@@ -715,6 +706,13 @@ h1{font-size:clamp(1.75rem,1.2rem + 2.3vw,2.8rem);line-height:1.12;letter-spacin
 @media (max-width:700px){.bxmain>.row:has(#sq){flex-wrap:wrap}.bxmain>.row #sq,.bxmain>.row #so{flex:1 1 100%}
   .bxmain>#fb{display:flex}.bxmain>#fb>*{flex:1 1 auto;width:auto;max-width:100%}.bxmain>#fb select{padding-left:12px;padding-right:32px;background-position:right 11px center}}
 @media (min-width:701px){.bxmain>#fb{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+/* sandwich menu on every screen size; larger screens also show the word Menu */
+.topin>.ll{order:1;margin-left:auto}
+.nav{flex:none;margin-left:0}
+@media (min-width:701px){
+  .navbtn{width:auto;padding:0 18px;gap:12px}
+  .nb-t{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
