@@ -27,14 +27,14 @@
 <meta name="twitter:description" content="Track and organize trading cards for collectors and card shops alike.">
 <meta name="twitter:image" content="https://deckdex.io/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
 /* Deck Dex — Legendary Layers palette: deep navy, neon green, white.
    Green is reserved for primary actions, the box value and focus. */
 :root{--bg:#041422;--s1:#08202f;--s2:#0e2a3d;--s3:#14344a;--line:#173750;--line2:#245069;--ink:#f3f8fa;--ink2:#cbdbe2;--mute:#8aa5b3;--faint:#5c7a8a;
 --acc:#26f568;--acc-hi:#62f991;--acc-ink:#03140f;--acc-soft:rgba(38,245,104,.12);--glow:rgba(38,245,104,.35);--bad:#ff8f87;
 --r-lg:22px;--r-md:14px;--r-sm:10px;--r-xs:6px;
---font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--font:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -448,6 +448,273 @@ html.vendor .trlink{display:none}.provid{display:inline-flex;align-items:center;
 body{text-wrap:pretty}
 h1,h2,h3,.prohero,.pn,th{text-wrap:balance}
 input,textarea,select,pre,code{text-wrap:wrap}
+
+/* ==================================================================
+   2027 look. Same colors and logo, new layout and type.
+   Everything above is the base; this block restyles it.
+   --panel  brand dark teal, used for the large color fields
+   --hh     height of the sticky header (other sticky parts sit below it)
+   ================================================================== */
+:root{--panel:#1b3f4b;--panel2:#24505e;--hh:72px;--r-lg:20px;--r-md:14px;--r-sm:12px;--mute:#9ab3bf;--faint:#7893a1;
+  --hfont:var(--font);padding-top:0}
+.vb{--panel:var(--s2);--panel2:var(--s3)}
+html{scroll-padding-top:calc(var(--hh) + 16px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);display:flex;flex-direction:column}
+h1,h2,h3,.prohero,.vname,.stat b,.pn,.xcode,.ctotal,.bbig,.qrtot,.vpp{font-family:var(--hfont);}
+h1{font-size:clamp(1.8rem,1.2rem + 2.5vw,3rem);font-weight:700;letter-spacing:-.022em;line-height:1.06;margin:0 0 12px}
+h2{font-weight:700;letter-spacing:-.012em}
+.sub{font-size:1.06rem;color:var(--ink2);margin-bottom:28px;max-width:60ch}
+
+/* page widths: tools and lists use the room, forms stay narrow */
+main{width:100%;max-width:760px;padding:40px 24px 88px;flex:1 0 auto}
+body[data-w=wide] main{max-width:1200px}
+
+/* header: logo, menu and dragon in one bar that stays at the top */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 0 0}
+.topin{max-width:1200px;margin:0 auto;padding:0 24px;min-height:var(--hh);display:flex;align-items:center;gap:20px}
+.hd{max-width:none;margin:0;padding:0;flex:none;gap:0;display:block}
+.hd a{width:188px;border-radius:8px}
+.topin>.ll{flex:none;display:block;height:42px;order:3}
+.topin>.ll svg{display:block;height:100%;width:auto}
+#vbar{flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:8px 0}
+#vbar img{height:48px;max-width:140px}
+#vbar .vname{font-size:1.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vb .topin>.ll{display:none}
+.kiosk .top{display:none}
+.nav{position:static;flex:1 1 auto;max-width:none;margin:0;padding:0;display:flex;justify-content:flex-end;order:2}
+.vb .nav{flex:none}
+.navbtn{order:2;width:46px;height:46px;padding:0;justify-content:center;border-radius:12px;background:var(--panel);border:0}
+.navbtn:hover{background:var(--panel2)}
+.nb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nb-cur{display:none}
+.top .navl{left:auto;right:max(16px,calc((100vw - 1200px)/2 + 24px));top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));max-height:calc(100dvh - 110px);overflow-y:auto;background:var(--panel);border:0;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.nav .navl a{padding:12px 16px;font-size:1rem;border:0;border-radius:10px;color:var(--ink)}
+.nav .navl a:hover{background:var(--panel2)}
+.nav .navl a.on{background:var(--bg);color:var(--ink)}
+.nav .navl a.ext{background:var(--acc);color:var(--acc-ink);justify-content:center;margin-top:6px}
+.nav .navl a.ext:hover{background:var(--acc-hi)}
+@media (min-width:1100px){
+  .navbtn{display:none}
+  .top .navl{position:static;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;max-height:none;overflow:visible;padding:0;gap:2px;background:none;box-shadow:none}
+  .nav .navl a{padding:9px 12px;font-size:.93rem;font-weight:500;white-space:nowrap;color:var(--ink2)}
+  .nav .navl a:hover{background:var(--panel);color:var(--ink)}
+  .nav .navl a.on{background:var(--panel);color:var(--ink);font-weight:600}
+  .nav .navl a.ext{margin:0 0 0 8px;padding:10px 18px;font-weight:600;color:var(--acc-ink)}
+  .nav .navl a.ext:hover{background:var(--acc-hi);color:var(--acc-ink)}
+}
+.posr,.shcart{top:calc(var(--hh) + 16px)}
+
+/* surfaces */
+.card{background:var(--s1);border:0;padding:22px;margin-bottom:16px}
+.card.acct{background:var(--panel);color:var(--ink2);padding:16px 20px}
+.card.warn{border:1px solid rgba(255,143,135,.45)}
+.card.vstart,.card.posdone,.vb .card.invlink{border:1px solid var(--acc)}
+.empty{padding:44px 12px}
+input,select,textarea{border-color:var(--line2);padding:12px 14px}
+select{padding-right:36px}
+button,a.btn{border-radius:12px}
+button{background:var(--panel);border-color:transparent;padding:12px 18px}
+button:hover{background:var(--panel2);border-color:transparent}
+button.pri:hover,a.btn:hover{box-shadow:none}
+button.danger,button.danger:hover{border-color:var(--bad)}
+a.btn{padding:12px 20px}
+a.btn.sec{background:var(--panel);border-color:transparent}
+a.btn.sec:hover{background:var(--panel2);border-color:transparent}
+button.opt{background:var(--bg);border-color:var(--line2)}
+.vint{border-radius:14px;background:var(--bg);border-color:var(--line2)}
+.vint button{border-radius:10px;padding:9px 16px}
+.vint button.on{color:var(--acc-ink)}
+.qty,.qty button{border-radius:10px}
+.qty button{min-width:40px;min-height:40px}
+.chip{background:var(--panel);border-radius:7px;padding:3px 9px;font-size:.8rem}
+.linkish{background:none!important;padding:0;border:0}
+.back{color:var(--ink2);margin:0 0 20px;min-height:32px}
+.boxlink{padding:20px 22px;background:var(--panel)}
+.vb .boxlink{background:var(--panel)}
+.boxlink:hover,.vb .boxlink:hover{background:var(--panel2);border-color:transparent}
+.boxlink b{font-size:1.14rem}
+.boxlink small{color:var(--ink2);line-height:1.45;margin-top:4px}
+.boxlink .chip{background:var(--bg)}
+.qrhl,.qrhl:hover{background:var(--s1)}
+.qrhl .chip{color:var(--acc-ink)}
+
+/* home and demo: hero field */
+.hero{position:relative;overflow:hidden;background:var(--panel);border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(520px,64vh);margin-bottom:16px}
+.hero h1{font-size:clamp(2.3rem,1.3rem + 4.6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:18px}
+.hero .sub{font-size:clamp(1.06rem,1rem + .4vw,1.3rem);line-height:1.45;color:var(--ink);max-width:30ch;margin-bottom:28px}
+.hero .row{align-items:center}
+.hero a.btn{font-size:1.05rem;padding:15px 24px}
+.hero a.btn.sec{background:var(--bg)}
+.hmark{position:relative;display:grid;place-items:center;align-self:stretch;min-height:240px}
+.hmark svg{position:relative;width:min(300px,76%);height:auto;transform:rotate(-5deg)}
+.hmark i{position:absolute;left:50%;top:50%;width:var(--d);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--acc);opacity:var(--o)}
+.hello{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.hello .sub{margin:0}
+
+/* a box: its cards stand up behind the front panel, like the real thing */
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px 20px;margin-bottom:28px}
+.bx{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border-radius:18px}
+.bxc{position:relative;height:112px;margin:0 22px -22px;overflow:hidden}
+.bxc>*{position:absolute;left:50%;bottom:-42px;width:104px;height:145px;margin-left:-52px;border-radius:7px;object-fit:cover;background:var(--s3);box-shadow:0 0 0 1px var(--bg),0 2px 10px rgba(0,0,0,.4);transform:translateX(var(--x)) rotate(var(--r));transform-origin:50% 100%;transition:transform .22s ease;color:transparent;overflow:hidden}
+.bxc>:nth-child(1){--x:-52px;--r:-9deg}.bxc>:nth-child(2){--x:52px;--r:9deg}.bxc>:nth-child(3){--x:0px;--r:0deg}
+.bx:hover .bxc>*{transform:translate(var(--x),-12px) rotate(var(--r))}
+.bxf{position:relative;flex:1;display:flex;flex-direction:column;gap:18px;background:var(--panel);border-radius:14px 14px 20px 20px;padding:36px 20px 20px;-webkit-mask:radial-gradient(circle 21px at 50% 0,transparent 97%,#000);mask:radial-gradient(circle 21px at 50% 0,transparent 97%,#000);transition:background .15s}
+.bx:hover .bxf{background:var(--panel2)}
+.bxf b{font:700 1.22rem/1.2 var(--hfont);overflow-wrap:anywhere}
+.bxf small{display:block;color:var(--ink2);font-size:.9rem;margin-top:5px}
+.bxv{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto}
+.bxv strong{font:700 1.7rem/1 var(--hfont);letter-spacing:-.02em;color:var(--acc);font-variant-numeric:tabular-nums}
+.bxv span{font-size:.9rem;color:var(--ink2)}
+
+/* shop call to action: a solid field of the brand green */
+.card.shop,.card.shop.big{background:var(--acc);color:var(--acc-ink);padding:26px 28px;margin-top:8px}
+.card.shop b{font:700 1.35rem/1.2 var(--hfont);color:var(--acc-ink)}
+.card.shop p{color:var(--acc-ink);font-size:1rem}
+.card.shop a.btn,.card.shop.big a.btn{background:var(--acc-ink);border-color:var(--acc-ink);color:#fff;font-size:1.02rem;padding:15px 24px}
+.card.shop a.btn:hover{background:#0d2a2a}
+.card.shop :focus-visible{outline-color:var(--acc-ink)}
+
+/* inside a box: numbers in one band, adding on the left, the list on the right */
+.stats{background:var(--panel);border-radius:20px;padding:24px 28px;gap:16px 48px;margin:0 0 20px;align-items:end}
+.stat b{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);font-weight:700;line-height:1}
+.stat span{color:var(--ink2);font-size:.92rem;margin-top:7px}
+.stat:last-child{margin-left:auto}
+.stat:last-child b{text-shadow:none;font-size:clamp(2.1rem,1.5rem + 2.4vw,3.2rem);letter-spacing:-.03em}
+.bxgrid{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;align-items:start}
+.bxside>.row:first-child{margin:0 0 8px!important}
+.bxside .card form .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.bxside #cn,.bxside #cs,.bxside form button.pri{grid-column:1/-1}
+.bxside #cx,.bxside #cq,.bxside #cc{grid-column:span 2;width:100%}
+.bxside form+#res+.row .note{flex:1 1 100%}
+.bxside form+#res+.row button{flex:1}
+.bxside .item{flex-wrap:wrap}
+.bxmain>#fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.bxmain>#fb>*{min-width:0;width:100%}
+.bxmain>.row:has(#sq){flex-wrap:nowrap}
+.bxmain>.row #so{flex:0 1 210px}
+#list.card{padding:6px 20px}
+.item{padding:16px 0}
+.item .th{width:58px;height:81px;box-shadow:none}
+.item .t b{font-size:1.04rem}
+.posadd .pri{min-width:72px}
+@media (max-width:960px){.bxgrid{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* how it works */
+.isec{background:none;padding:28px 0;margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,88px)}
+.vb .isec{background:none}
+.isec h2{font-size:clamp(1.5rem,1.1rem + 1.8vw,2.4rem);line-height:1.08;margin-bottom:14px}
+.isec p{font-size:1.08rem;line-height:1.6;max-width:44ch}
+.ivid{max-width:440px;border:0;border-radius:28px;background:var(--panel);justify-self:end}
+.isec.flip .itx{order:2}.isec.flip .ivid{justify-self:start}
+.itips{background:var(--panel);padding:32px;margin:24px 0 16px}
+.itips>b{font:700 1.4rem/1.2 var(--hfont);}
+.itips ul{display:grid;gap:8px;margin-top:16px;line-height:1.55}.itips li{max-width:80ch}
+@media (max-width:680px){.isec,.isec.flip{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0}.isec.flip .itx{order:0}.ivid,.isec.flip .ivid{max-width:none;margin:0;justify-self:stretch}}
+
+/* Deck Dex Pro */
+.propage .prohero{font-size:clamp(2.1rem,1.1rem + 4.6vw,4.6rem);font-weight:800;line-height:1;margin:8px 0 20px}
+.propage>.sub{font-size:1.14rem;max-width:62ch}
+.provid{margin:0 0 36px;font-size:1.02rem;padding:14px 20px}
+.profeat{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:0 0 40px}
+.profeat div{border:0;border-radius:22px;padding:26px;background:var(--panel);grid-column:span 2}
+.profeat div:nth-child(1),.profeat div:nth-child(2){grid-column:span 3}
+.profeat div:nth-child(3),.profeat div:nth-child(4),.profeat div:nth-child(5){grid-column:span 2}
+.profeat div:nth-child(6){grid-column:1/-1}
+.profeat div:nth-child(1){background:var(--acc)}
+.profeat b{font:700 1.28rem/1.2 var(--hfont);color:var(--ink);margin-bottom:10px}
+.profeat span{font-size:1.02rem;line-height:1.55}
+.profeat div:nth-child(1) b,.profeat div:nth-child(1) span,.profeat div:nth-child(1) span .z{color:var(--acc-ink)}
+.profeat span .z{font:inherit;font-weight:700}
+@media (max-width:860px){.profeat div:nth-child(n){grid-column:1/-1;padding:22px}.profeat{gap:12px}}
+.protbl{background:var(--s1);border-radius:22px;padding:22px 24px 24px}
+.protbl .pc{background:var(--panel);border-color:transparent}
+.protbl thead .pc,.protbl .ctarow .pc{border-color:transparent}
+.protbl .pn{font-size:1.2rem}.protbl .pp{color:var(--ink2)}
+.prolife{border:0;background:var(--panel);border-radius:22px;padding:24px 26px}
+.prolife b{font:700 1.25rem/1.2 var(--hfont);margin-bottom:4px}.prolife span{color:var(--ink2);font-size:1rem}
+.prolife .amt{font:700 1.9rem/1 var(--hfont);}
+.prolife button{background:var(--bg)}
+@media (max-width:560px){.protbl{padding:14px 12px}}
+
+/* vendor tools */
+.vsecs{gap:16px}.vsecs .boxlink{align-items:flex-start;min-height:120px;padding:24px}
+.vsecs .boxlink b{font:700 1.4rem/1.2 var(--hfont)}
+.vds h2{font-size:1.5rem;margin-bottom:14px}
+.vthead b{font-size:1.16rem}
+.vtool{padding:24px}
+.btile,.vdtile{background:var(--panel);border-color:transparent;font-weight:400}
+.btile{padding:12px}.btile:hover{background:var(--panel2);border-color:transparent}
+.vplan{background:var(--bg)}
+
+/* footer */
+.ft{width:100%;max-width:none;margin:0;background:var(--s1);border:0;padding:36px 24px calc(36px + env(safe-area-inset-bottom));font-size:.95rem;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.ft{padding-left:max(24px,calc((100% - 1200px)/2 + 24px));padding-right:max(24px,calc((100% - 1200px)/2 + 24px))}
+.ftl{width:230px;height:auto;flex:none}
+.vb .ftl{display:none}
+
+@media (max-width:700px){
+  :root{--hh:64px}
+  .topin{padding:0 16px;gap:12px}
+  .hd a{width:164px}.topin>.ll{height:36px;order:1;margin-left:auto}.nav{flex:none}
+  .topin>.ll+.nav{margin-left:0}
+  main{padding:24px 16px 64px}
+  .hero{grid-template-columns:minmax(0,1fr);border-radius:24px;padding:28px 24px 0;gap:8px;min-height:0}
+  .hero a.btn{flex:1 1 auto}
+  .hmark{min-height:0;height:236px;align-items:start;padding-top:32px}
+  .hmark svg{width:190px}.hmark i{top:62%}
+  .hello{margin-bottom:20px}
+  .stats{padding:20px;gap:14px 28px}
+  .stat:last-child{margin-left:0;flex:1 1 100%;order:-1}
+  .card.shop,.card.shop.big{padding:24px}.card.shop a.btn,.card.shop.big a.btn{width:100%}
+  .card{padding:18px}#list.card{padding:4px 16px}
+  .itips{padding:24px 20px}
+  .bxmain>.row #so{flex:0 1 44%;min-width:0}
+  .ft{flex-direction:column;align-items:flex-start;padding:32px 20px calc(32px + env(safe-area-inset-bottom));text-align:left}
+  .hero .sub,.sub{max-width:none}
+}
+@media (max-width:400px){.vint:not(.impg):not(.protog){display:flex}.vint button{padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){.bx:hover .bxc>*{transform:translateX(var(--x)) rotate(var(--r))}}
+/* welcome screen after tapping a box */
+#sp{background:var(--panel)}
+#sp .sp-box{filter:none}
+#sp .sp-t{font-family:var(--hfont);font-weight:700}
+/* small fixes */
+.hd a{width:204px}
+.card.isec{padding-left:0;padding-right:0}
+.card.acct button:not(.pri):not(.ghost){background:var(--bg)}
+.card.acct button.ghost{color:var(--ink2)}
+.card.acct .grow{flex-basis:220px}
+.posupc{margin-bottom:10px}
+.cart input[type=number]{padding-left:10px;padding-right:6px}
+select{white-space:nowrap;text-overflow:ellipsis}
+.bxc{margin-left:0;margin-right:0}
+.bxv{flex-wrap:wrap}.bxv span{white-space:nowrap}
+.btile .chip,.vdtile .chip{background:var(--bg)}
+.hmark{overflow:clip}
+@media (min-width:701px){.hmark{overflow:visible}}
+@media (max-width:700px){.hd a{width:178px}.vdstats .stat:last-child{order:0;flex:0 1 auto}.vdstats .stat:first-child{flex:1 1 100%}
+  .propage .prohero{font-size:min(7.6vw,2.6rem);line-height:1.06}}
+@media (max-width:380px){.topin>.ll{display:none}}
+.nav{margin-left:auto}
+@media (max-width:700px){.nav{margin-left:0}.hmark{overflow:visible}.hero>div:first-child{position:relative;z-index:1}}
+@media (max-width:380px){.topin>.ll{display:block}}
+@media (max-width:330px){.topin>.ll{display:none}.nav{margin-left:auto}}
+.vb .nav{margin-left:auto}
+.bxv{flex-direction:column;align-items:flex-start;gap:7px}
+/* Poppins runs wide and tall: slightly smaller, tighter headlines */
+h1{font-size:clamp(1.75rem,1.2rem + 2.3vw,2.8rem);line-height:1.12;letter-spacing:-.03em}
+.hero h1{font-size:clamp(2.1rem,1.2rem + 4.2vw,4.2rem);font-weight:700;line-height:1.04;letter-spacing:-.04em}
+.propage .prohero{font-size:clamp(1.6rem,.9rem + 4vw,4rem);font-weight:700;line-height:1.08;letter-spacing:-.04em}
+/* the whole box and all of its rings stay inside the hero panel */
+.hmark{--m:min(100%,440px);overflow:visible;justify-self:center;width:var(--m);aspect-ratio:1;height:auto;min-height:0;align-self:center;padding:0;align-items:center}
+.hmark svg{width:50%}
+.hmark i,.hmark i:nth-child(n){top:50%}
+@media (max-width:700px){.hero{padding:28px 24px;gap:24px}.hmark{--m:min(100%,300px)}}
+.hd a{padding:4px 0}
+/* phone: search, sort and filters get enough room to show their full label */
+@media (max-width:700px){.bxmain>.row:has(#sq){flex-wrap:wrap}.bxmain>.row #sq,.bxmain>.row #so{flex:1 1 100%}
+  .bxmain>#fb{display:flex}.bxmain>#fb>*{flex:1 1 auto;width:auto;max-width:100%}.bxmain>#fb select{padding-left:12px;padding-right:32px;background-position:right 11px center}}
+@media (min-width:701px){.bxmain>#fb{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -459,10 +726,11 @@ input,textarea,select,pre,code{text-wrap:wrap}
   if(!/^#(box-[0-9a-f]{12}|demo-\d+)$/.test(h))return sp.remove();
   sp.hidden=false;var done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},400)}
   sp.addEventListener('click',end);setTimeout(end,matchMedia('(prefers-reduced-motion: reduce)').matches?900:1500)})()</script>
-<header class="hd"><a href="#" id="hd" aria-label="Home"><svg viewBox="124 10 470 130" role="img" aria-label="Deck Dex" xmlns="http://www.w3.org/2000/svg"><g transform="translate(130 15) scale(.1655) translate(-205.9 -135.1)"><path fill="#26f568" d="M371.9,840.4l-2.2-315.5-.6-117.4-.4-86.4c0-2.5-2.3-7.6-4.5-9l-34.8-21.8-108-66.9c-4.4-2.7-10-6.1-9.7-11.8.4-7.6,8.1-14.8,16-16.2l77.8-13.8,94.3-15.8,188.3-30c12.5-2,24.1.4,35.1,6l143,71.8,42.3,21.8c10.5,5.4,15.8,13.9,15.8,26.2l.3,287.3.3,208.9c0,20.5-13.4,26.5-32.3,29.8l-192.2,33.6-207.6,39.1c-5.5,1-11.8-1.6-15.3-4.1s-5.4-8.3-5.5-15.6ZM752.1,242l-43-22-60.3-30.2-33.9-16.9c-4.8-2.8-9.2-5-14.8-6.8l-329.2,52.7,129,80.3,118.4-19.3,233.9-37.7ZM401.6,684.9l.8,141.7,233.4-43.8,71.9-11.8,85.8-14.2-.2-140.1v-90.7s0-79.7,0-79.7l-.2-50.7-.2-30.8v-71.8c-.1-8.3.8-15.9-.7-24.6l-110.3,17.8c-7.7,1.2-12.6,5-16.2,12l-9.1,17.2c-5.5,8.1-13.2,14-22.9,15.8l-68.2,12.7c-7.5,1.4-15.6,1.7-22.1-2.7-17.2-11.5-13.7-30.6-34.3-27.2l-104.9,17.2c-1.6.3-3.9,2.5-4.5,4.1v133.9c.1,0,1.1,66.6,1.1,66.6l.9,149.2Z"/><path fill="#26f568" d="M352.3,837.3l-52.9-37.4-88.7-63.3c-4.7-3.4-4.4-10.7-4.8-16.5V239s143.1,87.6,143.1,87.6l.6,69.2,1.1,194.7,1.7,246.8Z"/><path fill="#fcfcfc" d="M513.7,642.2l28.9-5.9c30.7-8.3,48.5-40.1,39.5-70.7-6.1-18.2-23.6-30.5-42.9-26.7l-47.5,9.3.6,156.8,43.9-8.3c18.4-3.5,35.5-7.7,51.6-17.5,36.5-22.2,59.9-60.6,61.8-103.6,2.1-45.6-23.7-87.3-67.9-99.9-16.7-4.7-33.2-4.2-50-1.2l-76.9,15.6v-38.7c0,0,77.6-16.1,77.6-16.1,39.4-8.1,81.1-1.1,111.9,24.5l17.6,17.6c16,19.8,24.9,43.7,27.8,68.9,7.2,61.4-19,117.1-67.3,154.1-20.1,14.5-41.9,23.5-66.3,28.2l-99.6,19.5-.9-153.3-.3-75.6,82.2-16c23.9-4.7,47.9,4,64,21.1,6.5,7.4,11.3,14.1,14.4,23.4,17,51.2-13.4,106.6-65.7,120.3l-36.2,7.7-.3-33.7Z"/><path fill="#fcfcfc" d="M733,550.9c21-36.1,18.2-78.3-5.2-111.8-7.5-10.8-18.2-18.8-28.6-26.7-4.3-3.3-2-9.4.7-12.5,4.2-4.9,8.6-5.4,13.9-2,35.9,23.9,55.5,65.3,52.2,108.6-1.5,19.4-6.3,37-17.5,53.1-1.5,2.2-7.1,1.5-9.7.3s-5.6-5.2-5.7-9.1Z"/><path fill="#fcfcfc" d="M727.7,511.9c-1.7,16-7.8,35.7-19.6,30.3-2.5-1.1-6.9-5.5-5.4-8.9,14.1-31.8,4.5-67.3-24.5-86.9-2.6-1.8-2.6-8-1.5-10.9,1-2.6,4.3-6.2,8.2-6.2,4.6,0,9,3.5,12.6,6.5,22.1,18.8,33.3,47.1,30.2,76Z"/></g><text x="274" y="84" fill="#26f568" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="44" font-weight="700">Deck Dex</text><text x="277" y="114" fill="#fcfcfc" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600" letter-spacing="3">SCAN · TRACK · COLLECT</text></svg></a><span class="ll" role="img" aria-label="Legendary Layers"><svg viewBox="0 0 522.92 720.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#26f568" d="M307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08Z"/><path fill="#26f568" d="M516.13,190.81c-4.06-1.32-8.48.1-10.99,3.55h0s-7.09,9.72-7.09,9.72v-2.03c0-1.6-.42-3.17-1.23-4.55l-.05-.08c-.79-1.36-1.93-2.5-3.3-3.28l-115.38-66.61,3.59-100.17c.14-4.06-2.44-7.72-6.33-8.94l-51.58-16.17c-3.88-1.22-8.1.31-10.3,3.73l-51.83,80.54L207.11,4.05c-2.23-3.38-6.44-4.85-10.29-3.62l-49.4,15.83c-3.85,1.23-6.42,4.88-6.27,8.92l3.66,102.34L29.43,194.14c-1.37.79-2.5,1.92-3.3,3.28l-.08.14c-.78,1.37-1.19,2.91-1.19,4.48v2.03l-7.09-9.72c-2.52-3.45-6.93-4.87-10.99-3.55-4.06,1.32-6.78,5.08-6.78,9.35v250.24c0,1.35.32,2.71.9,3.93,0,0,.03.05.03.06.57,1.2,1.41,2.25,2.44,3.09l103.36,84.2c.79.64,1.68,1.14,2.63,1.49.96.36,1.97.55,2.99.56l29.29.49v103.09c0,1.6.44,3.2,1.25,4.58l.04.07c.79,1.35,1.92,2.47,3.28,3.26l111.49,64.37c1.37.79,2.93,1.21,4.52,1.21h.1c1.59,0,3.14-.42,4.52-1.21l111.49-64.37c1.36-.79,2.49-1.91,3.28-3.26l.05-.09c.81-1.39,1.24-2.96,1.24-4.56v-105.17l27.11-1.21c.92-.05,1.86-.23,2.72-.55.01,0,.05-.02.06-.02.86-.32,1.67-.77,2.4-1.33l104.17-80.67c1.1-.85,1.98-1.93,2.59-3.18.63-1.26.95-2.64.95-4.04v-250.96c0-4.27-2.73-8.02-6.78-9.35ZM504.85,446.74l-98.47,76.26-32.81,1.47c-2.34.11-4.55,1.12-6.16,2.82l-.09.09c-1.59,1.68-2.48,3.91-2.48,6.23v108.55l-102.57,59.21-102.57-59.21v-106.71c0-2.37-.95-4.66-2.61-6.35l-.12-.12c-1.66-1.67-3.9-2.62-6.25-2.66l-34.98-.58-97.68-79.57v-220.74l7.09,9.72c2.52,3.45,6.93,4.88,10.99,3.55,4.06-1.32,6.78-5.08,6.78-9.35v-22.13l115.57-66.72c1.41-.81,2.57-2,3.37-3.42l.05-.09c.81-1.44,1.2-3.08,1.14-4.73l-3.61-100.87,36.37-11.65,58.31,88.17c1.68,2.55,4.53,4.07,7.59,4.05h.18c3.05-.02,5.89-1.58,7.54-4.15l55.51-86.26,38.44,12.05-3.53,98.65c-.06,1.62.32,3.23,1.1,4.65l.05.09c.79,1.45,1.97,2.66,3.41,3.5l115.57,66.72v22.13c0,4.27,2.73,8.02,6.79,9.35,4.06,1.32,8.47-.11,10.99-3.55l7.09-9.72v221.33Z"/><path fill="#fcfcfc" d="M469.25,334.64c-3.77-1.23-7.87.09-10.22,3.3l-17.19,23.57-4.43.14.72-34.92,8.02-4.63c2.8-1.63,4.54-4.66,4.54-7.89v-84.82c0-3.26-1.75-6.3-4.57-7.91l-31.39-18.12c-2.8-1.61-6.28-1.62-9.09-.02-2.8,1.6-4.57,4.6-4.61,7.79l-.78,48.59-7.72,10.96-21.25-46.12c-.53-1.16-1.33-2.23-2.29-3.07l-21.76-19.04-17.26-54.41,1.86-52.02c.14-4.06-2.44-7.73-6.32-8.94-3.88-1.22-8.1.31-10.3,3.73l-23.21,36.07c-.96,1.48-1.46,3.19-1.46,4.92l-.44,96.37c-.03,3.1,1.49,5.97,4.11,7.71l17.98,11.85c-7.87,10.93-15.68,23.51-23.29,35.75-8.36,13.45-16.98,27.31-25.39,38.51h-4.09c-8.42-11.15-17.05-24.77-25.42-37.98-7.65-12.07-15.51-24.47-23.41-35.34l18.34-12.92c2.41-1.68,3.87-4.43,3.9-7.37,0-.02,0-.04,0-.06l.59-95.82v-.06c0-1.81-.53-3.56-1.54-5.07l-24.04-36.35c-2.25-3.4-6.54-4.9-10.41-3.64-3.88,1.25-6.48,4.97-6.33,9.02l1.85,51.65-17.26,54.41-21.79,19.06c-.94.84-1.73,1.89-2.26,3.03l-21.26,46.13-7.72-10.96-.78-48.59c-.05-3.22-1.82-6.2-4.62-7.79-2.8-1.59-6.26-1.59-9.08.03l-31.39,18.12c-2.82,1.63-4.57,4.65-4.57,7.91v84.82c0,3.26,1.76,6.3,4.57,7.91l7.99,4.61.71,34.92-4.43-.14-17.2-23.58c-2.34-3.2-6.44-4.52-10.21-3.29-3.77,1.23-6.3,4.72-6.3,8.69v84.57c0,2.76,1.23,5.35,3.36,7.08l73.22,59.64c1.58,1.27,3.56,2,5.6,2.03l79.59,1.33v31.03l-15.56,8.98c-2.82,1.63-4.57,4.65-4.57,7.91v74.05c0,3.24,1.74,6.27,4.57,7.91l64.13,37.03s.04.02.06.03c1.39.79,2.95,1.18,4.51,1.18s3.12-.39,4.51-1.18c.02,0,.04-.02.05-.03l64.15-37.04c2.8-1.63,4.55-4.66,4.55-7.9v-74.05c0-3.27-1.76-6.3-4.6-7.93l-15.24-8.8v-31.45l77.15-3.45c1.9-.08,3.69-.73,5.22-1.91l73.94-57.26s.03-.02.05-.04c2.22-1.74,3.5-4.36,3.5-7.19v-84.56c0-3.97-2.53-7.46-6.3-8.69ZM307.18,136.67s-.04.05-.05.08c.02-.03.04-.06.06-.09h0ZM457.49,423.51l-68.24,52.84-82.87,3.72c-4.9.21-8.74,4.22-8.74,9.13v45.14c0,3.22,1.73,6.24,4.5,7.87.02.01.05.03.07.04l15.26,8.81v63.75l-55.2,31.87-55.2-31.87v-63.75l15.54-8.97c2.83-1.62,4.58-4.66,4.58-7.92v-44.97c0-4.96-4.04-9.06-8.98-9.14l-85.28-1.43-67.51-54.99v-52.94l3.62,4.96c1.66,2.27,4.33,3.68,7.09,3.75l18.19.58c2.49.09,4.95-.88,6.72-2.63,1.78-1.76,2.77-4.2,2.71-6.68l-1.01-49.39c-.08-3.17-1.83-6.11-4.57-7.7l-7.88-4.55v-74.5l13.77-7.95.58,36.16v.05c.04,1.8.6,3.53,1.62,5.01.01.02.03.04.05.06l18.21,25.85c1.87,2.67,5.05,4.15,8.3,3.86,3.26-.29,6.13-2.33,7.48-5.28l26.94-58.47,22.21-19.43s.04-.04.06-.05c1.24-1.1,2.15-2.52,2.63-4.06l18.49-58.29c.31-.98.45-2.04.42-3.06l-.77-21.49,5.05,7.64-.55,88.51-22.17,15.62c-2.04,1.44-3.41,3.68-3.77,6.15-.36,2.47.33,5.01,1.87,6.96,9.23,11.71,18.78,26.78,28.01,41.34,9.49,14.97,19.31,30.45,29.12,42.9.01.02.03.03.04.05,1.74,2.18,4.34,3.43,7.14,3.43h12.87c2.83,0,5.46-1.28,7.18-3.48,9.84-12.48,19.66-28.28,29.16-43.56,9.23-14.84,18.76-30.19,27.96-41.86,1.58-2,2.25-4.59,1.85-7.11-.41-2.52-1.86-4.77-4-6.17l-21.87-14.41.41-88.98,4.01-6.24-.74,20.7c0,.11,0,.22,0,.33,0,.93.15,1.88.43,2.76l18.47,58.23c.5,1.61,1.44,3.04,2.7,4.15l22.21,19.43,26.95,58.49c1.37,2.95,4.24,4.97,7.48,5.27,3.25.29,6.42-1.18,8.29-3.84l18.21-25.85c1.08-1.52,1.66-3.31,1.68-5.17l.58-36.13,13.77,7.95v74.51l-7.88,4.55c-2.75,1.59-4.5,4.53-4.57,7.73l-1.01,49.35c-.06,2.5.93,4.94,2.71,6.7,1.77,1.76,4.23,2.71,6.72,2.63l18.19-.58c2.8-.09,5.44-1.49,7.09-3.75l3.62-4.97v52.8Z"/><path fill="#26f568" d="M219.35,450.67c-2.06,0-4.1-.7-5.75-2.06l-77.7-64.07c-2.81-2.32-3.95-6.09-2.9-9.58l13.77-45.67c.92-3.04,3.36-5.38,6.45-6.15,3.08-.77,6.34.13,8.59,2.37l64.07,64.07c1.7,1.7,2.65,4.01,2.65,6.41l-.14,45.67c-.01,3.49-2.03,6.66-5.19,8.15-1.22.58-2.54.86-3.84.86ZM152.03,374.42l58.34,48.11.07-22.84-50.74-50.74-7.68,25.46Z"/><path fill="#26f568" d="M304.01,450.67c-1.3,0-2.61-.28-3.84-.86-3.16-1.48-5.18-4.66-5.19-8.15l-.14-45.67c0-2.41.94-4.71,2.65-6.41l64.07-64.07c2.25-2.25,5.51-3.15,8.59-2.37,3.08.77,5.53,3.11,6.45,6.15l13.77,45.67c1.05,3.49-.09,7.26-2.9,9.58l-77.7,64.07c-1.65,1.36-3.69,2.06-5.75,2.06ZM312.91,399.69l.07,22.84,58.34-48.11-7.68-25.46-50.74,50.74Z"/></svg></span></header>
-<nav class="nav" aria-label="Main"><button class="navbtn" id="navbtn" type="button" aria-expanded="false" aria-controls="navl" onclick="navTog()"><span class="nb-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nb-t">Menu</span><span class="nb-cur" id="navcur"></span></button><div class="navl" id="navl"><a href="#" data-k="home">Collection</a><a href="#info" data-k="info">Info</a><a href="#vendor" data-k="vendor" id="navvend" hidden>Vendor Dashboard</a><a href="#pos" data-k="pos" id="navpos" hidden>POS</a><a href="#import" data-k="import" id="navimp" hidden>Import</a><a href="#trade" data-k="trade" id="navtrade" hidden>Trades</a><a href="#support" data-k="support">Support</a><a href="#account" data-k="account" id="navacct">Sign in</a><a href="#pro" data-k="pro" id="navpro">Card Vendors Click Here</a><a class="ext" href="https://www.legendarylayers3d.com/" target="_blank" rel="noopener">Shop</a></div></nav>
+<div class="top"><div class="topin"><header class="hd"><a href="#" id="hd" aria-label="Home"><svg viewBox="128 12 366 126" role="img" aria-label="Deck Dex" xmlns="http://www.w3.org/2000/svg"><g id="ddmark" transform="translate(130 15) scale(.1655) translate(-205.9 -135.1)"><path fill="#26f568" d="M371.9,840.4l-2.2-315.5-.6-117.4-.4-86.4c0-2.5-2.3-7.6-4.5-9l-34.8-21.8-108-66.9c-4.4-2.7-10-6.1-9.7-11.8.4-7.6,8.1-14.8,16-16.2l77.8-13.8,94.3-15.8,188.3-30c12.5-2,24.1.4,35.1,6l143,71.8,42.3,21.8c10.5,5.4,15.8,13.9,15.8,26.2l.3,287.3.3,208.9c0,20.5-13.4,26.5-32.3,29.8l-192.2,33.6-207.6,39.1c-5.5,1-11.8-1.6-15.3-4.1s-5.4-8.3-5.5-15.6ZM752.1,242l-43-22-60.3-30.2-33.9-16.9c-4.8-2.8-9.2-5-14.8-6.8l-329.2,52.7,129,80.3,118.4-19.3,233.9-37.7ZM401.6,684.9l.8,141.7,233.4-43.8,71.9-11.8,85.8-14.2-.2-140.1v-90.7s0-79.7,0-79.7l-.2-50.7-.2-30.8v-71.8c-.1-8.3.8-15.9-.7-24.6l-110.3,17.8c-7.7,1.2-12.6,5-16.2,12l-9.1,17.2c-5.5,8.1-13.2,14-22.9,15.8l-68.2,12.7c-7.5,1.4-15.6,1.7-22.1-2.7-17.2-11.5-13.7-30.6-34.3-27.2l-104.9,17.2c-1.6.3-3.9,2.5-4.5,4.1v133.9c.1,0,1.1,66.6,1.1,66.6l.9,149.2Z"/><path fill="#26f568" d="M352.3,837.3l-52.9-37.4-88.7-63.3c-4.7-3.4-4.4-10.7-4.8-16.5V239s143.1,87.6,143.1,87.6l.6,69.2,1.1,194.7,1.7,246.8Z"/><path fill="#fcfcfc" d="M513.7,642.2l28.9-5.9c30.7-8.3,48.5-40.1,39.5-70.7-6.1-18.2-23.6-30.5-42.9-26.7l-47.5,9.3.6,156.8,43.9-8.3c18.4-3.5,35.5-7.7,51.6-17.5,36.5-22.2,59.9-60.6,61.8-103.6,2.1-45.6-23.7-87.3-67.9-99.9-16.7-4.7-33.2-4.2-50-1.2l-76.9,15.6v-38.7c0,0,77.6-16.1,77.6-16.1,39.4-8.1,81.1-1.1,111.9,24.5l17.6,17.6c16,19.8,24.9,43.7,27.8,68.9,7.2,61.4-19,117.1-67.3,154.1-20.1,14.5-41.9,23.5-66.3,28.2l-99.6,19.5-.9-153.3-.3-75.6,82.2-16c23.9-4.7,47.9,4,64,21.1,6.5,7.4,11.3,14.1,14.4,23.4,17,51.2-13.4,106.6-65.7,120.3l-36.2,7.7-.3-33.7Z"/><path fill="#fcfcfc" d="M733,550.9c21-36.1,18.2-78.3-5.2-111.8-7.5-10.8-18.2-18.8-28.6-26.7-4.3-3.3-2-9.4.7-12.5,4.2-4.9,8.6-5.4,13.9-2,35.9,23.9,55.5,65.3,52.2,108.6-1.5,19.4-6.3,37-17.5,53.1-1.5,2.2-7.1,1.5-9.7.3s-5.6-5.2-5.7-9.1Z"/><path fill="#fcfcfc" d="M727.7,511.9c-1.7,16-7.8,35.7-19.6,30.3-2.5-1.1-6.9-5.5-5.4-8.9,14.1-31.8,4.5-67.3-24.5-86.9-2.6-1.8-2.6-8-1.5-10.9,1-2.6,4.3-6.2,8.2-6.2,4.6,0,9,3.5,12.6,6.5,22.1,18.8,33.3,47.1,30.2,76Z"/></g><text id="ddword" x="274" y="91" fill="#26f568" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="44" font-weight="700">Deck Dex</text></svg></a></header>
+<span class="ll" role="img" aria-label="Legendary Layers"><svg viewBox="0 0 522.92 720.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#26f568" d="M307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08ZM307.13,136.75s.04-.05.05-.08h0s-.04.05-.06.08Z"/><path fill="#26f568" d="M516.13,190.81c-4.06-1.32-8.48.1-10.99,3.55h0s-7.09,9.72-7.09,9.72v-2.03c0-1.6-.42-3.17-1.23-4.55l-.05-.08c-.79-1.36-1.93-2.5-3.3-3.28l-115.38-66.61,3.59-100.17c.14-4.06-2.44-7.72-6.33-8.94l-51.58-16.17c-3.88-1.22-8.1.31-10.3,3.73l-51.83,80.54L207.11,4.05c-2.23-3.38-6.44-4.85-10.29-3.62l-49.4,15.83c-3.85,1.23-6.42,4.88-6.27,8.92l3.66,102.34L29.43,194.14c-1.37.79-2.5,1.92-3.3,3.28l-.08.14c-.78,1.37-1.19,2.91-1.19,4.48v2.03l-7.09-9.72c-2.52-3.45-6.93-4.87-10.99-3.55-4.06,1.32-6.78,5.08-6.78,9.35v250.24c0,1.35.32,2.71.9,3.93,0,0,.03.05.03.06.57,1.2,1.41,2.25,2.44,3.09l103.36,84.2c.79.64,1.68,1.14,2.63,1.49.96.36,1.97.55,2.99.56l29.29.49v103.09c0,1.6.44,3.2,1.25,4.58l.04.07c.79,1.35,1.92,2.47,3.28,3.26l111.49,64.37c1.37.79,2.93,1.21,4.52,1.21h.1c1.59,0,3.14-.42,4.52-1.21l111.49-64.37c1.36-.79,2.49-1.91,3.28-3.26l.05-.09c.81-1.39,1.24-2.96,1.24-4.56v-105.17l27.11-1.21c.92-.05,1.86-.23,2.72-.55.01,0,.05-.02.06-.02.86-.32,1.67-.77,2.4-1.33l104.17-80.67c1.1-.85,1.98-1.93,2.59-3.18.63-1.26.95-2.64.95-4.04v-250.96c0-4.27-2.73-8.02-6.78-9.35ZM504.85,446.74l-98.47,76.26-32.81,1.47c-2.34.11-4.55,1.12-6.16,2.82l-.09.09c-1.59,1.68-2.48,3.91-2.48,6.23v108.55l-102.57,59.21-102.57-59.21v-106.71c0-2.37-.95-4.66-2.61-6.35l-.12-.12c-1.66-1.67-3.9-2.62-6.25-2.66l-34.98-.58-97.68-79.57v-220.74l7.09,9.72c2.52,3.45,6.93,4.88,10.99,3.55,4.06-1.32,6.78-5.08,6.78-9.35v-22.13l115.57-66.72c1.41-.81,2.57-2,3.37-3.42l.05-.09c.81-1.44,1.2-3.08,1.14-4.73l-3.61-100.87,36.37-11.65,58.31,88.17c1.68,2.55,4.53,4.07,7.59,4.05h.18c3.05-.02,5.89-1.58,7.54-4.15l55.51-86.26,38.44,12.05-3.53,98.65c-.06,1.62.32,3.23,1.1,4.65l.05.09c.79,1.45,1.97,2.66,3.41,3.5l115.57,66.72v22.13c0,4.27,2.73,8.02,6.79,9.35,4.06,1.32,8.47-.11,10.99-3.55l7.09-9.72v221.33Z"/><path fill="#fcfcfc" d="M469.25,334.64c-3.77-1.23-7.87.09-10.22,3.3l-17.19,23.57-4.43.14.72-34.92,8.02-4.63c2.8-1.63,4.54-4.66,4.54-7.89v-84.82c0-3.26-1.75-6.3-4.57-7.91l-31.39-18.12c-2.8-1.61-6.28-1.62-9.09-.02-2.8,1.6-4.57,4.6-4.61,7.79l-.78,48.59-7.72,10.96-21.25-46.12c-.53-1.16-1.33-2.23-2.29-3.07l-21.76-19.04-17.26-54.41,1.86-52.02c.14-4.06-2.44-7.73-6.32-8.94-3.88-1.22-8.1.31-10.3,3.73l-23.21,36.07c-.96,1.48-1.46,3.19-1.46,4.92l-.44,96.37c-.03,3.1,1.49,5.97,4.11,7.71l17.98,11.85c-7.87,10.93-15.68,23.51-23.29,35.75-8.36,13.45-16.98,27.31-25.39,38.51h-4.09c-8.42-11.15-17.05-24.77-25.42-37.98-7.65-12.07-15.51-24.47-23.41-35.34l18.34-12.92c2.41-1.68,3.87-4.43,3.9-7.37,0-.02,0-.04,0-.06l.59-95.82v-.06c0-1.81-.53-3.56-1.54-5.07l-24.04-36.35c-2.25-3.4-6.54-4.9-10.41-3.64-3.88,1.25-6.48,4.97-6.33,9.02l1.85,51.65-17.26,54.41-21.79,19.06c-.94.84-1.73,1.89-2.26,3.03l-21.26,46.13-7.72-10.96-.78-48.59c-.05-3.22-1.82-6.2-4.62-7.79-2.8-1.59-6.26-1.59-9.08.03l-31.39,18.12c-2.82,1.63-4.57,4.65-4.57,7.91v84.82c0,3.26,1.76,6.3,4.57,7.91l7.99,4.61.71,34.92-4.43-.14-17.2-23.58c-2.34-3.2-6.44-4.52-10.21-3.29-3.77,1.23-6.3,4.72-6.3,8.69v84.57c0,2.76,1.23,5.35,3.36,7.08l73.22,59.64c1.58,1.27,3.56,2,5.6,2.03l79.59,1.33v31.03l-15.56,8.98c-2.82,1.63-4.57,4.65-4.57,7.91v74.05c0,3.24,1.74,6.27,4.57,7.91l64.13,37.03s.04.02.06.03c1.39.79,2.95,1.18,4.51,1.18s3.12-.39,4.51-1.18c.02,0,.04-.02.05-.03l64.15-37.04c2.8-1.63,4.55-4.66,4.55-7.9v-74.05c0-3.27-1.76-6.3-4.6-7.93l-15.24-8.8v-31.45l77.15-3.45c1.9-.08,3.69-.73,5.22-1.91l73.94-57.26s.03-.02.05-.04c2.22-1.74,3.5-4.36,3.5-7.19v-84.56c0-3.97-2.53-7.46-6.3-8.69ZM307.18,136.67s-.04.05-.05.08c.02-.03.04-.06.06-.09h0ZM457.49,423.51l-68.24,52.84-82.87,3.72c-4.9.21-8.74,4.22-8.74,9.13v45.14c0,3.22,1.73,6.24,4.5,7.87.02.01.05.03.07.04l15.26,8.81v63.75l-55.2,31.87-55.2-31.87v-63.75l15.54-8.97c2.83-1.62,4.58-4.66,4.58-7.92v-44.97c0-4.96-4.04-9.06-8.98-9.14l-85.28-1.43-67.51-54.99v-52.94l3.62,4.96c1.66,2.27,4.33,3.68,7.09,3.75l18.19.58c2.49.09,4.95-.88,6.72-2.63,1.78-1.76,2.77-4.2,2.71-6.68l-1.01-49.39c-.08-3.17-1.83-6.11-4.57-7.7l-7.88-4.55v-74.5l13.77-7.95.58,36.16v.05c.04,1.8.6,3.53,1.62,5.01.01.02.03.04.05.06l18.21,25.85c1.87,2.67,5.05,4.15,8.3,3.86,3.26-.29,6.13-2.33,7.48-5.28l26.94-58.47,22.21-19.43s.04-.04.06-.05c1.24-1.1,2.15-2.52,2.63-4.06l18.49-58.29c.31-.98.45-2.04.42-3.06l-.77-21.49,5.05,7.64-.55,88.51-22.17,15.62c-2.04,1.44-3.41,3.68-3.77,6.15-.36,2.47.33,5.01,1.87,6.96,9.23,11.71,18.78,26.78,28.01,41.34,9.49,14.97,19.31,30.45,29.12,42.9.01.02.03.03.04.05,1.74,2.18,4.34,3.43,7.14,3.43h12.87c2.83,0,5.46-1.28,7.18-3.48,9.84-12.48,19.66-28.28,29.16-43.56,9.23-14.84,18.76-30.19,27.96-41.86,1.58-2,2.25-4.59,1.85-7.11-.41-2.52-1.86-4.77-4-6.17l-21.87-14.41.41-88.98,4.01-6.24-.74,20.7c0,.11,0,.22,0,.33,0,.93.15,1.88.43,2.76l18.47,58.23c.5,1.61,1.44,3.04,2.7,4.15l22.21,19.43,26.95,58.49c1.37,2.95,4.24,4.97,7.48,5.27,3.25.29,6.42-1.18,8.29-3.84l18.21-25.85c1.08-1.52,1.66-3.31,1.68-5.17l.58-36.13,13.77,7.95v74.51l-7.88,4.55c-2.75,1.59-4.5,4.53-4.57,7.73l-1.01,49.35c-.06,2.5.93,4.94,2.71,6.7,1.77,1.76,4.23,2.71,6.72,2.63l18.19-.58c2.8-.09,5.44-1.49,7.09-3.75l3.62-4.97v52.8Z"/><path fill="#26f568" d="M219.35,450.67c-2.06,0-4.1-.7-5.75-2.06l-77.7-64.07c-2.81-2.32-3.95-6.09-2.9-9.58l13.77-45.67c.92-3.04,3.36-5.38,6.45-6.15,3.08-.77,6.34.13,8.59,2.37l64.07,64.07c1.7,1.7,2.65,4.01,2.65,6.41l-.14,45.67c-.01,3.49-2.03,6.66-5.19,8.15-1.22.58-2.54.86-3.84.86ZM152.03,374.42l58.34,48.11.07-22.84-50.74-50.74-7.68,25.46Z"/><path fill="#26f568" d="M304.01,450.67c-1.3,0-2.61-.28-3.84-.86-3.16-1.48-5.18-4.66-5.19-8.15l-.14-45.67c0-2.41.94-4.71,2.65-6.41l64.07-64.07c2.25-2.25,5.51-3.15,8.59-2.37,3.08.77,5.53,3.11,6.45,6.15l13.77,45.67c1.05,3.49-.09,7.26-2.9,9.58l-77.7,64.07c-1.65,1.36-3.69,2.06-5.75,2.06ZM312.91,399.69l.07,22.84,58.34-48.11-7.68-25.46-50.74,50.74Z"/></svg></span>
+<nav class="nav" aria-label="Main"><button class="navbtn" id="navbtn" type="button" aria-expanded="false" aria-controls="navl" onclick="navTog()"><span class="nb-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nb-t">Menu</span><span class="nb-cur" id="navcur"></span></button><div class="navl" id="navl"><a href="#" data-k="home">Collection</a><a href="#info" data-k="info">Info</a><a href="#vendor" data-k="vendor" id="navvend" hidden>Vendor Dashboard</a><a href="#pos" data-k="pos" id="navpos" hidden>POS</a><a href="#import" data-k="import" id="navimp" hidden>Import</a><a href="#trade" data-k="trade" id="navtrade" hidden>Trades</a><a href="#support" data-k="support">Support</a><a href="#account" data-k="account" id="navacct">Sign in</a><a href="#pro" data-k="pro" id="navpro">Card Vendors Click Here</a><a class="ext" href="https://www.legendarylayers3d.com/" target="_blank" rel="noopener">Shop</a></div></nav></div></div>
 <main id="app"></main>
-<footer class="ft"><p style="margin:0">Deck Dex is Made by Legendary Layers · <a href="#support">Contact Support</a></p></footer>
+<footer class="ft"><svg class="ftl" viewBox="128 12 440 126" role="img" aria-label="Deck Dex. Scan, track, collect." xmlns="http://www.w3.org/2000/svg"><use href="#ddmark"/><use href="#ddword" y="-7"/><text x="277" y="114" fill="#fcfcfc" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600" letter-spacing="3">SCAN · TRACK · COLLECT</text></svg><p style="margin:0">Deck Dex is Made by Legendary Layers · <a href="#support">Contact Support</a></p></footer>
 <script>
 var KEY='pkbox:v1',S={boxes:{}},q='';
 try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||S;if(!S.boxes)S.boxes={}}catch(e){}
@@ -648,7 +916,7 @@ function setBoxGame(k){var b=cur();if(!b||b.cards.length)return;b.game=k;NEWG=k;
 function render(){view();bar()}
 function view(){
   var id=location.hash.slice(1),app=$('#app');if(id.indexOf('=')>-1||id=='home')id='';want='';
-  demoMode();navSet();
+  demoMode();navSet();document.body.setAttribute('data-w',/^(|info|pro|pos|import|trade|inventory|vendor.*|buy.*|orders.*|demo.*|shop\/.*|booth\/.*)$/.test(id)&&id!='import'||S.boxes[id]?'wide':'narrow');
   brandNow();
   if(id.indexOf('booth/')!==0)document.documentElement.classList.remove('kiosk');
   if(id.indexOf('booth/')==0){var bp=id.slice(6).split('/');return boothView(app,bp[0],bp[1]=='kiosk')}
@@ -719,10 +987,14 @@ function demoArrange(){
   var st=document.querySelector('#app .stats');if(st)st.parentNode.insertBefore(add,st.nextSibling);
   add.insertAdjacentHTML('afterbegin','<p class="note" style="margin:0 0 8px">Try adding cards to this demo box. They disappear when you leave the demo.</p>');
 }
+/* box page: price and add-card tools in one column, the card list in the other */
+function boxLayout(){var app=$('#app'),st=app.querySelector('.stats'),sq=$('#sq'),end=$('#lst');if(!st||!sq||!end)return;
+  var g=document.createElement('div'),a=document.createElement('div'),m=document.createElement('div'),n=st.nextSibling,to=a,nx;g.className='bxgrid';a.className='bxside';m.className='bxmain';
+  while(n){nx=n.nextSibling;if(n===sq.parentNode||n.id=='sortp'||n.id=='movep')to=m;to.appendChild(n);if(n===end)break;n=nx}
+  g.appendChild(a);g.appendChild(m);st.parentNode.insertBefore(g,st.nextSibling)}
 function demoHome(app){
   var h='<a class="back" href="#">← Back</a><h1>Try Deck Dex</h1><p class="sub">These sample boxes show what Deck Dex does once your box is registered. Open one to search, sort and filter its cards. Nothing here is saved, and you don’t need an account.</p>';
-  Object.keys(S.boxes).forEach(function(i){var b=S.boxes[i],t=totals(b);
-    h+='<a class="card boxlink" href="#'+i+'"><span><b>'+esc(b.name)+'</b><br><small>'+GSHORT[gameOf(b)]+' · '+t.t+' cards · '+t.u+' unique'+(t.pc?' · ~'+fmt(t.v):'')+'</small></span><span class="chip">Demo</span></a>'});
+  h+='<div class="boxes">'+Object.keys(S.boxes).map(function(i){return boxTile(i,S.boxes[i],'Demo')}).join('')+'</div>';
   h+=shopCard('Like what you see?','Get a Deck Dex Box from Legendary Layers, and track your own cards the same way.');
   app.innerHTML=h;
 }
@@ -750,7 +1022,7 @@ function infoView(app){
      '<li><b>Use it like an app:</b> in your browser’s share menu, choose Add to Home Screen.</li>'+
      '<li>Your boxes are saved to your account, so they’re there on any device you sign in on.</li><li><b>Giving a box away?</b> Open the box, create a transfer code and give it to the new owner. They tap the box, sign in and enter the code.</li></ul></div>';
   h+=shopCard('Don’t have a Deck Dex Box yet?','Get yours from Legendary Layers.','big');
-  app.innerHTML=h;
+  app.innerHTML=h;app.querySelectorAll('.isec').forEach(function(e,i){if(i%2)e.classList.add('flip')});
   infoRun();
 }
 function infoRun(){
@@ -772,12 +1044,16 @@ function navSet(){var id=location.hash.slice(1),k=(id=='info'||id=='account'||id
 
 var LLSHOP='https://www.legendarylayers3d.com/';
 function shopCard(title,msg,cls){return'<div class="card shop'+(cls?' '+cls:'')+'"><div class="t"><b>'+title+'</b><p>'+msg+'</p></div><a class="btn" href="'+LLSHOP+'" target="_blank" rel="noopener">Shop Deck Dex</a></div>'}
+/* a box on the collection page: its three most valuable cards stand up behind the front panel */
+function boxTile(i,b,tag){var t=totals(b),cs=b.cards.filter(function(c){return imgs(c).lo}).sort(function(x,y){return(cv(y)||0)-(cv(x)||0)}).slice(0,3),pics=cs.map(function(c){return thumb(c).replace('class="th"','loading="lazy"').replace(/ data-hi2?="[^"]*"/g,'').replace(/ alt="[^"]*"/,' alt=""')}).reverse();
+  while(pics.length<3)pics.unshift('<i></i>');
+  return'<a class="bx" href="#'+i+'"><span class="bxc" aria-hidden="true">'+pics.join('')+'</span><span class="bxf"><span><b>'+esc(b.name)+'</b><small>'+GSHORT[gameOf(b)]+(tag?' · '+tag:'')+'</small></span><span class="bxv"><strong>'+(t.pc?fmt(t.v):'—')+'</strong><span>'+t.t+(b.cards.some(isItem)?' item':' card')+(t.t==1?'':'s')+' · '+t.u+' unique</span></span></span></a>'}
+function heroMark(){return'<div class="hmark" aria-hidden="true"><i style="--d:56%;--o:.55"></i><i style="--d:78%;--o:.3"></i><i style="--d:100%;--o:.14"></i><svg viewBox="200 130 600 735">'+BOXPATHS+'</svg></div>'}
 function home(app){
-  var inv=Object.keys(S.boxes).filter(isInv),ids=Object.keys(S.boxes).filter(function(i){return!isInv(i)}),h='<h1>Register a Box</h1><p class="sub">Scan your box to register it and start tracking its cards.</p>';
+  var inv=Object.keys(S.boxes).filter(isInv),ids=Object.keys(S.boxes).filter(function(i){return!isInv(i)}),h=ids.length?'<div class="hello"><div><h1>Collection</h1><p class="sub">Scan another box to register it and start tracking its cards.</p></div></div>'
+    :'<section class="hero"><div><h1>Register a Box</h1><p class="sub">Scan your box to register it and start tracking its cards.</p><div class="row"><a class="btn" href="#info">How it works</a>'+(U?'':'<a class="btn sec" href="#account">Sign in</a>')+'</div></div>'+heroMark()+'</section>';
   if(FLASH)h='<div class="card acct" role="status">'+esc(FLASH)+'</div>'+h;
-  if(!ids.length)h+='<div class="empty">No boxes yet. Scan your box to register it.</div>';
-  ids.forEach(function(i){var b=S.boxes[i],t=totals(b);
-    h+='<a class="card boxlink" href="#'+i+'"><span><b>'+esc(b.name)+'</b><br><small>'+GSHORT[gameOf(b)]+' · '+t.t+(b.cards.some(isItem)?' items':' cards')+' · '+t.u+' unique'+(t.pc?' · ~'+fmt(t.v):'')+'</small></span><span class="chip">'+i+'</span></a>'});
+  if(ids.length)h+='<div class="boxes">'+ids.map(function(i){return boxTile(i,S.boxes[i],'')}).join('')+'</div>';
   var it=0;inv.forEach(function(i){it+=totals(S.boxes[i]).t});if(it)h+='<a class="card boxlink invlink" href="#inventory"><span><b>'+waitName()+'</b><br><small>'+it+' card'+(it==1?'':'s')+' to sort into boxes</small></span><span class="chip">Sort</span></a>';
   if(U)h+='<a class="card boxlink qrhl" href="#vendor/qr"><span><b>Use boxes you already own</b><br><small>Make QR code tags for deck boxes, binders or storage without a Deck Dex tag. Print them, stick them on, and any phone camera opens the box.</small></span><span class="chip">QR tags</span></a>';
   h+=shopCard(U&&ids.length?'Need another box?':'Don\u2019t have a Deck Dex Box yet?','Get yours from Legendary Layers.','big');
@@ -825,6 +1101,7 @@ function boxView(app,id,b){
   if(!INDEMO&&CODE.test(id)&&U&&sb)h+='<div class="card xfer" id="xfer"><p class="note" style="margin:0">Loading\u2026</p></div>';
   app.innerHTML=h;filtBar();list();impDraw();scanDraw();if(inv)sortBar();if(CODE.test(id)&&U&&!INDEMO){vdelSlot(id);if(MOVEON!==id){MOVEON=null;MVOPEN=false;SEL={}}moveSlot(id)}
   if(INDEMO)demoArrange();
+  boxLayout();
   if($('#xfer'))xferLoad(id);
   if($('#lstb')&&!INDEMO)myVendor().then(function(v){var bt=$('#lstb');if(v&&v.paid&&bt){bt.hidden=false;lstDraw()}});
   var hh=location.hash;fillTypes().then(function(ch){if(ch&&location.hash==hh){filtBar();list()}});
@@ -1856,7 +2133,7 @@ async function xAccept(id){
 }
 
 /* ---- vendor accounts: card shops can brand their Deck Dex ---- */
-var VFONTS=['Geist','Poppins','Montserrat','Oswald','Nunito','Space Grotesk','Playfair Display','Bebas Neue','Bangers','Press Start 2P'];
+var VFONTS=['Poppins','Geist','Montserrat','Oswald','Nunito','Space Grotesk','Playfair Display','Bebas Neue','Bangers','Press Start 2P'];
 var VEND=null,VENDU='',BRANDS={},CURB=null,VDRAFT=null;
 var VENDP=null;
 async function myVendor(force){if(!sb||!U)return null;if(VENDU!==U.id){VENDU=U.id;VEND=undefined;VENDP=null}
@@ -1870,7 +2147,7 @@ function mix(a,b,t){var x=hx(a),y=hx(b);return toHex([0,1,2].map(function(i){ret
 function lum(h){var c=hx(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function contrast(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
 function fontUrl(f){return'https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@400;600;700&display=swap'}
-function loadFont(f){if(!f||f=='Geist'||VFONTS.indexOf(f)<0)return;var id='vf-'+f.replace(/\W/g,'');if(document.getElementById(id))return;var l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=fontUrl(f);document.head.appendChild(l)}
+function loadFont(f){if(!f||f=='Poppins'||VFONTS.indexOf(f)<0)return;var id='vf-'+f.replace(/\W/g,'');if(document.getElementById(id))return;var l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=fontUrl(f);document.head.appendChild(l)}
 // the colors for a brand: everything is worked out from the background and accent, so text always stays readable
 function brandVars(b){
   var bg=hexOk(b.bg)?b.bg:'#041422',acc=hexOk(b.acc)?b.acc:'#26f568',dark=lum(bg)<.35,ink=dark?'#f3f8fa':'#111a20';
@@ -2107,7 +2384,7 @@ async function vendorLoad(){
     if(location.hash.slice(1)=='account'&&VWAIT){el.querySelector('#vbm').textContent='Payment received? Your vendor account turns on within a minute. This page checks automatically.';setTimeout(function(){if(VWAIT-->0&&$('#vend'))vendorLoad()},4000)}
     return}
   VWAIT=0;if(location.hash.slice(1)!='vendor'){el.innerHTML=vendorLink();return}
-  VDRAFT=VDRAFT||{name:v.name||'',slug:v.slug||'',bg:(v.brand||{}).bg||'#041422',acc:(v.brand||{}).acc||'#26f568',font:(v.brand||{}).font||'Geist',logo:(v.brand||{}).logo||'',link:(v.brand||{}).link||''};
+  VDRAFT=VDRAFT||{name:v.name||'',slug:v.slug||'',bg:(v.brand||{}).bg||'#041422',acc:(v.brand||{}).acc||'#26f568',font:(v.brand||{}).font||'Poppins',logo:(v.brand||{}).logo||'',link:(v.brand||{}).link||''};
   var d=VDRAFT,opts=VFONTS.map(function(f){return'<option'+(f==d.font?' selected':'')+'>'+f+'</option>'}).join('');
   var bb=v.brand||{},brandHtml=VBOPEN?('<b class="vh" id="vbrand">Your shop branding</b><p class="note" style="margin:6px 0 12px">Your logo, colors and font show across Deck Dex while you’re signed in, and on your shop page.</p>'
    +'<div class="vgrid"><div>'
