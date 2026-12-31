@@ -724,6 +724,9 @@ select.pr.cnd{font-weight:600;padding-left:11px;min-height:32px}
 @media (max-width:560px){.cndq span{flex:1 1 100%}}
 .trside #trq{width:100%;max-width:100%}
 @media (max-width:700px){.item:has(>.selbox){position:relative}.item>.selbox{position:absolute;left:6px;top:22px;z-index:2;width:26px;height:26px;margin:0;box-shadow:0 0 0 3px var(--s1);border-radius:6px}}
+.qin{width:58px;min-height:40px;padding:4px 2px;margin:0;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;border-radius:8px;border-color:var(--line2);background:var(--s1)}
+.shqty .qin{min-height:44px}
+.cline .qty{justify-self:start;width:max-content}
 /* box shop */
 .bpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;align-items:start}
 .bp{background:var(--panel);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
@@ -1126,12 +1129,12 @@ function bxList(){var el=$('#bpl');if(!el)return;var l=BXS.shop.products;
      +(p.stock!=null&&p.stock>0&&p.stock<=5?'<p class="note">Only '+p.stock+' left</p>':'')+'</div></article>'}).join('')
    :'<div class="empty">No products for sale yet.'+(BXS.admin?' Add your first one in Manage shop.':'')+'</div>'}
 function bxAdd(id){var p=bxProd(id),c=BXS.pick[id];bxStep(id+'|'+(p.colors.indexOf(c)<0?p.colors[0]||'':c),1)}
-function bxStep(k,d){var c=bxCart(),x=bxKey(k),p=bxProd(x.id);if(!p)return;if(d>0&&((p.stock!=null&&bxCount(p.id)>=p.stock)||(c[k]||0)>=20))return;
+function bxStep(k,d){var c=bxCart(),x=bxKey(k),p=bxProd(x.id);if(!p)return;if(d>0){d=Math.min(d,20-(c[k]||0),p.stock!=null?p.stock-bxCount(p.id):20);if(d<1)return}
   c[k]=(c[k]||0)+d;if(c[k]<1)delete c[k];bxCart(c);BXS.msg='';bxList();bxCartDraw()}
 function bxCartDraw(){var el=$('#bpc');if(!el)return;var c=bxCart(),t=bxTotals(),s=BXS.shop,ks=Object.keys(c),bar=$('#bpbar');
   if(bar){bar.hidden=!t.n;bar.textContent='Cart · '+t.n+' item'+(t.n==1?'':'s')+' · '+money(t.sub)}
   var h='<h2>Your Cart</h2>'+(ks.length?'<div class="shlines">'+ks.map(function(k){var x=bxKey(k),p=bxProd(x.id);if(!p)return'';var q="'"+esc(k.replace(/\\/g,'\\\\').replace(/'/g,"\\'"))+"'";
-     return'<div class="shline"><span><b>'+esc(p.name)+'</b>'+(x.color?'<small>'+esc(x.color)+'</small>':'')+'</span><span class="shqty"><button class="ghost" aria-label="One less" onclick="bxStep('+q+',-1)">−</button><b>'+c[k]+'</b><button class="ghost" aria-label="One more" onclick="bxStep('+q+',1)"'+(p.stock!=null&&bxCount(p.id)>=p.stock?' disabled':'')+'>+</button></span><span class="shp">'+money(p.price*c[k])+'</span></div>'}).join('')+'</div>':'<p class="note">Your cart is empty.</p>');
+     return'<div class="shline"><span><b>'+esc(p.name)+'</b>'+(x.color?'<small>'+esc(x.color)+'</small>':'')+'</span><span class="shqty"><button class="ghost" aria-label="One less" onclick="bxStep('+q+',-1)">−</button>'+qtyIn('bxStep('+q+',',c[k])+'<button class="ghost" aria-label="One more" onclick="bxStep('+q+',1)"'+(p.stock!=null&&bxCount(p.id)>=p.stock?' disabled':'')+'>+</button></span><span class="shp">'+money(p.price*c[k])+'</span></div>'}).join('')+'</div>':'<p class="note">Your cart is empty.</p>');
   if(s.pickup_on)h+='<div class="vint shm" role="group" aria-label="Delivery">'+[['ship','Ship to me'],['pickup','Local pickup']].map(function(m){return'<button aria-pressed="'+(BXS.method==m[0])+'" class="'+(BXS.method==m[0]?'on':'')+'" onclick="BXS.method=\''+m[0]+'\';bxCartDraw()">'+m[1]+'</button>'}).join('')+'</div>';
   if(BXS.method=='pickup')h+='<p class="note">'+esc(s.pickup_note||'We’ll email you when it’s ready to pick up.')+'</p>';
   else if(s.free_over!=null&&s.ship&&t.sub<s.free_over)h+='<p class="note">Free shipping on orders of '+money(s.free_over)+' or more.</p>';
@@ -1299,6 +1302,14 @@ function doCond(i,n){var b=cur(),q0=CNDQ,at;CNDQ=null;if(!b||!q0||q0.id!=i)retur
   else if(n>=c.qty)c.cond=q0.to;
   else{var d=JSON.parse(JSON.stringify(c));d.id=newCid();d.qty=n;d.cond=q0.to;delete d.cmd;delete d.own;c.qty-=n;b.cards.splice(at+1,0,d)}
   var y=scrollY;save();render();scrollTo(0,y)}
+/* type a quantity: qtyIn(call,q) goes between − and +. call is the start of a call that takes the change last. */
+function qtyIn(call,q){return'<input class="qin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Quantity" value="'+q+'" data-q="'+q+'" onfocus="var e=this;setTimeout(function(){try{e.select()}catch(x){}},0)" onkeydown="if(event.key==\'Enter\'){event.preventDefault();this.blur()}" onchange="var d=qtyD(this);if(d){'+call+'d);if(this.isConnected&&!this.dataset.keep)this.value=this.dataset.q}">'}
+function qtyD(e){var v=String(e.value).trim(),q=+e.dataset.q;if(!/^\d{1,4}$/.test(v)){e.value=q;return 0}return +v-q}
+/* cards in a box: save right away, then redraw once nobody is typing, so the next tap isn't lost */
+var QTYT=0;
+function qtyChg(i,d){var b=cur(),c=b&&b.cards.filter(function(x){return x.id==i})[0],e=document.activeElement,a;if(!c)return;if(c.qty+d<1){chg(i,d);return}
+  c.qty+=d;save();a=document.querySelector('.qin[data-c="'+i+'"]');if(a){a.dataset.q=c.qty;a.value=c.qty}
+  clearTimeout(QTYT);var h=location.hash;QTYT=setTimeout(function go(){if(location.hash!=h)return;var t=document.activeElement;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName)){QTYT=setTimeout(go,250);return}var y=scrollY;render();scrollTo(0,y)},220)}
 function list(){
   var id=location.hash.slice(1),b=S.boxes[id],el=$('#list');if(!b||!el)return;
   var f=q.trim().toLowerCase(),rows=sortRows(fltRows(b.cards).filter(function(c){return !f||(c.name+' '+c.set+' '+c.num).toLowerCase().indexOf(f)>-1}));
@@ -1312,7 +1323,7 @@ function list(){
   function row(c){
     var cb=mtg&&!isItem(c)&&(c.cmd||c.ce)?'<button class="ghost phbtn cmdbtn" onclick="setCmd(\''+c.id+'\')">'+(c.cmd?'Remove as Commander':'Set as Commander')+'</button> ':'';
     return '<div class="item">'+(inv?'<input type="checkbox" class="selbox" aria-label="Select '+esc(c.name)+'"'+(SEL[c.id]?' checked':'')+' onchange="selTog(\''+c.id+'\',this.checked)">':'')+thumb(c)+'<div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&(c.g=='ygo'?c.num:'#'+c.num)].filter(Boolean).join(' · '))+'</small>'+(isItem(c)?'':priced(c)?' <small>· ~'+fmt(cv(c))+' each</small>':'')+' '+(isItem(c)?'<span class="chip kchip">'+esc(kindChip(c))+'</span>':condSel(c))+' '+(canPhoto(c)?'<button class="ghost phbtn" onclick="photoPick(\''+c.id+'\')">'+(c.own?'Change photo':'Add photo')+'</button> ':'')+(isItem(c)?'<label class="vpin">Price $<input type="number" min="0" step="0.01" value="'+(hasVp(c)?c.vp.toFixed(2):'')+'" placeholder="0.00" aria-label="Your price for '+esc(c.name)+'" onchange="setVp(\''+c.id+'\',this.value)"></label> ':'')+(c.cat?'<span class="chip">'+esc(c.cat)+'</span> ':'')+(c.ty?'<span class="chip">'+esc(c.ty)+'</span> ':'')+prSel(c)+(cb?' '+cb:'')+'</div>'
-    +'<div class="qty"><button onclick="chg(\''+c.id+'\',-1)" aria-label="Fewer">−</button><b>'+c.qty+'</b><button onclick="chg(\''+c.id+'\',1)" aria-label="More">+</button></div>'
+    +'<div class="qty"><button onclick="chg(\''+c.id+'\',-1)" aria-label="Fewer">−</button>'+qtyIn('qtyChg(\''+c.id+'\',',c.qty).replace('class="qin"','class="qin" data-keep="1" data-c="'+c.id+'"')+'<button onclick="chg(\''+c.id+'\',1)" aria-label="More">+</button></div>'
     +'<button class="ghost" onclick="rm(\''+c.id+'\')" aria-label="Remove">✕</button>'+condAsk(c)+'</div>'}
   el.innerHTML=fc+hint+(cmds.length?'<div class="cmdsec"><h3 class="cmdh">'+(cmds.length>1?'Commanders':'Commander')+'</h3>'+cmds.map(row).join('')+'</div>'+(rows.length?'<h3 class="cmdh deckh">The Deck</h3>':''):'')+rows.map(row).join('');
 }
@@ -2441,7 +2452,7 @@ function shopCart(){var el=$('#shcart'),cat=SHOP.cat;if(!el)return;var t=shopTot
   var bar=$('#shbar');if(bar){bar.hidden=!t.n;bar.textContent='Cart · '+t.n+' item'+(t.n==1?'':'s')+' · '+fmt(t.sub)}
   var h='<h2>Your Cart</h2>';
   if(!keys.length)h+='<p class="note">Your cart is empty. Tap <b>Add</b> on anything you like.</p>';
-  else h+='<div class="shlines">'+keys.map(function(k){var x=shopFind(k);if(!x)return'';return'<div class="shline"><span><b>'+esc(x.name)+'</b><small>'+esc([x.set,x.num&&'#'+x.num,kindChip(x)].filter(Boolean).join(' · '))+'</small></span><span class="shqty"><button class="ghost" aria-label="One less" onclick="shopAdd(\''+esc(k)+'\',-1)">−</button><b>'+t.cart[k]+'</b><button class="ghost" aria-label="One more" onclick="shopAdd(\''+esc(k)+'\',1)"'+(t.cart[k]>=x.qty?' disabled':'')+'>+</button></span><span class="shp">'+fmt(x.price*t.cart[k])+'</span></div>'}).join('')+'</div>';
+  else h+='<div class="shlines">'+keys.map(function(k){var x=shopFind(k);if(!x)return'';return'<div class="shline"><span><b>'+esc(x.name)+'</b><small>'+esc([x.set,x.num&&'#'+x.num,kindChip(x)].filter(Boolean).join(' · '))+'</small></span><span class="shqty"><button class="ghost" aria-label="One less" onclick="shopAdd(\''+esc(k)+'\',-1)">−</button>'+qtyIn('shopAdd(\''+esc(k)+'\',',t.cart[k])+'<button class="ghost" aria-label="One more" onclick="shopAdd(\''+esc(k)+'\',1)"'+(t.cart[k]>=x.qty?' disabled':'')+'>+</button></span><span class="shp">'+fmt(x.price*t.cart[k])+'</span></div>'}).join('')+'</div>';
   if(cat.ship_on&&cat.pickup_on)h+='<div class="vint shm" role="tablist"><button class="'+(SHOP.method=='ship'?'on':'')+'" onclick="SHOP.method=\'ship\';shopCart()">Ship to me</button><button class="'+(SHOP.method=='pickup'?'on':'')+'" onclick="SHOP.method=\'pickup\';shopCart()">Local pickup</button></div>';
   if(SHOP.method=='pickup')h+='<p class="note">Pick up at '+esc(SHOP.v.name)+(cat.pickup_note?': '+esc(cat.pickup_note):'. The shop will tell you when it’s ready.')+'</p>';
   else if(cat.ship_free_over!=null&&t.n&&t.sub<+cat.ship_free_over)h+='<p class="note">Free shipping on orders of '+fmt(+cat.ship_free_over)+' or more.</p>';
@@ -2764,7 +2775,7 @@ function trQ(side,i,dlt){var L=side?TR.get:TR.give,l=L[i];if(!l)return;
   if(side)l.qty=Math.max(0,l.qty+dlt);else{var c=posCard(l.box,l.card);l.qty=Math.max(0,Math.min(c?c.qty:0,l.qty+dlt))}
   if(!l.qty)L.splice(i,1);trFind();trLines();trSum()}
 // quantity stepper; call is the start of a call that takes the change last, e.g. "trQ(0,2,"
-function qtyHtml(call,q){return'<div class="qty"><button onclick="'+call+'-1)" aria-label="Fewer">−</button><b>'+q+'</b><button onclick="'+call+'1)" aria-label="More">+</button></div>'}
+function qtyHtml(call,q){return'<div class="qty"><button onclick="'+call+'-1)" aria-label="Fewer">−</button>'+qtyIn(call,q)+'<button onclick="'+call+'1)" aria-label="More">+</button></div>'}
 function trLines(){var g=$('#trg'),t=$('#trt');
   if(g)g.innerHTML=TR.give.length?'<div class="trl">'+TR.give.map(function(l,i){var c=posCard(l.box,l.card)||{name:'(no longer there)'},v=cv(c);
       return'<div class="cline"><div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,kindChip(c)].filter(Boolean).join(' · '))+'</small><small class="posbox">From '+esc((S.boxes[l.box]||{}).name||'')+(v!=null?' · ~'+fmt(v*l.qty):'')+'</small></div>'+qtyHtml('trQ(0,'+i+',',l.qty)+'</div>'}).join('')+'</div>'
@@ -3574,7 +3585,7 @@ function cartDraw(){var el=$('#cart');if(!el)return;var n=0;POS.cart.forEach(fun
   if(!POS.cart.length){el.innerHTML='<b class="vh">Cart</b><p class="note" style="margin:8px 0 0">Add cards from the search to start a sale.</p>'+(POS.msg?'<p class="note err">'+esc(POS.msg)+'</p>':'')+'<p class="note" style="margin:14px 0 0">Prices start at <input type="number" min="1" max="500" value="'+POSPCT+'" style="width:70px" onchange="POSPCT=parseFloat(this.value)||100;try{localStorage.setItem(\'pkbox:pospct\',POSPCT)}catch(e){};posRes()">% of market. You can change any price in the cart.</p>';return}
   var h='<div class="row" style="justify-content:space-between;align-items:center;margin:0 0 6px"><b class="vh">Cart · '+n+' card'+(n==1?'':'s')+'</b><button class="ghost" onclick="POS.cart=[];POS.msg=\'\';posRes();cartDraw()">Clear</button></div>';
   h+=POS.cart.map(function(l,i){var c=posCard(l.box,l.card)||{name:'(gone)'};return'<div class="cline"><div class="t"><b>'+esc(c.name)+'</b><small>'+esc([c.set,c.num&&'#'+c.num,kindChip(c)].filter(Boolean).join(' · '))+'</small><small class="posbox">'+esc((S.boxes[l.box]||{}).name||'')+'</small></div>'
-    +'<div class="qty"><button onclick="cartQty('+i+',-1)" aria-label="Fewer">−</button><b>'+l.qty+'</b><button onclick="cartQty('+i+',1)" aria-label="More">+</button></div>'
+    +'<div class="qty"><button onclick="cartQty('+i+',-1)" aria-label="Fewer">−</button>'+qtyIn('cartQty('+i+',',l.qty)+'<button onclick="cartQty('+i+',1)" aria-label="More">+</button></div>'
     +'<label class="cprice">$<input type="number" min="0" step="0.01" value="'+l.price.toFixed(2)+'" aria-label="Price each" oninput="cartPrice('+i+',this.value)"></label></div>'}).join('');
   h+='<div class="cdisc"><span>Discount</span><input type="number" min="0" step="0.01" value="'+esc(POS.dv)+'" placeholder="0" oninput="POS.dv=this.value;cartTot()"><select onchange="POS.dt=this.value;cartTot()"><option'+(POS.dt=='$'?' selected':'')+'>$</option><option'+(POS.dt=='%'?' selected':'')+'>%</option></select></div>'
    +'<div class="ctot" id="ctot"></div>'
